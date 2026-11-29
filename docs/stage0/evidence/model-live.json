@@ -1,0 +1,9 @@
+{
+  "structured_output": "passed",
+  "tool_round_trip": "passed",
+  "date": "2026-11-29",
+  "endpoint": "https://ai.8888.name/v1",
+  "model": "gpt-6.1-sol",
+  "real_request": true,
+  "requests": 3
+}

@@ -1,0 +1,67 @@
+COMMAND: -m pytest -q test_regression.py test_acceptance.py --import-mode=importlib
+BEFORE (exit=1)
+.FFF..                                                                   [100%]
+================================== FAILURES ===================================
+________________________ test_reject_invalid_limit[-1] ________________________
+
+limit = -1
+
+    @pytest.mark.parametrize("limit", [-1, 0, 101])
+    def test_reject_invalid_limit(limit: int) -> None:
+>       assert TestClient(app).get("/items", params={"limit": limit}).status_code == 422
+E       AssertionError: assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/items', params={'limit': -1})
+E        +      where get = <starlette.testclient.TestClient object at 0x0000018F0C4CF5C0>.get
+E        +        where <starlette.testclient.TestClient object at 0x0000018F0C4CF5C0> = TestClient(app)
+
+test_acceptance.py:8: AssertionError
+________________________ test_reject_invalid_limit[0] _________________________
+
+limit = 0
+
+    @pytest.mark.parametrize("limit", [-1, 0, 101])
+    def test_reject_invalid_limit(limit: int) -> None:
+>       assert TestClient(app).get("/items", params={"limit": limit}).status_code == 422
+E       AssertionError: assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/items', params={'limit': 0})
+E        +      where get = <starlette.testclient.TestClient object at 0x0000018F0C4CF650>.get
+E        +        where <starlette.testclient.TestClient object at 0x0000018F0C4CF650> = TestClient(app)
+
+test_acceptance.py:8: AssertionError
+_______________________ test_reject_invalid_limit[101] ________________________
+
+limit = 101
+
+    @pytest.mark.parametrize("limit", [-1, 0, 101])
+    def test_reject_invalid_limit(limit: int) -> None:
+>       assert TestClient(app).get("/items", params={"limit": limit}).status_code == 422
+E       AssertionError: assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = get('/items', params={'limit': 101})
+E        +      where get = <starlette.testclient.TestClient object at 0x0000018F0C4CDCD0>.get
+E        +        where <starlette.testclient.TestClient object at 0x0000018F0C4CDCD0> = TestClient(app)
+
+test_acceptance.py:8: AssertionError
+============================== warnings summary ===============================
+..\..\..\..\Desktop\AgentForge\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\19077\Desktop\AgentForge\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED test_acceptance.py::test_reject_invalid_limit[-1] - AssertionError: as...
+FAILED test_acceptance.py::test_reject_invalid_limit[0] - AssertionError: ass...
+FAILED test_acceptance.py::test_reject_invalid_limit[101] - AssertionError: a...
+3 failed, 3 passed, 1 warning in 0.53s
+
+AFTER (exit=0)
+......                                                                   [100%]
+============================== warnings summary ===============================
+..\..\..\..\Desktop\AgentForge\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\19077\Desktop\AgentForge\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+6 passed, 1 warning in 0.43s

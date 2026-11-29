@@ -1,0 +1,13 @@
+diff --git a/app.py b/app.py
+index f6ead08..fe002ba 100644
+--- a/app.py
++++ b/app.py
+@@ -10,7 +10,7 @@ def health() -> dict[str, str]:
+ 
+ @app.get("/greet")
+ def greet(name: str = "World") -> dict[str, str]:
+-    return {"message": f"Hello, {name}!"}
++    return {"message": f"Hello, {name.strip()}!"}
+ 
+ 
+ @app.get("/square")

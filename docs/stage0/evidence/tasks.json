@@ -1,0 +1,47 @@
+[
+  {
+    "id": "greet",
+    "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+    "issue_input": "docs/stage0/tasks/greet.md",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "allowed_files": [
+      "app.py"
+    ],
+    "acceptance_test": "tests\\acceptance\\test_greet.py",
+    "acceptance_sha256": "01321e80e590df56bc02cbbe223ff79c6dd89d796793c757ad819b05e753c6fe",
+    "before_exit": 1,
+    "after_exit": 0,
+    "repository": "zzzy7c/test",
+    "target_branch": "main"
+  },
+  {
+    "id": "square",
+    "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+    "issue_input": "docs/stage0/tasks/square.md",
+    "issue_url": "https://github.com/zzzy7c/test/issues/2",
+    "allowed_files": [
+      "app.py"
+    ],
+    "acceptance_test": "tests\\acceptance\\test_square.py",
+    "acceptance_sha256": "6f769501eac1adf5bc881ee8493ae8b86a5ef937f96fc556517269dac936143c",
+    "before_exit": 1,
+    "after_exit": 0,
+    "repository": "zzzy7c/test",
+    "target_branch": "main"
+  },
+  {
+    "id": "items",
+    "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+    "issue_input": "docs/stage0/tasks/items.md",
+    "issue_url": "https://github.com/zzzy7c/test/issues/3",
+    "allowed_files": [
+      "app.py"
+    ],
+    "acceptance_test": "tests\\acceptance\\test_items.py",
+    "acceptance_sha256": "2cdb4c1aa83a9e1da0ec9b4547fe5fc3115879d96474419e428e11c8f7f04688",
+    "before_exit": 1,
+    "after_exit": 0,
+    "repository": "zzzy7c/test",
+    "target_branch": "main"
+  }
+]

@@ -1,0 +1,17 @@
+diff --git a/app.py b/app.py
+index f6ead08..55c3cc1 100644
+--- a/app.py
++++ b/app.py
+@@ -1,4 +1,4 @@
+-from fastapi import FastAPI
++from fastapi import FastAPI, Query
+ 
+ app = FastAPI()
+ 
+@@ -19,5 +19,5 @@ def square(value: int) -> dict[str, int]:
+ 
+ 
+ @app.get("/items")
+-def items(limit: int = 10) -> dict[str, list[int]]:
++def items(limit: int = Query(10, ge=1, le=100)) -> dict[str, list[int]]:
+     return {"items": list(range(limit))}
