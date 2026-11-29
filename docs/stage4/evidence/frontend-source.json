@@ -1,0 +1,16 @@
+{
+  "node": "22.22.2",
+  "npm": "10.9.7",
+  "source_sha256": {
+    "frontend/src/main.tsx": "ec60dea9da50039544b86f0d54119ca0da734c95555621dd6b1726f1dbb51fd6",
+    "frontend/src/style.css": "d2059a42f375feb7102ca90db7b912bc4412e2956e91251f95c412ebc178b0cc",
+    "frontend/package.json": "a02b5394cdfafe70e2f532d4289bfc39ea7989fed87b0402a6c0dc157bd91614",
+    "frontend/package-lock.json": "df97a3a3a3cd86c73d91fa78529301d53aaf94344258e4cc9c4d5de175e609cb",
+    "frontend/tsconfig.json": "f5214e226bdc4b45658e03f1f1e8a8e47c5059ce9f45104f5fc7ce876d8ddf92",
+    "frontend/playwright.config.ts": "d32cc921c2d283fe8eab3f6f0f5f4032bbd340d798dfca47d83b773c1b6a084d",
+    "frontend/e2e/workbench.spec.ts": "914f7baf83577ecbb5196298d24c6acd502103b8709f5256924026ccf3accc52"
+  },
+  "check": "npm run check: exit 0",
+  "build": "npm run build: exit 0",
+  "browser": "npx playwright test: 2 passed; Chromium"
+}

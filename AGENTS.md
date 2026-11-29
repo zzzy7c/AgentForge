@@ -4,9 +4,9 @@
 
 - 项目目录名为 `AgentForge`。
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
-- 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；尚未实现页面。
+- 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；阶段4新增本地React页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4及以后未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5及以后未开始。
 
 ## 开发约束
 
@@ -75,3 +75,11 @@
 - 阶段3恢复审查修复：执行前持久绑定Provider，真实中断任务不得通过移除配置降级Fake；已有Fake执行也不得切换真实。残留active-model.json时先将running转needs_attention/cleanup_unconfirmed并撤销owner/lease，再拒绝领取；保留登记和取消标志。新增9项回归，实际复验结果见阶段3REPORT及evidence/regression/summary.json。
 
 - 本次恢复修复后完整复验：83项默认测试、Ruff check/format、mypy（33源文件）、pip check、compileall及Python外网阻断全部通过；evidence/regression/summary.json对应当前源码。真实模型本轮未重跑，沿用已有真实证据。
+
+## 阶段4新增约定
+
+- frontend 为 React/TypeScript/Vite，精确直接依赖及传递依赖见 package.json/package-lock.json；构建产物与 node_modules 不提交。
+- 在frontend目录执行 npm ci、npm run check、npm run build；构建后API同源提供页面，仍用 --host 127.0.0.1 --port 8000 启动。不启用跨域开发服务。
+- 新增review/decision API及业务库approvals表，摘要绑定全部产物；批准只记录决定，不发布，拒绝取消。阶段5必须再次验证当前摘要。
+- 恢复接口拒绝真实执行和cleanup_unconfirmed；不能删除执行登记绕过人工核对。页面显示截断标记，分页与限制见 docs/stage4/README.md。
+- frontend目录 npx playwright install chromium 后 npx playwright test：临时本机8000端口浏览器验收，使用scripts/stage4_browser_fixture.py，不接触业务库。证据 docs/stage4/evidence；完整后端检查沿用 verify_stage1.py --evidence docs/stage4/evidence/regression。86项测试及前端构建/两项浏览器测试已通过，报告列明未测范围。

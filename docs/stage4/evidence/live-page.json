@@ -1,0 +1,87 @@
+{
+  "status": "awaiting_approval",
+  "provider": "chat_completions",
+  "issue": "https://github.com/zzzy7c/test/issues/1",
+  "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+  "model": "gpt-6.1-sol",
+  "calls": 5,
+  "usage": [
+    {
+      "call": 1,
+      "usage": {
+        "prompt_tokens": 4853,
+        "completion_tokens": 254,
+        "total_tokens": 5107
+      },
+      "error": null
+    },
+    {
+      "call": 2,
+      "usage": {
+        "prompt_tokens": 5110,
+        "completion_tokens": 90,
+        "total_tokens": 5200
+      },
+      "error": null
+    },
+    {
+      "call": 3,
+      "usage": {
+        "prompt_tokens": 5474,
+        "completion_tokens": 243,
+        "total_tokens": 5717
+      },
+      "error": null
+    },
+    {
+      "call": 4,
+      "usage": {
+        "prompt_tokens": 5549,
+        "completion_tokens": 81,
+        "total_tokens": 5630
+      },
+      "error": null
+    },
+    {
+      "call": 5,
+      "usage": {
+        "prompt_tokens": 5927,
+        "completion_tokens": 165,
+        "total_tokens": 6092
+      },
+      "error": null
+    }
+  ],
+  "nodes": [
+    {
+      "node": "coder",
+      "simulated": false,
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+    },
+    {
+      "node": "planner",
+      "simulated": false,
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+    },
+    {
+      "node": "reviewer",
+      "simulated": false,
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+    },
+    {
+      "node": "tester",
+      "simulated": false,
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+    }
+  ],
+  "diff_sha256": "2687d53cc9bf8997f1f6563560a2f51ea2bcf2d0454f998925743073cebb25f4",
+  "diff_length": 368,
+  "checks": {
+    "acceptance": 0,
+    "lint": 0,
+    "regression": 0
+  },
+  "reviewer_approved": true,
+  "approval_persisted_after_api_restart": true,
+  "publication_performed": false
+}

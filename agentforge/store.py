@@ -61,6 +61,9 @@ class Store:
                     created_at REAL NOT NULL, updated_at REAL NOT NULL,
                     owner TEXT, lease_until REAL, deadline REAL, error TEXT,
                     provider TEXT NOT NULL DEFAULT 'fake');
+                CREATE TABLE IF NOT EXISTS approvals (
+                    run_id TEXT PRIMARY KEY REFERENCES runs(id), digest TEXT NOT NULL,
+                    approved INTEGER NOT NULL, actor TEXT NOT NULL, created_at REAL NOT NULL);
                 CREATE TABLE IF NOT EXISTS events (
                     run_id TEXT NOT NULL REFERENCES runs(id), seq INTEGER NOT NULL,
                     kind TEXT NOT NULL, node TEXT, created_at REAL NOT NULL, data TEXT NOT NULL,
@@ -147,6 +150,50 @@ class Store:
                     "SELECT * FROM artifacts WHERE run_id=? ORDER BY created_at", (run_id,)
                 )
             ]
+
+    def _review(self, db: sqlite3.Connection, run_id: str) -> dict[str, Any]:
+        row = self._row(db, run_id)
+        artifacts = [
+            dict(item)
+            for item in db.execute(
+                "SELECT node,content,sha256 FROM artifacts WHERE run_id=? ORDER BY node", (run_id,)
+            )
+        ]
+        digest = hashlib.sha256(
+            json.dumps([row["issue_url"], artifacts], sort_keys=True, ensure_ascii=False).encode()
+        ).hexdigest()
+        approval = db.execute("SELECT * FROM approvals WHERE run_id=?", (run_id,)).fetchone()
+        return {
+            "digest": digest,
+            "artifacts": [
+                {"node": item["node"], "content": json.loads(item["content"])} for item in artifacts
+            ],
+            "approval": dict(approval) if approval and approval["digest"] == digest else None,
+        }
+
+    def review(self, run_id: str) -> dict[str, Any]:
+        with self.transaction() as db:
+            return self._review(db, run_id)
+
+    def decide(self, run_id: str, digest: str, approved: bool) -> Run:
+        with self.transaction() as db:
+            row = self._row(db, run_id)
+            if row["status"] != "awaiting_approval" or row["cancel_requested"]:
+                raise Conflict("Task is not awaiting approval")
+            review = self._review(db, run_id)
+            if digest != review["digest"]:
+                raise Conflict("Artifacts changed; reload before approval")
+            db.execute(
+                "INSERT OR REPLACE INTO approvals VALUES(?,?,?,?,?)",
+                (run_id, digest, int(approved), "local-user", time.time()),
+            )
+            self._event(db, run_id, "approved" if approved else "rejected", digest=digest)
+            if not approved:
+                db.execute(
+                    "UPDATE runs SET status='cancelled',cancel_requested=1,updated_at=? WHERE id=?",
+                    (time.time(), run_id),
+                )
+        return self.get(run_id)
 
     def cancel(self, run_id: str) -> Run:
         with self.transaction() as db:
