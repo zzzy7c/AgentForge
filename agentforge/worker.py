@@ -78,6 +78,7 @@ class Worker:
             if not acquired:
                 return False
             if (self.settings.data_dir / "active-model.json").exists():
+                self.store.mark_model_cleanup_unconfirmed()
                 raise ModelError("cleanup_unconfirmed")
             # Recovery is mandatory even if tool configuration was removed on restart.
             ContainerRunner(self.settings.data_dir / "tools").recover()
@@ -103,6 +104,10 @@ class Worker:
             thread.start()
             workspace = None
             try:
+                mode = os.environ.get("AGENTFORGE_PROVIDER", "fake")
+                binding_error = self.store.bind_provider(run_id, self.owner, mode)
+                if binding_error:
+                    raise ModelError(binding_error)
                 if self.runtime:
                     workspace = self.runtime.prepare(self.store, run_id, self.owner)
                 with (
@@ -111,7 +116,7 @@ class Worker:
                         str(self.settings.data_dir / "checkpoints.sqlite3")
                     ) as saver,
                 ):
-                    if os.environ.get("AGENTFORGE_PROVIDER") == "chat_completions":
+                    if mode == "chat_completions":
                         if workspace is None or self.runtime is None:
                             raise ModelError("model_configuration")
                         config_model = {

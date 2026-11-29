@@ -169,3 +169,117 @@ def test_cleanup_liveness_confirmation(tmp_path: Path) -> None:
     with pytest.raises(ModelError, match="cleanup_unconfirmed"):
         stop_request(StillAlive(), journal)
     assert journal.exists()
+
+
+@pytest.mark.parametrize("selected", ["fake", "chat_completions"])
+@pytest.mark.parametrize("partial", [False, True])
+def test_real_resume_cannot_switch_provider(
+    tmp_path: Path, monkeypatch: Any, selected: str, partial: bool
+) -> None:
+    from agentforge.store import Store
+
+    store = Store(tmp_path / "business.sqlite3")
+    run = store.create("https://github.com/zzzy7c/test/issues/1")
+    store.claim("old-worker", 30, 900)
+    with store.transaction() as db:
+        db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run.id,))
+        store._event(db, run.id, "agent_started", model="old-real-model")
+    if partial:
+        store.complete_node(
+            run.id,
+            "old-worker",
+            "planner",
+            {"simulated": False, "result": {"steps": ["real plan"]}},
+        )
+    before = [a.model_dump() for a in store.artifacts(run.id)]
+    store.finish(run.id, "old-worker", "lease_lost")
+    store.resume(run.id)
+    if selected == "fake":
+        monkeypatch.delenv("AGENTFORGE_PROVIDER", raising=False)
+    else:
+        monkeypatch.setenv("AGENTFORGE_PROVIDER", selected)
+    worker = Worker(Settings(tmp_path))
+
+    def forbidden_prepare(*args: Any) -> None:
+        pytest.fail("interrupted run must be refused before tools or model requests")
+
+    monkeypatch.setattr("agentforge.worker.build_graph", forbidden_prepare)
+    monkeypatch.setattr("agentforge.worker.execute_agent", forbidden_prepare)
+    assert worker.tick()
+    result = store.get(run.id)
+    assert result.status == "failed"
+    assert result.error == "model_interrupted"
+    assert result.provider == "chat_completions"
+    assert [a.model_dump() for a in store.artifacts(run.id)] == before
+
+
+def test_bound_fake_run_cannot_switch_to_real(tmp_path: Path, monkeypatch: Any) -> None:
+    from agentforge.store import Store
+
+    store = Store(tmp_path / "business.sqlite3")
+    run = store.create("https://github.com/zzzy7c/test/issues/1")
+    store.claim("old-worker", 30, 900)
+    assert store.bind_provider(run.id, "old-worker", "fake") is None
+    store.finish(run.id, "old-worker", "lease_lost")
+    store.resume(run.id)
+    monkeypatch.setenv("AGENTFORGE_PROVIDER", "chat_completions")
+    Worker(Settings(tmp_path)).tick()
+    assert store.get(run.id).status == "failed"
+    assert store.get(run.id).error == "model_configuration"
+    assert not store.artifacts(run.id)
+
+
+def test_real_binding_survives_crash_before_agent_started(tmp_path: Path, monkeypatch: Any) -> None:
+    from agentforge.store import Store
+
+    store = Store(tmp_path / "business.sqlite3")
+    run = store.create("https://github.com/zzzy7c/test/issues/1")
+    store.claim("old-worker", 30, 900)
+    assert store.bind_provider(run.id, "old-worker", "chat_completions") is None
+    store.finish(run.id, "old-worker", "lease_lost")
+    store.resume(run.id)
+    monkeypatch.delenv("AGENTFORGE_PROVIDER", raising=False)
+    Worker(Settings(tmp_path)).tick()
+    assert store.get(run.id).error == "model_interrupted"
+    assert not store.artifacts(run.id)
+
+
+@pytest.mark.parametrize("expired,cancel", [(True, False), (False, False), (True, True)])
+def test_orphan_journal_marks_interrupted_run_without_claiming(
+    tmp_path: Path, expired: bool, cancel: bool
+) -> None:
+    import time
+
+    from fastapi.testclient import TestClient
+
+    from agentforge.api import create_app
+    from agentforge.store import Stopped
+
+    worker = Worker(Settings(tmp_path))
+    run = worker.store.create("https://github.com/zzzy7c/test/issues/1")
+    worker.store.claim("killed-worker", 30, 900)
+    if cancel:
+        worker.store.cancel(run.id)
+    if expired:
+        with worker.store.transaction() as db:
+            db.execute("UPDATE runs SET lease_until=? WHERE id=?", (time.time() - 60, run.id))
+    queued = worker.store.create("https://github.com/zzzy7c/test/issues/2")
+    journal = tmp_path / "active-model.json"
+    journal.write_text('{"state":"request_active"}')
+    original = journal.read_bytes()
+    for _ in range(2):
+        restarted = Worker(Settings(tmp_path))
+        with pytest.raises(ModelError, match="cleanup_unconfirmed"):
+            restarted.tick()
+    client = TestClient(create_app(Settings(tmp_path)))
+    result = client.get(f"/runs/{run.id}").json()
+    assert result["status"] == "needs_attention"
+    assert result["error"] == "cleanup_unconfirmed"
+    assert result["cancel_requested"] == cancel
+    assert worker.store.get(queued.id).status == "queued"
+    assert journal.read_bytes() == original
+    events = [e for e in worker.store.events(run.id) if e.kind == "needs_attention"]
+    assert len(events) == 1 and events[0].data["reason"] == "cleanup_unconfirmed"
+    with pytest.raises(Stopped, match="lease_lost"), worker.store.transaction() as db:
+        worker.store.guard(db, run.id, "killed-worker")
+    assert not worker.store.artifacts(run.id)

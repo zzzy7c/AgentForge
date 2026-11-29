@@ -1,113 +1,123 @@
 {
   "case": "before_finish",
   "run": {
-    "id": "484224a7-efef-4844-989c-0a287132deee",
+    "id": "40204111-0021-44ae-baba-34ceb9c61264",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "awaiting_approval",
     "node": "reviewer",
     "cancel_requested": false,
-    "created_at": 1795950605.2935975,
-    "updated_at": 1795950609.8771648,
+    "created_at": 1795951148.4025486,
+    "updated_at": 1795951152.7438004,
     "lease_until": null,
     "error": null,
     "provider": "fake"
   },
   "pids": [
-    29356,
-    30236,
-    24036
+    21280,
+    31464,
+    32344
   ],
   "events": [
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 1,
       "kind": "queued",
       "node": null,
-      "created_at": 1795950605.2935975,
+      "created_at": 1795951148.4035497,
       "data": {
         "offline": true
       }
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 2,
       "kind": "running",
       "node": null,
-      "created_at": 1795950606.5370753,
+      "created_at": 1795951149.5897171,
       "data": {}
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 3,
-      "kind": "node_completed",
-      "node": "planner",
-      "created_at": 1795950606.5746174,
+      "kind": "provider_bound",
+      "node": null,
+      "created_at": 1795951149.5950208,
       "data": {
-        "simulated": true
+        "provider": "fake"
       }
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 4,
       "kind": "node_completed",
-      "node": "coder",
-      "created_at": 1795950606.5904863,
+      "node": "planner",
+      "created_at": 1795951149.625659,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 5,
       "kind": "node_completed",
-      "node": "tester",
-      "created_at": 1795950606.6059325,
+      "node": "coder",
+      "created_at": 1795951149.639594,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 6,
       "kind": "node_completed",
-      "node": "reviewer",
-      "created_at": 1795950606.6210418,
+      "node": "tester",
+      "created_at": 1795951149.6526523,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "seq": 7,
+      "kind": "node_completed",
+      "node": "reviewer",
+      "created_at": 1795951149.6647067,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
+      "seq": 8,
       "kind": "needs_attention",
       "node": null,
-      "created_at": 1795950608.5434337,
+      "created_at": 1795951151.590459,
       "data": {
         "reason": "lease_lost"
       }
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
-      "seq": 8,
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
+      "seq": 9,
       "kind": "resumed",
       "node": null,
-      "created_at": 1795950608.5556924,
+      "created_at": 1795951151.6020849,
       "data": {}
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
-      "seq": 9,
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
+      "seq": 10,
       "kind": "running",
       "node": null,
-      "created_at": 1795950609.8543804,
+      "created_at": 1795951152.720885,
       "data": {}
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
-      "seq": 10,
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
+      "seq": 11,
       "kind": "awaiting_approval",
       "node": "reviewer",
-      "created_at": 1795950609.8771648,
+      "created_at": 1795951152.7438004,
       "data": {
         "error": null
       }
@@ -115,7 +125,7 @@
   ],
   "artifacts": [
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "node": "planner",
       "kind": "fake_result",
       "content": {
@@ -127,10 +137,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
-      "created_at": 1795950606.5736585
+      "created_at": 1795951149.625659
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "node": "coder",
       "kind": "fake_result",
       "content": {
@@ -142,10 +152,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "37e0541df0816245f19defc111faed643979a229506f21b5e4977338fece37b5",
-      "created_at": 1795950606.5894861
+      "created_at": 1795951149.6385775
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "node": "tester",
       "kind": "fake_result",
       "content": {
@@ -157,10 +167,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "899e17574429aefa4b49aa9d0ac00a597866211b932df66c9488c5de99e8d3b0",
-      "created_at": 1795950606.6054285
+      "created_at": 1795951149.6516473
     },
     {
-      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "run_id": "40204111-0021-44ae-baba-34ceb9c61264",
       "node": "reviewer",
       "kind": "fake_result",
       "content": {
@@ -172,7 +182,7 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "23fcd8658c08811363b4bfa29a36f60305fbe2df3e9428480c512d88f4e013b8",
-      "created_at": 1795950606.6210418
+      "created_at": 1795951149.6637087
     }
   ],
   "provider_calls": [

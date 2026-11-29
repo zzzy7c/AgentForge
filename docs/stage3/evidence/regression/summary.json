@@ -17,9 +17,9 @@
     "agentforge/models.py": "3aa0a3b740e491457b620a59237a4112c4d9337baafd8cbb006c0ad835346d75",
     "agentforge/policy.py": "2810b325d82a62e37fa74a56fbfda9b77529e321a2f392508b9b40ceb0f212a1",
     "agentforge/provider.py": "fa01215ac4f8ecd72150fb1407e2d67895bdefb92d2b68d1939597d884c958f7",
-    "agentforge/store.py": "53277c804f475e4262028da50c3069710aff2eac7048c6499ef365c3d5de343e",
+    "agentforge/store.py": "27b52a88bb2f8a76d4f29c6b9561b9a305c86ad7ea2588fb5e2cc35e8cae0e2f",
     "agentforge/tools.py": "aa044b607780789736065a8e5db0062f8ae0f386161c12dbf03a27fea598cb1b",
-    "agentforge/worker.py": "fefc5d8472f2e59558df329f7b157956327b771d25d9cd52f701e152d0b7be96",
+    "agentforge/worker.py": "9bd79d53a3445fe9adc038bab2928fc445e82ad2c54dcd68cf3881283d74946a",
     "agentforge/workflow.py": "ad0967d00f3d97159fbec3d039bf176ce42fb8e9d4a60686696975431233454f",
     "scripts/__init__.py": "421404c6b843d58c09affbbf774e45d5eba093f63513eae0d41885d05a857ad3",
     "scripts/probe_model.py": "e1028e3b628c8b31d9204a180dacd02275c3c601079b24027395a44e63d3f3f5",
@@ -44,7 +44,7 @@
     "tests/unit/test_stage1_process.py": "4f24becec1404b81eee890f56729095fddc0a7ab507f1459b46c840c999181e0",
     "tests/unit/test_stage2.py": "643eb0545df38f17a2059c523dbaa5f4e3944e5d4ad9119e432ef9a35ab34553",
     "tests/unit/test_stage3.py": "a6b8deec5811b54fa15ef29cb88190402fe70154f89f96d645de5468ff5b98c8",
-    "tests/unit/test_stage3_faults.py": "1c99f2dc8fd6a19b76b57a7d4a6f84294e26e336c5652f8131efd2e970dbf89b"
+    "tests/unit/test_stage3_faults.py": "55b0a2dcc471c6d6e7c7991c87d3fc4d40404bf19355bc0f0c4f2cd32fb8b123"
   },
   "checks": [
     {
@@ -53,8 +53,8 @@
         "import socket\ntry:\n    socket.create_connection(('198.51.100.1', 443), timeout=1)\nexcept PermissionError:\n    print('non-loopback socket denied by audit policy')\nelse:\n    raise RuntimeError('egress guard was not enforced')\n"
       ],
       "exit_code": 0,
-      "started_at": 1795950579.5661294,
-      "seconds": 0.0709228515625,
+      "started_at": 1795951124.3186984,
+      "seconds": 0.07256245613098145,
       "output": "check-0.txt"
     },
     {
@@ -64,8 +64,8 @@
         "check"
       ],
       "exit_code": 0,
-      "started_at": 1795950579.6370523,
-      "seconds": 0.6207430362701416,
+      "started_at": 1795951124.3912609,
+      "seconds": 0.6229093074798584,
       "output": "check-1.txt"
     },
     {
@@ -75,8 +75,8 @@
         "freeze"
       ],
       "exit_code": 0,
-      "started_at": 1795950580.2577953,
-      "seconds": 0.6207525730133057,
+      "started_at": 1795951125.0141702,
+      "seconds": 0.5302894115447998,
       "output": "check-2.txt"
     },
     {
@@ -86,8 +86,8 @@
         "-q"
       ],
       "exit_code": 0,
-      "started_at": 1795950580.878548,
-      "seconds": 145.87697076797485,
+      "started_at": 1795951125.5444596,
+      "seconds": 141.95981097221375,
       "output": "check-3.txt"
     },
     {
@@ -98,8 +98,8 @@
         "."
       ],
       "exit_code": 0,
-      "started_at": 1795950726.7555187,
-      "seconds": 0.1140739917755127,
+      "started_at": 1795951267.5042706,
+      "seconds": 0.09954977035522461,
       "output": "check-4.txt"
     },
     {
@@ -111,8 +111,8 @@
         "."
       ],
       "exit_code": 0,
-      "started_at": 1795950726.8695927,
-      "seconds": 0.10460901260375977,
+      "started_at": 1795951267.6038203,
+      "seconds": 0.09723091125488281,
       "output": "check-5.txt"
     },
     {
@@ -126,8 +126,8 @@
         "tests/offline"
       ],
       "exit_code": 0,
-      "started_at": 1795950726.9742017,
-      "seconds": 0.7891349792480469,
+      "started_at": 1795951267.7010512,
+      "seconds": 0.5742616653442383,
       "output": "check-6.txt"
     },
     {
@@ -139,8 +139,8 @@
         "scripts"
       ],
       "exit_code": 0,
-      "started_at": 1795950727.7633367,
-      "seconds": 0.11059069633483887,
+      "started_at": 1795951268.275313,
+      "seconds": 0.11798954010009766,
       "output": "check-7.txt"
     }
   ]

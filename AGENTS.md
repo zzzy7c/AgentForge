@@ -71,3 +71,7 @@
 - active-model.json 为请求执行持久门禁；无法确认退出时所有Worker拒绝领取，包括移除真实配置后。不能直接删除绕过停止核对。
 
 - 补齐后完整离线验收已实际通过：74项测试、Ruff check/format、mypy（33源文件）、pip check、compileall及Python外网阻断。真实greet经过两轮修复后停审批前；独立HTTP取消/总截止与排队继续通过，证据见 docs/stage3/evidence。未触发托管CI，不声明Linux宿主或任意Python代码支持。
+
+- 阶段3恢复审查修复：执行前持久绑定Provider，真实中断任务不得通过移除配置降级Fake；已有Fake执行也不得切换真实。残留active-model.json时先将running转needs_attention/cleanup_unconfirmed并撤销owner/lease，再拒绝领取；保留登记和取消标志。新增9项回归，实际复验结果见阶段3REPORT及evidence/regression/summary.json。
+
+- 本次恢复修复后完整复验：83项默认测试、Ruff check/format、mypy（33源文件）、pip check、compileall及Python外网阻断全部通过；evidence/regression/summary.json对应当前源码。真实模型本轮未重跑，沿用已有真实证据。

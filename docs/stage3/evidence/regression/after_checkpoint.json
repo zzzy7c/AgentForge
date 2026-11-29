@@ -1,113 +1,123 @@
 {
   "case": "after_checkpoint",
   "run": {
-    "id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+    "id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "awaiting_approval",
     "node": "reviewer",
     "cancel_requested": false,
-    "created_at": 1795950599.199813,
-    "updated_at": 1795950603.9138007,
+    "created_at": 1795951142.5963652,
+    "updated_at": 1795951147.0445805,
     "lease_until": null,
     "error": null,
     "provider": "fake"
   },
   "pids": [
-    8584,
-    32692,
-    23040
+    20232,
+    21704,
+    14284
   ],
   "events": [
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "seq": 1,
       "kind": "queued",
       "node": null,
-      "created_at": 1795950599.2008197,
+      "created_at": 1795951142.5978706,
       "data": {
         "offline": true
       }
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "seq": 2,
       "kind": "running",
       "node": null,
-      "created_at": 1795950600.4565997,
+      "created_at": 1795951143.742603,
       "data": {}
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "seq": 3,
+      "kind": "provider_bound",
+      "node": null,
+      "created_at": 1795951143.747666,
+      "data": {
+        "provider": "fake"
+      }
+    },
+    {
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
+      "seq": 4,
       "kind": "node_completed",
       "node": "planner",
-      "created_at": 1795950600.491183,
+      "created_at": 1795951143.7804394,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
-      "seq": 4,
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
+      "seq": 5,
       "kind": "needs_attention",
       "node": null,
-      "created_at": 1795950602.505652,
+      "created_at": 1795951145.7887366,
       "data": {
         "reason": "lease_lost"
       }
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
-      "seq": 5,
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
+      "seq": 6,
       "kind": "resumed",
       "node": null,
-      "created_at": 1795950602.5162241,
+      "created_at": 1795951145.7993133,
       "data": {}
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
-      "seq": 6,
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
+      "seq": 7,
       "kind": "running",
       "node": null,
-      "created_at": 1795950603.8424149,
+      "created_at": 1795951146.980015,
       "data": {}
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
-      "seq": 7,
-      "kind": "node_completed",
-      "node": "coder",
-      "created_at": 1795950603.8742917,
-      "data": {
-        "simulated": true
-      }
-    },
-    {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "seq": 8,
       "kind": "node_completed",
-      "node": "tester",
-      "created_at": 1795950603.8914533,
+      "node": "coder",
+      "created_at": 1795951147.0119624,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "seq": 9,
       "kind": "node_completed",
-      "node": "reviewer",
-      "created_at": 1795950603.9062052,
+      "node": "tester",
+      "created_at": 1795951147.025342,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "seq": 10,
+      "kind": "node_completed",
+      "node": "reviewer",
+      "created_at": 1795951147.0387554,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
+      "seq": 11,
       "kind": "awaiting_approval",
       "node": "reviewer",
-      "created_at": 1795950603.9138007,
+      "created_at": 1795951147.0445805,
       "data": {
         "error": null
       }
@@ -115,7 +125,7 @@
   ],
   "artifacts": [
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "node": "planner",
       "kind": "fake_result",
       "content": {
@@ -127,10 +137,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
-      "created_at": 1795950600.4901843
+      "created_at": 1795951143.7804394
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "node": "coder",
       "kind": "fake_result",
       "content": {
@@ -142,10 +152,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "37e0541df0816245f19defc111faed643979a229506f21b5e4977338fece37b5",
-      "created_at": 1795950603.8732848
+      "created_at": 1795951147.0119624
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "node": "tester",
       "kind": "fake_result",
       "content": {
@@ -157,10 +167,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "899e17574429aefa4b49aa9d0ac00a597866211b932df66c9488c5de99e8d3b0",
-      "created_at": 1795950603.8904479
+      "created_at": 1795951147.025342
     },
     {
-      "run_id": "93ff6c8b-3436-479d-8b05-4fe5da325a6e",
+      "run_id": "cd12de6c-4169-448a-a9d5-2cce6fb51ab1",
       "node": "reviewer",
       "kind": "fake_result",
       "content": {
@@ -172,7 +182,7 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "23fcd8658c08811363b4bfa29a36f60305fbe2df3e9428480c512d88f4e013b8",
-      "created_at": 1795950603.9056997
+      "created_at": 1795951147.0377488
     }
   ],
   "provider_calls": [

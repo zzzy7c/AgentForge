@@ -1,66 +1,76 @@
 {
   "case": "http_cancel",
   "run": {
-    "id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
+    "id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "cancelled",
     "node": "coder",
     "cancel_requested": true,
-    "created_at": 1795950676.748025,
-    "updated_at": 1795950678.0875673,
+    "created_at": 1795951219.3759449,
+    "updated_at": 1795951220.7693975,
     "lease_until": null,
     "error": "cancelled",
     "provider": "fake"
   },
   "pids": [
-    17604,
-    4832
+    33504,
+    29004
   ],
   "events": [
     {
-      "run_id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
       "seq": 1,
       "kind": "queued",
       "node": null,
-      "created_at": 1795950676.7490253,
+      "created_at": 1795951219.3769906,
       "data": {
         "offline": true
       }
     },
     {
-      "run_id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
       "seq": 2,
       "kind": "running",
       "node": null,
-      "created_at": 1795950677.9941843,
+      "created_at": 1795951220.6527045,
       "data": {}
     },
     {
-      "run_id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
       "seq": 3,
+      "kind": "provider_bound",
+      "node": null,
+      "created_at": 1795951220.6577635,
+      "data": {
+        "provider": "fake"
+      }
+    },
+    {
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
+      "seq": 4,
       "kind": "node_completed",
       "node": "planner",
-      "created_at": 1795950678.0251515,
+      "created_at": 1795951220.69049,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
-      "seq": 4,
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
+      "seq": 5,
       "kind": "cancel_requested",
       "node": null,
-      "created_at": 1795950678.074993,
+      "created_at": 1795951220.750645,
       "data": {
         "reason": "cancelled"
       }
     },
     {
-      "run_id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
-      "seq": 5,
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
+      "seq": 6,
       "kind": "cancelled",
       "node": "coder",
-      "created_at": 1795950678.0885677,
+      "created_at": 1795951220.7699022,
       "data": {
         "error": "cancelled"
       }
@@ -68,7 +78,7 @@
   ],
   "artifacts": [
     {
-      "run_id": "d4d4b39e-91f4-40be-80a5-ecf5c3ff0e1c",
+      "run_id": "d98d9e0f-8716-443c-9c31-257717f6b8e3",
       "node": "planner",
       "kind": "fake_result",
       "content": {
@@ -80,7 +90,7 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
-      "created_at": 1795950678.0251515
+      "created_at": 1795951220.69049
     }
   ]
 }

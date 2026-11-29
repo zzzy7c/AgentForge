@@ -32,3 +32,15 @@
 本轮最终使用 `.\.venv\Scripts\python scripts/verify_stage1.py --evidence docs/stage3/evidence/regression`：74项测试通过；Ruff check/format、mypy（33源文件）、pip check、compileall、Python外网阻断检查全部通过。来源SHA256及实际命令在summary.json。实际独立HTTP取消至结束约0.109秒；deadline用例从设定截止前0.3秒开始计至结束约0.438秒，两者下一项任务均到awaiting_approval且迟到结果未落库。
 
 `git diff --check`通过，docker ps过滤agentforge无运行容器。本轮未触发托管CI，未把故障注入写为真实系统故障。阶段3六项原定标准在上述冻结范围内验收完成；阶段4未开始。
+
+## 恢复审查问题修复（2026-11-29）
+
+审查复现两个原验收未覆盖的问题：真实任务中断后移除Provider配置，会混合真实与Fake产物并进入审批；模型登记残留阻止租约回收，任务一直显示running。已有74项通过不足以覆盖这两个边界，已补齐实现和回归测试。
+
+首次执行在工作区准备前绑定Provider并落盘，真实执行历史不因移除或更改环境配置而改变，恢复直接model_interrupted；Fake已执行历史切换真实模式也会拒绝。兼容此前无provider_bound事件的任务。残留模型登记时在拒绝新执行之前，先将running任务原子转needs_attention/cleanup_unconfirmed并撤销owner/lease；保留登记及cancel_requested，重复启动不重复写中断事件。不会宣称未知请求已经停止。
+
+新增9个回归场景：真实恢复在Fake/真实配置下分别有无部分产物共4例、Fake绑定后切真实、真实绑定后尚未agent_started的崩溃窗口，以及登记残留时过期/未过期租约和已请求取消共3例。检查不新增产物、不进模型/图节点，API显示需人工处理，队列不领取、旧owner不能写结果；阶段3故障测试共31项已实际通过。新最终完整验收结果以本次更新的evidence/regression/summary.json为准。
+
+本轮不重跑付费真实模型或阶段2的120秒演练：模型请求、补丁及Docker验证逻辑没有修改，真实成功证据沿用live.json；新的启动/恢复逻辑由离线HTTP Worker联调及新增回归覆盖，不把旧真实模型记录描述成本轮重跑。
+
+审查修复后完整复验实际通过：83项默认测试；Ruff check/format、mypy（33源文件）、pip check、compileall及Python外网阻断检查全部退出0，源码哈希已核对一致。证据evidence/regression/summary.json已更新。新增恢复用例通过构造持久化中断状态再重建Worker验证，不将其描述成实际OS强杀；已有独立HTTP取消/截止队列用例也随完整验收重新通过。阶段3维持已完成，后续阶段未开始。

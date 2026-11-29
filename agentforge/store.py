@@ -217,6 +217,46 @@ class Store:
             self._event(db, run_id, "running")
             return run_id
 
+    def bind_provider(self, run_id: str, owner: str, selected: str) -> str | None:
+        """Bind before any work; existing real execution is never automatically replayed."""
+        with self.transaction() as db:
+            row = self.guard(db, run_id, owner)
+            if selected not in {"fake", "chat_completions"}:
+                return "model_configuration"
+            started = db.execute(
+                "SELECT 1 FROM events WHERE run_id=? AND kind='agent_started'", (run_id,)
+            ).fetchone()
+            bound = db.execute(
+                "SELECT 1 FROM events WHERE run_id=? AND kind='provider_bound'", (run_id,)
+            ).fetchone()
+            artifacts = db.execute("SELECT 1 FROM artifacts WHERE run_id=?", (run_id,)).fetchone()
+            # Include pre-binding stage1/3 databases, whose provider defaults to fake.
+            if row["provider"] == "chat_completions" or started:
+                return "model_interrupted"
+            if (bound or artifacts) and row["provider"] != selected:
+                return "model_configuration"
+            if not bound:
+                db.execute("UPDATE runs SET provider=? WHERE id=?", (selected, run_id))
+                self._event(db, run_id, "provider_bound", provider=selected)
+        return None
+
+    def mark_model_cleanup_unconfirmed(self) -> None:
+        """Caller holds worker.lock, but cannot confirm the old request has stopped.
+
+        Fence business writes and expose the interruption without claiming new work.
+        The persistent request journal must remain intact.
+        """
+        with self.transaction() as db:
+            for row in db.execute("SELECT * FROM runs WHERE status='running'").fetchall():
+                db.execute(
+                    """UPDATE runs SET status='needs_attention',error='cleanup_unconfirmed',
+                    owner=NULL,lease_until=NULL,updated_at=? WHERE id=?""",
+                    (time.time(), row["id"]),
+                )
+                self._event(
+                    db, row["id"], "needs_attention", row["node"], reason="cleanup_unconfirmed"
+                )
+
     def heartbeat(self, run_id: str, owner: str, lease: float) -> bool:
         with self.transaction() as db:
             now = time.time()
