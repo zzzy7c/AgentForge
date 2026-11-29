@@ -1,0 +1,18 @@
+name: Stage 1 offline
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  offline:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .agentforge/ci
+      - run: ./.agentforge/ci/Scripts/python -m pip install -r requirements-stage1.lock
+      - run: ./.agentforge/ci/Scripts/python scripts/verify_stage1.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage1-evidence
+          path: docs/stage1/evidence

@@ -4,9 +4,9 @@
 
 - 项目目录名为 `AgentForge`。
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
-- 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；尚未实现平台 API、Worker 或页面。
+- 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；尚未实现页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；后续阶段尚未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2及以后尚未开始。
 
 ## 开发约束
 
@@ -30,3 +30,24 @@
 - 阶段0已于2026-11-29验收完成；专用演示仓库 `https://github.com/zzzy7c/test`，目标 `main`，三个 Issue URL 见任务清单。
 - `.\.venv\Scripts\python scripts/publish_stage0.py`：仅发布用户已授权的固定演示基线及3个 Issue，需当前进程 `GH_TOKEN`；不同远程基线拒绝覆盖，推送前核对 bundle SHA，重复执行分页按标记复用 Issue，不创建 PR；两个验证/发布脚本禁止 Python 优化模式（-O）。
 - 用户级环境变量不会自动出现在已运行的进程中；PowerShell 使用 `[Environment]::GetEnvironmentVariable(变量名,'User')` 读取后赋给相应 `$env:` 变量，不输出密钥值。
+
+## 阶段1新增约定（已验收）
+
+- 后端位于 `agentforge`，启动、接口、数据与恢复约定见 `docs/stage1/README.md`。
+- 完整依赖锁为 `requirements-stage1.lock`；新增 LangGraph、SQLite checkpointer、Uvicorn，阶段0锁保持原样。
+- API 启动入口：`python -m uvicorn agentforge.api:create_app --factory --host 127.0.0.1 --port 8000`；Worker：`python -m agentforge.worker`。这些入口已在当前 Windows 环境完成启动及 HTTP 联调检查，记录见 `docs/stage1/REVIEW.md`；完整阶段验收已完成，记录见 `docs/stage1/REPORT.md`。
+- 两进程共用 `AGENTFORGE_DATA_DIR`（默认当前目录 `.agentforge`）；业务库与 checkpoint 库分离，Worker 文件锁不能在运行中删除。仅支持本机磁盘上的单任务执行。
+- 当前唯一运行 Provider 为离线 Fake，不读取 Issue、不调用真实模型、不执行真实测试、不发布。
+- 阶段1测试代码为 `tests/unit/test_stage1.py`，实现轮未执行测试；后续检查已运行默认 pytest（15通过）、Ruff check/format、含 `agentforge` 的 mypy（16源文件）、pip check、字节码编译及实际双 Worker/强杀恢复检查。未跑真实模型/GitHub 或跨平台验收。
+- 遗留补齐规划与新增验收标准见 `docs/stage1/ACCEPTANCE.md` 和 `docs/PLAN.md`；阶段1补充用例已完成验收，正式结果见 `docs/stage1/REPORT.md`。阶段2负责工具硬终止，阶段3负责模型请求有界退出，这些后续要求尚未实现。
+
+## 阶段1验收工具约定
+
+- `scripts/verify_stage1.py` 使用当前解释器执行离线测试、Ruff、mypy、pip check、依赖快照及字节码编译，默认证据输出到 `docs/stage1/evidence`；禁止 Python 优化模式。
+- 新增 `tests/unit/test_stage1_faults.py`、`tests/unit/test_stage1_process.py`；默认 pytest 包括真实 HTTP、进程强杀与默认30秒租约演练，运行约2分钟。
+- `scripts/stage1_worker_fixture.py` 是私有测试驱动，不向平台 API 暴露故障开关。`tests/offline/sitecustomize.py` 仅用于 Python 子进程的 socket/DNS 外连阻断，允许 loopback；不代表 OS 防火墙或原生程序沙箱。
+- 验收器使用子进程环境允许列表移除凭证；`STAGE1_EVIDENCE_DIR` 是测试产物路径，`--evidence` 可设置验收输出目录，不属于业务配置。
+- `.github/workflows/stage1.yml` 为最小 Windows/Python 3.12 离线 CI；远程运行未触发时不能声称托管 CI 通过。
+- `.agentforge` 存放本机运行数据及隔离环境，已从 Git 和 Ruff 扫描中排除；不要把环境或数据库作为正式验收证据提交。
+
+- 已验证完整验收命令：`.\.agentforge\stage1-clean\Scripts\python scripts/verify_stage1.py`（隔离环境先按 `requirements-stage1.lock` 安装）。当前 Windows/Python 3.12.7：30项测试通过、Ruff检查/35文件格式通过、mypy 21源文件通过、pip check/字节码编译通过；无阶段1阻塞项。阶段2及以后未实施。
