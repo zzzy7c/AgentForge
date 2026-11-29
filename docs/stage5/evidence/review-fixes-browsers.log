@@ -1,0 +1,7 @@
+
+> agentforge-ui@0.1.0 test:browsers
+> playwright test
+
+Error: http://127.0.0.1:8000 is already used, make sure that nothing is running on the port/url or set reuseExistingServer:true in config.webServer.
+
+[1A[2K

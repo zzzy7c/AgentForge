@@ -8,9 +8,9 @@ test('persistent evidence, literal HTML, approval and rejection, submit and canc
  await expect(page.locator('pre').last()).toContainText('[显示已截断]');
  expect(await page.evaluate(()=>('pwned' in window))).toBe(false);
  await page.getByRole('button',{name:'批准当前摘要'}).click();
- await expect(page.locator('article')).toContainText('已批准，等待阶段5发布器');
+ await expect(page.locator('article')).toContainText('已批准，当前材料已绑定');
  await page.reload();
- await expect(page.locator('article')).toContainText('已批准，等待阶段5发布器');
+ await expect(page.locator('article')).toContainText('已批准，当前材料已绑定');
  await page.screenshot({path:'../docs/stage4/evidence/page.png',fullPage:true});
  await page.getByRole('button',{name:'拒绝',exact:true}).click();
  await expect(page.locator('article h2')).toHaveText('cancelled');
@@ -50,5 +50,27 @@ test('recorded real artifacts expose full stress Diff and logs before approval',
  await expect(page.locator('article')).toContainText('DIFF_END');
  await expect(page.locator('article')).toContainText('LOG_END');
  await page.getByRole('button',{name:'批准当前摘要'}).click();
- await expect(page.locator('article')).toContainText('已批准，等待阶段5发布器');
+ await expect(page.locator('article')).toContainText('已批准，当前材料已绑定');
+});
+
+test('publishing task exposes reconciliation after API interruption',async({page})=>{
+ const seeded=await (await page.request.post('/__fixture/reset')).json();
+ const response=await page.request.get(`/runs/${seeded.ready}`);
+ const run={...await response.json(),status:'publishing',provider:'chat_completions'};
+ const review=await (await page.request.get(`/runs/${seeded.ready}/review`)).json();
+ let reconciliations=0;
+ await page.route(`**/runs/${seeded.ready}`,route=>route.fulfill({json:run}));
+ await page.route(`**/runs/${seeded.ready}/review`,route=>route.fulfill({json:{...review,approval:{approved:1}}}));
+ await page.route(`**/runs/${seeded.ready}/publish`,async route=>{
+  expect(route.request().postDataJSON()).toEqual({digest:review.digest,approved:true});
+  reconciliations++;run.status='completed';await route.fulfill({json:{id:run.id}});
+ });
+ await page.goto('/');
+ await page.locator('aside button').filter({hasText:seeded.ready.slice(0,8)}).click();
+ await expect(page.locator('article h2')).toHaveText('publishing');
+ const button=page.getByRole('button',{name:'发布 / 核对 Draft PR',exact:true});
+ await expect(button).toBeEnabled();
+ await button.click();
+ await expect(page.locator('article h2')).toHaveText('completed');
+ expect(reconciliations).toBe(1);
 });

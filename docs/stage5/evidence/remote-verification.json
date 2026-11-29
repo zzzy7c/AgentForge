@@ -1,0 +1,14 @@
+{
+  "draft_open_unmerged": true,
+  "one_pr": true,
+  "one_commit": true,
+  "parent_base_matches": true,
+  "main_unchanged": true,
+  "only_app_py": true,
+  "approved_file_bytes_match": true,
+  "approved_diff_matches": true,
+  "repeat_publication_same_result": true,
+  "app_sha256": "0cb6c1755968b4e37d9138f64a740d06546e5506e318945a4fe0cdc7cd12a039",
+  "commit_sha": "0800d48c0fd765fbd146a506155168211904ea61",
+  "pr_url": "https://github.com/zzzy7c/test/pull/4"
+}

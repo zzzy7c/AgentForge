@@ -1,6 +1,5 @@
 """Frozen-task workflow. Trusted tester, at most two repair rounds, no publication."""
 
-import ast
 import hashlib
 import json
 from typing import Any
@@ -9,6 +8,20 @@ from agentforge.model import ModelClient, ModelError, Patch, Plan, Review
 from agentforge.policy import validate_source
 from agentforge.store import Store
 from agentforge.tools import BASE, ROOT, Runtime, ToolError, Workspace, command
+
+
+def acceptance_command(source: str) -> list[str]:
+    """Let pytest collect fixtures and parameterized cases from frozen source."""
+    return [
+        "python",
+        "-c",
+        "import sys,tempfile,pathlib,pytest;sys.path.insert(0,'/workspace');"
+        "p=pathlib.Path(tempfile.mkdtemp())/'test_frozen.py';"
+        + "p.write_text("
+        + repr(source)
+        + ",encoding='utf-8');"
+        + "sys.exit(pytest.main(['-q','-p','no:cacheprovider',str(p)]))",
+    ]
 
 
 def execute(
@@ -77,21 +90,7 @@ def execute(
             }
             checks["acceptance"] = runtime.runner._execute(
                 workspace,
-                [
-                    "python",
-                    "-c",
-                    "import sys;sys.path.insert(0,'/workspace');exec("
-                    + repr(
-                        test.read_text(encoding="utf-8")
-                        + "\n"
-                        + "\n".join(
-                            n.name + "()"
-                            for n in ast.parse(test.read_text()).body
-                            if isinstance(n, ast.FunctionDef)
-                        )
-                    )
-                    + ")",
-                ],
+                acceptance_command(test.read_text(encoding="utf-8")),
                 guard,
                 120,
             )

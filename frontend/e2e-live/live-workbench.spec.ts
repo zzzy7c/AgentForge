@@ -116,7 +116,7 @@ test('real Issue run is inspectable, approvable and persistent after API restart
   await page.screenshot({path: resolve(root, 'docs/stage4/evidence/live-page.png'), fullPage: true});
 
   await page.getByRole('button', {name: '批准当前摘要'}).click();
-  await expect(page.locator('article')).toContainText('已批准，等待阶段5发布器');
+  await expect(page.locator('article')).toContainText('已批准，当前材料已绑定');
   const digest = review.digest as string;
   const oldApiPid = api.pid;
   await stop(api);
@@ -128,7 +128,7 @@ test('real Issue run is inspectable, approvable and persistent after API restart
   expect(api.pid).not.toBe(oldApiPid);
   await waitApi();
   await page.reload();
-  await expect(page.locator('article')).toContainText('已批准，等待阶段5发布器');
+  await expect(page.locator('article')).toContainText('已批准，当前材料已绑定');
   const persisted = await (await page.request.get(`/runs/${runId}/review`)).json();
   expect(persisted.approval.digest).toBe(digest);
   expect(persisted.approval.approved).toBe(1);

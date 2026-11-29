@@ -1,6 +1,7 @@
 """Private stage4 browser fixture; temporary business data, no external services."""
 
 import json
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -80,7 +81,9 @@ def main() -> None:
                 store._event(db, recorded.id, "model_usage", **usage["data"])
             return {"recorded": recorded.id}
 
-        uvicorn.run(app, host="127.0.0.1", port=8000)
+        uvicorn.run(
+            app, host="127.0.0.1", port=int(os.environ.get("AGENTFORGE_BROWSER_TEST_PORT", "8000"))
+        )
 
 
 if __name__ == "__main__":

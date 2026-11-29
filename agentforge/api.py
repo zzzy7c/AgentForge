@@ -94,6 +94,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def decide(run_id: str, body: Decision) -> Run:
         return store.decide(run_id, body.digest, body.approved)
 
+    @app.post("/runs/{run_id}/publish")
+    def publish_run(run_id: str, body: Decision) -> dict[str, Any]:
+        from agentforge.publisher import publish
+
+        if not body.approved:
+            raise Conflict("Explicit approval required")
+        return publish(store, settings.data_dir, run_id, body.digest)
+
     frontend = Path(__file__).resolve().parents[1] / "frontend" / "dist"
     if frontend.is_dir():
         app.mount("/assets", StaticFiles(directory=frontend / "assets"), name="assets")

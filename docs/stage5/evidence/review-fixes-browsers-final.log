@@ -1,0 +1,54 @@
+
+> agentforge-ui@0.1.0 test:browsers
+> playwright test
+
+
+[1A[2K[WebServer] INFO:     Started server process [31964]
+[1A[2K[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+
+[1A[2K[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+
+
+Running 15 tests using 1 worker
+
+
+
+[1A[2K(node:31916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K(node:31916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[1/15] [chromium] › e2e\workbench.spec.ts:2:1 › persistent evidence, literal HTML, approval and rejection, submit and cancel
+[1A[2K[2/15] [chromium] › e2e\workbench.spec.ts:23:1 › interrupted task offers recovery and preserves completed boundary
+[1A[2K[3/15] [chromium] › e2e\workbench.spec.ts:33:1 › narrow viewport stacks task list and detail
+[1A[2K[4/15] [chromium] › e2e\workbench.spec.ts:41:1 › recorded real artifacts expose full stress Diff and logs before approval
+[1A[2K[5/15] [chromium] › e2e\workbench.spec.ts:56:1 › publishing task exposes reconciliation after API interruption
+
+
+[1A[2K(node:15216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1A[2K(node:15216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[6/15] [firefox] › e2e\workbench.spec.ts:2:1 › persistent evidence, literal HTML, approval and rejection, submit and cancel
+[1A[2K[7/15] [firefox] › e2e\workbench.spec.ts:23:1 › interrupted task offers recovery and preserves completed boundary
+[1A[2K[8/15] [firefox] › e2e\workbench.spec.ts:33:1 › narrow viewport stacks task list and detail
+[1A[2K[9/15] [firefox] › e2e\workbench.spec.ts:41:1 › recorded real artifacts expose full stress Diff and logs before approval
+[1A[2K[10/15] [firefox] › e2e\workbench.spec.ts:56:1 › publishing task exposes reconciliation after API interruption
+
+
+[1A[2K(node:33828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1A[2K(node:33828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[11/15] [webkit] › e2e\workbench.spec.ts:2:1 › persistent evidence, literal HTML, approval and rejection, submit and cancel
+[1A[2K[12/15] [webkit] › e2e\workbench.spec.ts:23:1 › interrupted task offers recovery and preserves completed boundary
+[1A[2K[13/15] [webkit] › e2e\workbench.spec.ts:33:1 › narrow viewport stacks task list and detail
+[1A[2K[14/15] [webkit] › e2e\workbench.spec.ts:41:1 › recorded real artifacts expose full stress Diff and logs before approval
+[1A[2K[15/15] [webkit] › e2e\workbench.spec.ts:56:1 › publishing task exposes reconciliation after API interruption
+[1A[2K  15 passed (18.9s)

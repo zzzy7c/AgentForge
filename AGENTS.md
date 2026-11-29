@@ -6,7 +6,7 @@
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
 - 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；阶段4新增本地React页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5及以后未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5已于2026-11-29完成验收，阶段6未开始。
 
 ## 开发约束
 
@@ -95,3 +95,16 @@
 - 真实页面验收修复：test:live先检查8001端口，再通过私有scripts.stage4_live_api入口的随机实例标识确认服务归属；产品API没有identity路由。npm run test:harness为5项无模型离线回归，已加入前端CI步骤；最新修复的检查记录见stage4/REPORT末尾，不将旧真实模型/CI记录视为修复后重跑。
 
 - 上述脚本修复后完整离线复验87项测试、Ruff、mypy（36源文件）、依赖/编译/外网阻断均通过；5项harness及12项浏览器通过，证据stage4/evidence/review-fixes-regression。修复后未重跑付费模型/托管CI。
+
+## 阶段5新增约定（已验收）
+
+- 发布器 agentforge/publisher.py；POST /runs/{id}/publish 需当前digest及approved=true，页面有独立发布/核对按钮；批准本身不发布。
+- API进程显式配置GH_TOKEN，建议仅演示仓库Contents/PR写权限；不向Worker/容器/模型传Token。GitHub Git Database API创建提交和专用引用，不调用带凭证Git CLI。
+- publications表登记摘要/分支/commit/PR；与Worker共用worker.lock。结果不确定needs_attention，通过publish核对远程结果，不删登记、不强推、不直接写main。
+- 本轮新增10项离线测试通过，完整检查及逐项验收见docs/stage5/REPORT.md；前端check/build、5项harness、三浏览器12项通过。后续真实发布验收结果见下文。
+
+- 阶段5真实准备：scripts/prepare_stage5_live.py只运行真实任务并导出材料、不审批不发布。首次square暴露参数化测试调用缺陷，agent.py改为容器pytest收集冻结测试；新增正反回归后完整98项离线检查通过。新真实square任务三项验证通过、5次模型请求，停awaiting_approval，证据docs/stage5/evidence/live-preapproval.json与REVIEW.md；此为审批前快照，后续已批准并发布，见下文。
+
+- 阶段5真实验收完成：页面人工批准+聊天确认后通过产品publish API创建 https://github.com/zzzy7c/test/pull/4 ，commit 0800d48c0fd765fbd146a506155168211904ea61；远程app.py逐字节与批准补丁一致，main未变，重复POST复用同一PR。审批/发布/核对证据见docs/stage5/evidence，正式逐项结论见REPORT.md。故障丢响应、默认分支前移及认证/限流为模拟，不宣称真实断网/强杀/托管CI复验。阶段6未开始，不自动合并PR。
+
+- 阶段5审查修复：发布取得worker.lock后先检查active-model.json并复用容器回收门禁；未确认停止时拒绝全部远程写入。publishing任务可从页面发起核对；真实准备脚本写入前验证完整真实配置，结束核对非模拟产物。私有浏览器夹具支持AGENTFORGE_BROWSER_TEST_PORT（默认8000，本轮8002），三浏览器15项通过；完整109项测试、Ruff、mypy39源文件、依赖/编译/外网阻断通过，证据见stage5/evidence/review-fixes-final-regression，不将旧真实PR当作修复后复跑。

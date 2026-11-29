@@ -1,0 +1,35 @@
+{
+  "sha": "0800d48c0fd765fbd146a506155168211904ea61",
+  "node_id": "C_kwDOWABPhNoAKDA4MDBkNDhjMGZkNzY1ZmJkMTQ2YTUwNjE1NTE2ODIxMTkwNGVhNjE",
+  "url": "https://api.github.com/repos/zzzy7c/test/git/commits/0800d48c0fd765fbd146a506155168211904ea61",
+  "html_url": "https://github.com/zzzy7c/test/commit/0800d48c0fd765fbd146a506155168211904ea61",
+  "author": {
+    "name": "AgentForge",
+    "email": "agentforge@localhost",
+    "date": "2026-11-29T00:00:00Z"
+  },
+  "committer": {
+    "name": "AgentForge",
+    "email": "agentforge@localhost",
+    "date": "2026-11-29T00:00:00Z"
+  },
+  "tree": {
+    "sha": "8d477968c010f81cb395423c6f222978eb384648",
+    "url": "https://api.github.com/repos/zzzy7c/test/git/trees/8d477968c010f81cb395423c6f222978eb384648"
+  },
+  "message": "fix: resolve https://github.com/zzzy7c/test/issues/2\n\nApproval: 2e828a56dc66f15426d234f5e1acf49143a32896bf9aa677ef2cbb868e1d96ad",
+  "parents": [
+    {
+      "sha": "470c13261a0a2474cda709645381a7779165083a",
+      "url": "https://api.github.com/repos/zzzy7c/test/git/commits/470c13261a0a2474cda709645381a7779165083a",
+      "html_url": "https://github.com/zzzy7c/test/commit/470c13261a0a2474cda709645381a7779165083a"
+    }
+  ],
+  "verification": {
+    "verified": false,
+    "reason": "unsigned",
+    "signature": null,
+    "payload": null,
+    "verified_at": null
+  }
+}

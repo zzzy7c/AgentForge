@@ -1,0 +1,228 @@
+{
+  "case": "default_lease",
+  "run": {
+    "id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "awaiting_approval",
+    "node": "reviewer",
+    "cancel_requested": false,
+    "created_at": 1795958920.5207498,
+    "updated_at": 1795958983.9025137,
+    "lease_until": null,
+    "error": null,
+    "provider": "fake"
+  },
+  "pids": [
+    1956,
+    8748,
+    33260,
+    32500
+  ],
+  "events": [
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795958920.5219164,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795958921.832924,
+      "data": {}
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 3,
+      "kind": "provider_bound",
+      "node": null,
+      "created_at": 1795958921.8391173,
+      "data": {
+        "provider": "fake"
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 4,
+      "kind": "node_completed",
+      "node": "planner",
+      "created_at": 1795958921.8728447,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 5,
+      "kind": "needs_attention",
+      "node": null,
+      "created_at": 1795958982.7422605,
+      "data": {
+        "reason": "lease_lost"
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 6,
+      "kind": "resumed",
+      "node": null,
+      "created_at": 1795958982.8516498,
+      "data": {}
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 7,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795958983.8506422,
+      "data": {}
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 8,
+      "kind": "node_completed",
+      "node": "coder",
+      "created_at": 1795958983.866686,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 9,
+      "kind": "node_completed",
+      "node": "tester",
+      "created_at": 1795958983.8814852,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 10,
+      "kind": "node_completed",
+      "node": "reviewer",
+      "created_at": 1795958983.8948865,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "seq": 11,
+      "kind": "awaiting_approval",
+      "node": "reviewer",
+      "created_at": 1795958983.9030735,
+      "data": {
+        "error": null
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "node": "planner",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "planner",
+        "simulated": true,
+        "summary": "Offline planner completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
+      "created_at": 1795958921.8728447
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "node": "coder",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "coder",
+        "simulated": true,
+        "summary": "Offline coder completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "37e0541df0816245f19defc111faed643979a229506f21b5e4977338fece37b5",
+      "created_at": 1795958983.8651807
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "node": "tester",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "tester",
+        "simulated": true,
+        "summary": "Offline tester completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "899e17574429aefa4b49aa9d0ac00a597866211b932df66c9488c5de99e8d3b0",
+      "created_at": 1795958983.8814852
+    },
+    {
+      "run_id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+      "node": "reviewer",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "reviewer",
+        "simulated": true,
+        "summary": "Offline reviewer completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "23fcd8658c08811363b4bfa29a36f60305fbe2df3e9428480c512d88f4e013b8",
+      "created_at": 1795958983.8948865
+    }
+  ],
+  "lease_deadline": 1795958981.862013,
+  "detected_at": 1795958982.7741003,
+  "competitor_pid": 33260,
+  "running_before_kill": {
+    "id": "faba1bae-a313-44ee-a869-6e5507803c8f",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "running",
+    "node": "coder",
+    "cancel_requested": false,
+    "created_at": 1795958920.5207498,
+    "updated_at": 1795958921.8812225,
+    "lease_until": 1795958981.862013,
+    "error": null,
+    "provider": "fake"
+  },
+  "queued_during_live_owner": {
+    "id": "50eb21ba-91f0-4933-8858-182698e97b6d",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "queued",
+    "node": null,
+    "cancel_requested": false,
+    "created_at": 1795958920.5279436,
+    "updated_at": 1795958920.5279436,
+    "lease_until": null,
+    "error": null,
+    "provider": "fake"
+  },
+  "second_run": {
+    "id": "50eb21ba-91f0-4933-8858-182698e97b6d",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "awaiting_approval",
+    "node": "reviewer",
+    "cancel_requested": false,
+    "created_at": 1795958920.5279436,
+    "updated_at": 1795958982.839047,
+    "lease_until": null,
+    "error": null,
+    "provider": "fake"
+  }
+}

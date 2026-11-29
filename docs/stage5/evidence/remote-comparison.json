@@ -1,0 +1,141 @@
+{
+  "url": "https://api.github.com/repos/zzzy7c/test/compare/470c13261a0a2474cda709645381a7779165083a...0800d48c0fd765fbd146a506155168211904ea61",
+  "html_url": "https://github.com/zzzy7c/test/compare/470c13261a0a2474cda709645381a7779165083a...0800d48c0fd765fbd146a506155168211904ea61",
+  "permalink_url": "https://github.com/zzzy7c/test/compare/zzzy7c:470c132...zzzy7c:0800d48",
+  "diff_url": "https://github.com/zzzy7c/test/compare/470c13261a0a2474cda709645381a7779165083a...0800d48c0fd765fbd146a506155168211904ea61.diff",
+  "patch_url": "https://github.com/zzzy7c/test/compare/470c13261a0a2474cda709645381a7779165083a...0800d48c0fd765fbd146a506155168211904ea61.patch",
+  "base_commit": {
+    "sha": "470c13261a0a2474cda709645381a7779165083a",
+    "node_id": "C_kwDOWABPhNoAKDQ3MGMxMzI2MWEwYTI0NzRjZGE3MDk2NDUzODFhNzc3OTE2NTA4M2E",
+    "commit": {
+      "author": {
+        "name": "AgentForge Fixture",
+        "email": "fixture@agentforge.invalid",
+        "date": "2026-11-28T00:00:00Z"
+      },
+      "committer": {
+        "name": "AgentForge Fixture",
+        "email": "fixture@agentforge.invalid",
+        "date": "2026-11-28T00:00:00Z"
+      },
+      "message": "test: 冻结演示基线",
+      "tree": {
+        "sha": "e29ec9fc851ad8eabe020d5b309ff80dfe081bf5",
+        "url": "https://api.github.com/repos/zzzy7c/test/git/trees/e29ec9fc851ad8eabe020d5b309ff80dfe081bf5"
+      },
+      "url": "https://api.github.com/repos/zzzy7c/test/git/commits/470c13261a0a2474cda709645381a7779165083a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/zzzy7c/test/commits/470c13261a0a2474cda709645381a7779165083a",
+    "html_url": "https://github.com/zzzy7c/test/commit/470c13261a0a2474cda709645381a7779165083a",
+    "comments_url": "https://api.github.com/repos/zzzy7c/test/commits/470c13261a0a2474cda709645381a7779165083a/comments",
+    "author": null,
+    "committer": null,
+    "parents": []
+  },
+  "merge_base_commit": {
+    "sha": "470c13261a0a2474cda709645381a7779165083a",
+    "node_id": "C_kwDOWABPhNoAKDQ3MGMxMzI2MWEwYTI0NzRjZGE3MDk2NDUzODFhNzc3OTE2NTA4M2E",
+    "commit": {
+      "author": {
+        "name": "AgentForge Fixture",
+        "email": "fixture@agentforge.invalid",
+        "date": "2026-11-28T00:00:00Z"
+      },
+      "committer": {
+        "name": "AgentForge Fixture",
+        "email": "fixture@agentforge.invalid",
+        "date": "2026-11-28T00:00:00Z"
+      },
+      "message": "test: 冻结演示基线",
+      "tree": {
+        "sha": "e29ec9fc851ad8eabe020d5b309ff80dfe081bf5",
+        "url": "https://api.github.com/repos/zzzy7c/test/git/trees/e29ec9fc851ad8eabe020d5b309ff80dfe081bf5"
+      },
+      "url": "https://api.github.com/repos/zzzy7c/test/git/commits/470c13261a0a2474cda709645381a7779165083a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/zzzy7c/test/commits/470c13261a0a2474cda709645381a7779165083a",
+    "html_url": "https://github.com/zzzy7c/test/commit/470c13261a0a2474cda709645381a7779165083a",
+    "comments_url": "https://api.github.com/repos/zzzy7c/test/commits/470c13261a0a2474cda709645381a7779165083a/comments",
+    "author": null,
+    "committer": null,
+    "parents": []
+  },
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "commits": [
+    {
+      "sha": "0800d48c0fd765fbd146a506155168211904ea61",
+      "node_id": "C_kwDOWABPhNoAKDA4MDBkNDhjMGZkNzY1ZmJkMTQ2YTUwNjE1NTE2ODIxMTkwNGVhNjE",
+      "commit": {
+        "author": {
+          "name": "AgentForge",
+          "email": "agentforge@localhost",
+          "date": "2026-11-29T00:00:00Z"
+        },
+        "committer": {
+          "name": "AgentForge",
+          "email": "agentforge@localhost",
+          "date": "2026-11-29T00:00:00Z"
+        },
+        "message": "fix: resolve https://github.com/zzzy7c/test/issues/2\n\nApproval: 2e828a56dc66f15426d234f5e1acf49143a32896bf9aa677ef2cbb868e1d96ad",
+        "tree": {
+          "sha": "8d477968c010f81cb395423c6f222978eb384648",
+          "url": "https://api.github.com/repos/zzzy7c/test/git/trees/8d477968c010f81cb395423c6f222978eb384648"
+        },
+        "url": "https://api.github.com/repos/zzzy7c/test/git/commits/0800d48c0fd765fbd146a506155168211904ea61",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/zzzy7c/test/commits/0800d48c0fd765fbd146a506155168211904ea61",
+      "html_url": "https://github.com/zzzy7c/test/commit/0800d48c0fd765fbd146a506155168211904ea61",
+      "comments_url": "https://api.github.com/repos/zzzy7c/test/commits/0800d48c0fd765fbd146a506155168211904ea61/comments",
+      "author": null,
+      "committer": null,
+      "parents": [
+        {
+          "sha": "470c13261a0a2474cda709645381a7779165083a",
+          "url": "https://api.github.com/repos/zzzy7c/test/commits/470c13261a0a2474cda709645381a7779165083a",
+          "html_url": "https://github.com/zzzy7c/test/commit/470c13261a0a2474cda709645381a7779165083a"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "fa029ad465b43cf1064ca525d086586296a3611a",
+      "filename": "app.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/zzzy7c/test/blob/0800d48c0fd765fbd146a506155168211904ea61/app.py",
+      "raw_url": "https://github.com/zzzy7c/test/raw/0800d48c0fd765fbd146a506155168211904ea61/app.py",
+      "contents_url": "https://api.github.com/repos/zzzy7c/test/contents/app.py?ref=0800d48c0fd765fbd146a506155168211904ea61",
+      "patch": "@@ -1,3 +1,4 @@\n+#!/usr/bin/env python3\n from fastapi import FastAPI\n \n app = FastAPI()\n@@ -15,7 +16,7 @@ def greet(name: str = \"World\") -> dict[str, str]:\n \n @app.get(\"/square\")\n def square(value: int) -> dict[str, int]:\n-    return {\"result\": value + value}\n+    return {\"result\": value * value}\n \n \n @app.get(\"/items\")"
+    }
+  ]
+}

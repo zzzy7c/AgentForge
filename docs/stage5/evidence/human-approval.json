@@ -1,0 +1,11 @@
+{
+  "run_id": "d84edfc7-cc70-4c89-8ea7-dfc56b7ade99",
+  "approval": {
+    "run_id": "d84edfc7-cc70-4c89-8ea7-dfc56b7ade99",
+    "digest": "2e828a56dc66f15426d234f5e1acf49143a32896bf9aa677ef2cbb868e1d96ad",
+    "approved": 1,
+    "actor": "local-user",
+    "created_at": 1795957842.472609
+  },
+  "chat_confirmation": "用户在本聊天确认：批准了"
+}
