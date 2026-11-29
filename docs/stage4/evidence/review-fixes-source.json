@@ -1,0 +1,19 @@
+{
+  "scope": "post-review harness fixes; no paid model or hosted CI rerun",
+  "source_sha256": {
+    "frontend/test-support/live-harness.ts": "d71d3f59bb1000cb696587fedb2b46715613c65fa916e9ef3682c3d65f4484be",
+    "frontend/e2e-live/live-workbench.spec.ts": "0340d50e55289fe33f0c383714fb1903d25a58fd1e16414963acaa87d810b621",
+    "frontend/e2e-harness/live-harness.spec.ts": "7ac0de59b42a5646c8eb8769b0beceb9be959f5315457599b8a787d0f0ce3dfe",
+    "frontend/playwright.harness.config.ts": "716d54f7d37e032a237a01fafc135c3f407f92251051462696e775c60f238af1",
+    "frontend/package.json": "905133d67f0ae6bf37d979c5cfb5e08400e8c598994915c05034ccfe2e56a5b9",
+    ".github/workflows/stage1.yml": "7d56f75201408e70685519fbd6e0290f1aaaa9eb4eb6dad4c6fb4e195f99dba5",
+    "scripts/stage4_live_api.py": "2809c689182998fcf85b70e7385711a64cb0e6bad37a469cf8afcfa53dc92101",
+    "tests/unit/test_stage4.py": "27a79cc8670f5464018b06d161957c10a66da7d6e360c08dd29b9013c45be097"
+  },
+  "harness_tests": 5,
+  "stage4_python_tests": 4,
+  "browser_tests": 12,
+  "frontend_check": "passed",
+  "frontend_build": "passed",
+  "private_fixture_identity": "tested using FastAPI TestClient; unavailable on product entrypoint"
+}

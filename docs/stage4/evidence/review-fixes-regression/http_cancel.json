@@ -1,0 +1,96 @@
+{
+  "case": "http_cancel",
+  "run": {
+    "id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "cancelled",
+    "node": "coder",
+    "cancel_requested": true,
+    "created_at": 1795955804.523265,
+    "updated_at": 1795955805.8657403,
+    "lease_until": null,
+    "error": "cancelled",
+    "provider": "fake"
+  },
+  "pids": [
+    32772,
+    10216
+  ],
+  "events": [
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795955804.5242712,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795955805.7659934,
+      "data": {}
+    },
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "seq": 3,
+      "kind": "provider_bound",
+      "node": null,
+      "created_at": 1795955805.7715285,
+      "data": {
+        "provider": "fake"
+      }
+    },
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "seq": 4,
+      "kind": "node_completed",
+      "node": "planner",
+      "created_at": 1795955805.804288,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "seq": 5,
+      "kind": "cancel_requested",
+      "node": null,
+      "created_at": 1795955805.8486626,
+      "data": {
+        "reason": "cancelled"
+      }
+    },
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "seq": 6,
+      "kind": "cancelled",
+      "node": "coder",
+      "created_at": 1795955805.866282,
+      "data": {
+        "error": "cancelled"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": "74b0c92f-43b3-4265-bf0b-d3af6cee660d",
+      "node": "planner",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "planner",
+        "simulated": true,
+        "summary": "Offline planner completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
+      "created_at": 1795955805.804288
+    }
+  ]
+}

@@ -16,3 +16,38 @@ jobs:
         with:
           name: stage1-evidence
           path: docs/stage1/evidence
+  frontend:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: ./.venv/Scripts/python -m pip install -r requirements-stage1.lock
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run check
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - run: npx playwright install chromium firefox webkit
+        working-directory: frontend
+      - run: npm run test:browsers
+        working-directory: frontend
+      - run: npm run test:harness
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage4-browser-evidence
+          path: |
+            docs/stage4/evidence/browser.json
+            docs/stage4/evidence/page.png
+            docs/stage4/evidence/harness-review-fixes.json
+            frontend/test-results

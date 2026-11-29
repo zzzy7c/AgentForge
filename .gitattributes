@@ -1,0 +1,2 @@
+# Frozen acceptance files are byte-hashed; checkout must preserve LF on Windows.
+tests/acceptance/*.py text eol=lf

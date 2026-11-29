@@ -1,0 +1,13 @@
+
+> agentforge-ui@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.2.2 building client environment for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.26 kB
+dist/assets/index-D4tQaNzi.css    1.12 kB │ gzip:  0.59 kB
+dist/assets/index-magqhd3s.js   197.54 kB │ gzip: 62.82 kB
+✓ built in 824ms

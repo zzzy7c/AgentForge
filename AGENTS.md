@@ -4,9 +4,9 @@
 
 - 项目目录名为 `AgentForge`。
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
-- 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；尚未实现页面。
+- 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；阶段4新增本地React页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4及以后未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5及以后未开始。
 
 ## 开发约束
 
@@ -75,3 +75,23 @@
 - 阶段3恢复审查修复：执行前持久绑定Provider，真实中断任务不得通过移除配置降级Fake；已有Fake执行也不得切换真实。残留active-model.json时先将running转needs_attention/cleanup_unconfirmed并撤销owner/lease，再拒绝领取；保留登记和取消标志。新增9项回归，实际复验结果见阶段3REPORT及evidence/regression/summary.json。
 
 - 本次恢复修复后完整复验：83项默认测试、Ruff check/format、mypy（33源文件）、pip check、compileall及Python外网阻断全部通过；evidence/regression/summary.json对应当前源码。真实模型本轮未重跑，沿用已有真实证据。
+
+## 阶段4新增约定
+
+- frontend 为 React/TypeScript/Vite，精确直接依赖及传递依赖见 package.json/package-lock.json；构建产物与 node_modules 不提交。
+- 在frontend目录执行 npm ci、npm run check、npm run build；构建后API同源提供页面，仍用 --host 127.0.0.1 --port 8000 启动。不启用跨域开发服务。
+- 新增review/decision API及业务库approvals表，摘要绑定全部产物；批准只记录决定，不发布，拒绝取消。阶段5必须再次验证当前摘要。
+- 恢复接口拒绝真实执行和cleanup_unconfirmed；不能删除执行登记绕过人工核对。页面显示截断标记，分页与限制见 docs/stage4/README.md。
+- frontend目录 npx playwright install chromium 后 npx playwright test：临时本机8000端口浏览器验收，使用scripts/stage4_browser_fixture.py，不接触业务库。证据 docs/stage4/evidence；完整后端检查沿用 verify_stage1.py --evidence docs/stage4/evidence/regression。86项测试及前端构建/两项浏览器测试已通过，报告列明未测范围。
+
+- 阶段4补验：frontend目录 npm run test:browsers 使用Chromium/Firefox/WebKit共12项场景（先 npx playwright install chromium firefox webkit），包含390×844视口与历史真实材料加合成长日志压力；私有reset/recorded路由只在测试脚本注册。
+- frontend目录 npm run test:live 显式运行真实模型页面验收，使用阶段3配置、独立8001端口和stage4-live-*数据目录；API进程树停止并确认端口关闭后再启动核对审批。默认CI不运行付费模型。
+- 页面支持展开完整节点产物，用量单独展示；stage1.yml新增Windows前端job，实际托管运行结果见docs/stage4/evidence/ci.json及REPORT，不以本机结果替代。
+
+- `.gitattributes` 强制 tests/acceptance/*.py 按LF检出：这些冻结独立断言按字节SHA256校验，Windows托管检出不能转换为CRLF。首次远程CI由此失败，复验记录见阶段4报告。
+
+- 阶段4四项补验已实跑：真实greet页面闭环5次模型调用、Docker三项验证退出0、批准后实际API重启摘要一致；本机三浏览器12项通过，Windows托管Actions 46262022836的offline/frontend job均成功。首轮远程6失败由冻结断言检出CRLF触发，已固定LF复验；证据见docs/stage4/REPORT.md和evidence/ci-final-run。Linux宿主与手机真机仍未验。
+
+- 真实页面验收修复：test:live先检查8001端口，再通过私有scripts.stage4_live_api入口的随机实例标识确认服务归属；产品API没有identity路由。npm run test:harness为5项无模型离线回归，已加入前端CI步骤；最新修复的检查记录见stage4/REPORT末尾，不将旧真实模型/CI记录视为修复后重跑。
+
+- 上述脚本修复后完整离线复验87项测试、Ruff、mypy（36源文件）、依赖/编译/外网阻断均通过；5项harness及12项浏览器通过，证据stage4/evidence/review-fixes-regression。修复后未重跑付费模型/托管CI。

@@ -1,0 +1,427 @@
+..............................FF..............FFF..F.................... [ 83%]
+..............                                                           [100%]
+================================== FAILURES ===================================
+____________________ test_stage3_http_cancel_queue[cancel] ____________________
+
+rig = <test_stage1_process.Rig object at 0x0000021793C054C0>
+stop_mode = 'cancel'
+
+    @pytest.mark.parametrize("stop_mode", ["cancel", "deadline"])
+    def test_stage3_http_cancel_queue(rig: Rig, stop_mode: str) -> None:
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    
+        entered = threading.Event()
+        calls: list[dict[str, Any]] = []
+    
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self) -> None:
+                payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                calls.append(payload)
+                if len(calls) == 1:
+                    entered.set()
+                    time.sleep(4)  # Deliberate late result after cancellation/deadline.
+                schema = payload["response_format"]["json_schema"]["name"]
+                if schema == "Plan":
+                    result: dict[str, Any] = {"steps": ["trim"], "acceptance": ["trim"]}
+                elif schema == "Patch":
+                    result = {"path": "app.py", "before": "{name}", "after": "{name.strip()}"}
+                else:
+                    result = {"approved": True, "reason": "checked"}
+                body = json.dumps({"choices": [{"message": {"content": json.dumps(result)}}]}).encode()
+                try:
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                    pass
+    
+            def log_message(self, *args: Any) -> None:
+                pass
+    
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            rig.env.update(
+                {
+                    "AGENTFORGE_PROVIDER": "chat_completions",
+                    "AGENTFORGE_MODEL_URL": f"http://127.0.0.1:{server.server_port}",
+                    "AGENTFORGE_MODEL_MODEL": "offline-http",
+                    "AGENTFORGE_MODEL_KEY": "dummy",
+                }
+            )
+            first, second = rig.submit(), rig.submit()
+            process = rig.start(
+                "-m",
+                "scripts.stage3_worker_fixture",
+                str(rig.directory),
+                "30",
+            )
+>           assert entered.wait(10)
+E           assert False
+E            +  where False = wait(10)
+E            +    where wait = <threading.Event at 0x21793c06270: unset>.wait
+
+tests\unit\test_stage1_process.py:268: AssertionError
+___________________ test_stage3_http_cancel_queue[deadline] ___________________
+
+rig = <test_stage1_process.Rig object at 0x0000021793966E70>
+stop_mode = 'deadline'
+
+    @pytest.mark.parametrize("stop_mode", ["cancel", "deadline"])
+    def test_stage3_http_cancel_queue(rig: Rig, stop_mode: str) -> None:
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    
+        entered = threading.Event()
+        calls: list[dict[str, Any]] = []
+    
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self) -> None:
+                payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                calls.append(payload)
+                if len(calls) == 1:
+                    entered.set()
+                    time.sleep(4)  # Deliberate late result after cancellation/deadline.
+                schema = payload["response_format"]["json_schema"]["name"]
+                if schema == "Plan":
+                    result: dict[str, Any] = {"steps": ["trim"], "acceptance": ["trim"]}
+                elif schema == "Patch":
+                    result = {"path": "app.py", "before": "{name}", "after": "{name.strip()}"}
+                else:
+                    result = {"approved": True, "reason": "checked"}
+                body = json.dumps({"choices": [{"message": {"content": json.dumps(result)}}]}).encode()
+                try:
+                    self.send_response(200)
+                    self.end_headers()
+                    self.wfile.write(body)
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                    pass
+    
+            def log_message(self, *args: Any) -> None:
+                pass
+    
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            rig.env.update(
+                {
+                    "AGENTFORGE_PROVIDER": "chat_completions",
+                    "AGENTFORGE_MODEL_URL": f"http://127.0.0.1:{server.server_port}",
+                    "AGENTFORGE_MODEL_MODEL": "offline-http",
+                    "AGENTFORGE_MODEL_KEY": "dummy",
+                }
+            )
+            first, second = rig.submit(), rig.submit()
+            process = rig.start(
+                "-m",
+                "scripts.stage3_worker_fixture",
+                str(rig.directory),
+                "30",
+            )
+>           assert entered.wait(10)
+E           assert False
+E            +  where False = wait(10)
+E            +    where wait = <threading.Event at 0x21793964680: unset>.wait
+
+tests\unit\test_stage1_process.py:268: AssertionError
+___________________________ test_repairs[1-True-2] ____________________________
+
+tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_repairs_1_True_2_0')
+failures = 1, approved = True, expected = 2
+
+    @pytest.mark.parametrize("failures,approved,expected", [(1, True, 2), (4, True, 3), (0, False, 3)])
+    def test_repairs(tmp_path: Path, failures: int, approved: bool, expected: int) -> None:
+        store = Store(tmp_path / "db")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        owner = str(uuid.uuid4())
+        store.claim(owner, 30, 120)
+        workspace = Workspace(tmp_path / "tools", run.id, lambda *a, **kw: None)
+        workspace.create(run.issue_url)
+    
+        class RuntimeFixture:
+            runner = FakeRunner(failures)
+    
+        runtime: Any = RuntimeFixture()
+        try:
+            if failures > 2 or not approved:
+                with pytest.raises(ModelError, match="repair_exhausted"):
+                    execute(store, run.id, owner, runtime, workspace, FakeModel(approved))
+                assert not store.artifacts(run.id)
+            else:
+>               execute(store, run.id, owner, runtime, workspace, FakeModel())
+
+tests\unit\test_stage3.py:125: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <agentforge.store.Store object at 0x0000021793C0A630>
+run_id = '687be4b9-35be-4729-966b-626e4705cb03'
+owner = '5b8f1b62-7a1d-44dd-be79-1a5f04577e65'
+runtime = <test_stage3.test_repairs.<locals>.RuntimeFixture object at 0x00000217939A1BE0>
+workspace = <agentforge.tools.Workspace object at 0x0000021793C0AB70>
+client = <test_stage3.FakeModel object at 0x0000021793C0AC00>
+
+    def execute(
+        store: Store,
+        run_id: str,
+        owner: str,
+        runtime: Runtime,
+        workspace: Workspace,
+        client: ModelClient,
+    ) -> None:
+        def guard() -> None:
+            with store.transaction(timeout=0.5) as db:
+                store.guard(db, run_id, owner)
+    
+        def event(kind: str, **data: Any) -> None:
+            with store.transaction() as db:
+                store.guard(db, run_id, owner)
+                store._event(db, run_id, kind, **data)
+    
+        with store.transaction() as db:
+            store.guard(db, run_id, owner)
+            if db.execute(
+                "SELECT 1 FROM events WHERE run_id=? AND kind='agent_started'", (run_id,)
+            ).fetchone():
+                raise ModelError("model_interrupted")
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run_id,))
+            store._event(
+                db,
+                run_id,
+                "agent_started",
+                model=client.config["model"],
+                base_sha=BASE,
+                request_seconds=client.seconds,
+                calls_limit=client.limit,
+            )
+        tasks = json.loads((ROOT / "docs/stage0/evidence/tasks.json").read_text())
+        task = next(t for t in tasks if t["issue_url"] == store.get(run_id).issue_url)
+        test = ROOT / task["acceptance_test"]
+        if hashlib.sha256(test.read_bytes()).hexdigest() != task["acceptance_sha256"]:
+>           raise ToolError("baseline_mismatch")
+E           agentforge.tools.ToolError: baseline_mismatch
+
+agentforge\agent.py:51: ToolError
+___________________________ test_repairs[4-True-3] ____________________________
+
+tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_repairs_4_True_3_0')
+failures = 4, approved = True, expected = 3
+
+    @pytest.mark.parametrize("failures,approved,expected", [(1, True, 2), (4, True, 3), (0, False, 3)])
+    def test_repairs(tmp_path: Path, failures: int, approved: bool, expected: int) -> None:
+        store = Store(tmp_path / "db")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        owner = str(uuid.uuid4())
+        store.claim(owner, 30, 120)
+        workspace = Workspace(tmp_path / "tools", run.id, lambda *a, **kw: None)
+        workspace.create(run.issue_url)
+    
+        class RuntimeFixture:
+            runner = FakeRunner(failures)
+    
+        runtime: Any = RuntimeFixture()
+        try:
+            if failures > 2 or not approved:
+                with pytest.raises(ModelError, match="repair_exhausted"):
+>                   execute(store, run.id, owner, runtime, workspace, FakeModel(approved))
+
+tests\unit\test_stage3.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <agentforge.store.Store object at 0x0000021793C0B6B0>
+run_id = 'ac910502-9a51-405e-a174-2b97ba7dcc11'
+owner = '49e897d8-ccb9-4f03-a75d-dedc952e06c6'
+runtime = <test_stage3.test_repairs.<locals>.RuntimeFixture object at 0x0000021793C0B5F0>
+workspace = <agentforge.tools.Workspace object at 0x0000021793C0A120>
+client = <test_stage3.FakeModel object at 0x0000021793C0A540>
+
+    def execute(
+        store: Store,
+        run_id: str,
+        owner: str,
+        runtime: Runtime,
+        workspace: Workspace,
+        client: ModelClient,
+    ) -> None:
+        def guard() -> None:
+            with store.transaction(timeout=0.5) as db:
+                store.guard(db, run_id, owner)
+    
+        def event(kind: str, **data: Any) -> None:
+            with store.transaction() as db:
+                store.guard(db, run_id, owner)
+                store._event(db, run_id, kind, **data)
+    
+        with store.transaction() as db:
+            store.guard(db, run_id, owner)
+            if db.execute(
+                "SELECT 1 FROM events WHERE run_id=? AND kind='agent_started'", (run_id,)
+            ).fetchone():
+                raise ModelError("model_interrupted")
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run_id,))
+            store._event(
+                db,
+                run_id,
+                "agent_started",
+                model=client.config["model"],
+                base_sha=BASE,
+                request_seconds=client.seconds,
+                calls_limit=client.limit,
+            )
+        tasks = json.loads((ROOT / "docs/stage0/evidence/tasks.json").read_text())
+        task = next(t for t in tasks if t["issue_url"] == store.get(run_id).issue_url)
+        test = ROOT / task["acceptance_test"]
+        if hashlib.sha256(test.read_bytes()).hexdigest() != task["acceptance_sha256"]:
+>           raise ToolError("baseline_mismatch")
+E           agentforge.tools.ToolError: baseline_mismatch
+
+agentforge\agent.py:51: ToolError
+___________________________ test_repairs[0-False-3] ___________________________
+
+tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_repairs_0_False_3_0')
+failures = 0, approved = False, expected = 3
+
+    @pytest.mark.parametrize("failures,approved,expected", [(1, True, 2), (4, True, 3), (0, False, 3)])
+    def test_repairs(tmp_path: Path, failures: int, approved: bool, expected: int) -> None:
+        store = Store(tmp_path / "db")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        owner = str(uuid.uuid4())
+        store.claim(owner, 30, 120)
+        workspace = Workspace(tmp_path / "tools", run.id, lambda *a, **kw: None)
+        workspace.create(run.issue_url)
+    
+        class RuntimeFixture:
+            runner = FakeRunner(failures)
+    
+        runtime: Any = RuntimeFixture()
+        try:
+            if failures > 2 or not approved:
+                with pytest.raises(ModelError, match="repair_exhausted"):
+>                   execute(store, run.id, owner, runtime, workspace, FakeModel(approved))
+
+tests\unit\test_stage3.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <agentforge.store.Store object at 0x0000021793C05100>
+run_id = 'fae64fee-d438-47ad-8bb3-eda720fdf478'
+owner = 'c1b56f50-2334-442a-a74e-1489c20ed5fa'
+runtime = <test_stage3.test_repairs.<locals>.RuntimeFixture object at 0x0000021793C07F20>
+workspace = <agentforge.tools.Workspace object at 0x0000021793C06D20>
+client = <test_stage3.FakeModel object at 0x0000021793C076B0>
+
+    def execute(
+        store: Store,
+        run_id: str,
+        owner: str,
+        runtime: Runtime,
+        workspace: Workspace,
+        client: ModelClient,
+    ) -> None:
+        def guard() -> None:
+            with store.transaction(timeout=0.5) as db:
+                store.guard(db, run_id, owner)
+    
+        def event(kind: str, **data: Any) -> None:
+            with store.transaction() as db:
+                store.guard(db, run_id, owner)
+                store._event(db, run_id, kind, **data)
+    
+        with store.transaction() as db:
+            store.guard(db, run_id, owner)
+            if db.execute(
+                "SELECT 1 FROM events WHERE run_id=? AND kind='agent_started'", (run_id,)
+            ).fetchone():
+                raise ModelError("model_interrupted")
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run_id,))
+            store._event(
+                db,
+                run_id,
+                "agent_started",
+                model=client.config["model"],
+                base_sha=BASE,
+                request_seconds=client.seconds,
+                calls_limit=client.limit,
+            )
+        tasks = json.loads((ROOT / "docs/stage0/evidence/tasks.json").read_text())
+        task = next(t for t in tasks if t["issue_url"] == store.get(run_id).issue_url)
+        test = ROOT / task["acceptance_test"]
+        if hashlib.sha256(test.read_bytes()).hexdigest() != task["acceptance_sha256"]:
+>           raise ToolError("baseline_mismatch")
+E           agentforge.tools.ToolError: baseline_mismatch
+
+agentforge\agent.py:51: ToolError
+________________________ test_model_cannot_write_tests ________________________
+
+tmp_path = WindowsPath('C:/Users/runneradmin/AppData/Local/Temp/pytest-of-unknown/pytest-0/test_model_cannot_write_tests0')
+
+    def test_model_cannot_write_tests(tmp_path: Path) -> None:
+        store = Store(tmp_path / "db")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        store.claim("owner", 30, 120)
+        workspace = Workspace(tmp_path / "tools", run.id, lambda *a, **kw: None)
+        workspace.create(run.issue_url)
+        original = workspace.read("test_regression.py")
+        try:
+            with pytest.raises(ModelError, match="model_tool_denied"):
+>               execute(store, run.id, "owner", None, workspace, FakeModel(denied=True))  # type: ignore[arg-type]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\unit\test_stage3.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+store = <agentforge.store.Store object at 0x0000021793C0B770>
+run_id = '7bddc25d-823f-4870-8bf1-aa065fae65db', owner = 'owner', runtime = None
+workspace = <agentforge.tools.Workspace object at 0x0000021793C0B170>
+client = <test_stage3.FakeModel object at 0x0000021793C0AA50>
+
+    def execute(
+        store: Store,
+        run_id: str,
+        owner: str,
+        runtime: Runtime,
+        workspace: Workspace,
+        client: ModelClient,
+    ) -> None:
+        def guard() -> None:
+            with store.transaction(timeout=0.5) as db:
+                store.guard(db, run_id, owner)
+    
+        def event(kind: str, **data: Any) -> None:
+            with store.transaction() as db:
+                store.guard(db, run_id, owner)
+                store._event(db, run_id, kind, **data)
+    
+        with store.transaction() as db:
+            store.guard(db, run_id, owner)
+            if db.execute(
+                "SELECT 1 FROM events WHERE run_id=? AND kind='agent_started'", (run_id,)
+            ).fetchone():
+                raise ModelError("model_interrupted")
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run_id,))
+            store._event(
+                db,
+                run_id,
+                "agent_started",
+                model=client.config["model"],
+                base_sha=BASE,
+                request_seconds=client.seconds,
+                calls_limit=client.limit,
+            )
+        tasks = json.loads((ROOT / "docs/stage0/evidence/tasks.json").read_text())
+        task = next(t for t in tasks if t["issue_url"] == store.get(run_id).issue_url)
+        test = ROOT / task["acceptance_test"]
+        if hashlib.sha256(test.read_bytes()).hexdigest() != task["acceptance_sha256"]:
+>           raise ToolError("baseline_mismatch")
+E           agentforge.tools.ToolError: baseline_mismatch
+
+agentforge\agent.py:51: ToolError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_stage1_process.py::test_stage3_http_cancel_queue[cancel]
+FAILED tests/unit/test_stage1_process.py::test_stage3_http_cancel_queue[deadline]
+FAILED tests/unit/test_stage3.py::test_repairs[1-True-2] - agentforge.tools.T...
+FAILED tests/unit/test_stage3.py::test_repairs[4-True-3] - agentforge.tools.T...
+FAILED tests/unit/test_stage3.py::test_repairs[0-False-3] - agentforge.tools....
+FAILED tests/unit/test_stage3.py::test_model_cannot_write_tests - agentforge....
+6 failed, 80 passed in 132.44s (0:02:12)

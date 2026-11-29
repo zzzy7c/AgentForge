@@ -1,0 +1,373 @@
+........................EEEE............................................ [ 83%]
+..FFFF.F......                                                           [100%]
+=================================== ERRORS ====================================
+____ ERROR at setup of test_kill_at_deterministic_boundary[before_commit] _____
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_kill_at_deterministic_bou0')
+
+    @pytest.fixture
+    def rig(tmp_path: Path) -> Any:
+>       value = Rig(tmp_path)
+                ^^^^^^^^^^^^^
+
+tests\unit\test_stage1_process.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_stage1_process.py:52: in __init__
+    wait(lambda: self.client.get("/runs").status_code == 200)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = <function Rig.__init__.<locals>.<lambda> at 0x000001F6D2AFAC00>
+seconds = 15
+
+    def wait(check: Any, seconds: float = 15) -> Any:
+        until = time.monotonic() + seconds
+        while time.monotonic() < until:
+            try:
+                result = check()
+                if result:
+                    return result
+            except httpx.TransportError:
+                pass
+            time.sleep(0.05)
+>       raise AssertionError("condition timed out")
+E       AssertionError: condition timed out
+
+tests\unit\test_stage1_process.py:32: AssertionError
+____ ERROR at setup of test_kill_at_deterministic_boundary[after_business] ____
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_kill_at_deterministic_bou1')
+
+    @pytest.fixture
+    def rig(tmp_path: Path) -> Any:
+>       value = Rig(tmp_path)
+                ^^^^^^^^^^^^^
+
+tests\unit\test_stage1_process.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_stage1_process.py:52: in __init__
+    wait(lambda: self.client.get("/runs").status_code == 200)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = <function Rig.__init__.<locals>.<lambda> at 0x000001F6D2B0AC00>
+seconds = 15
+
+    def wait(check: Any, seconds: float = 15) -> Any:
+        until = time.monotonic() + seconds
+        while time.monotonic() < until:
+            try:
+                result = check()
+                if result:
+                    return result
+            except httpx.TransportError:
+                pass
+            time.sleep(0.05)
+>       raise AssertionError("condition timed out")
+E       AssertionError: condition timed out
+
+tests\unit\test_stage1_process.py:32: AssertionError
+___ ERROR at setup of test_kill_at_deterministic_boundary[after_checkpoint] ___
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_kill_at_deterministic_bou2')
+
+    @pytest.fixture
+    def rig(tmp_path: Path) -> Any:
+>       value = Rig(tmp_path)
+                ^^^^^^^^^^^^^
+
+tests\unit\test_stage1_process.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_stage1_process.py:52: in __init__
+    wait(lambda: self.client.get("/runs").status_code == 200)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = <function Rig.__init__.<locals>.<lambda> at 0x000001F6D2B0AA20>
+seconds = 15
+
+    def wait(check: Any, seconds: float = 15) -> Any:
+        until = time.monotonic() + seconds
+        while time.monotonic() < until:
+            try:
+                result = check()
+                if result:
+                    return result
+            except httpx.TransportError:
+                pass
+            time.sleep(0.05)
+>       raise AssertionError("condition timed out")
+E       AssertionError: condition timed out
+
+tests\unit\test_stage1_process.py:32: AssertionError
+____ ERROR at setup of test_kill_at_deterministic_boundary[before_finish] _____
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_kill_at_deterministic_bou3')
+
+    @pytest.fixture
+    def rig(tmp_path: Path) -> Any:
+>       value = Rig(tmp_path)
+                ^^^^^^^^^^^^^
+
+tests\unit\test_stage1_process.py:119: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\unit\test_stage1_process.py:52: in __init__
+    wait(lambda: self.client.get("/runs").status_code == 200)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = <function Rig.__init__.<locals>.<lambda> at 0x000001F6D2B0ACA0>
+seconds = 15
+
+    def wait(check: Any, seconds: float = 15) -> Any:
+        until = time.monotonic() + seconds
+        while time.monotonic() < until:
+            try:
+                result = check()
+                if result:
+                    return result
+            except httpx.TransportError:
+                pass
+            time.sleep(0.05)
+>       raise AssertionError("condition timed out")
+E       AssertionError: condition timed out
+
+tests\unit\test_stage1_process.py:32: AssertionError
+================================== FAILURES ===================================
+_____________ test_real_resume_cannot_switch_provider[False-fake] _____________
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_real_resume_cannot_switch0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6D29EED80>
+selected = 'fake', partial = False
+
+    @pytest.mark.parametrize("selected", ["fake", "chat_completions"])
+    @pytest.mark.parametrize("partial", [False, True])
+    def test_real_resume_cannot_switch_provider(
+        tmp_path: Path, monkeypatch: Any, selected: str, partial: bool
+    ) -> None:
+        from agentforge.store import Store
+    
+        store = Store(tmp_path / "business.sqlite3")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        store.claim("old-worker", 30, 900)
+        with store.transaction() as db:
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run.id,))
+            store._event(db, run.id, "agent_started", model="old-real-model")
+        if partial:
+            store.complete_node(
+                run.id,
+                "old-worker",
+                "planner",
+                {"simulated": False, "result": {"steps": ["real plan"]}},
+            )
+        before = [a.model_dump() for a in store.artifacts(run.id)]
+        store.finish(run.id, "old-worker", "lease_lost")
+>       store.resume(run.id)
+
+tests\unit\test_stage3_faults.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <agentforge.store.Store object at 0x000001F6D2952930>
+run_id = '32f907b5-b7e9-4664-bb9f-831d0861a1f5'
+
+    def resume(self, run_id: str) -> Run:
+        with self.transaction() as db:
+            row = self._row(db, run_id)
+            if (
+                row["status"] != "needs_attention"
+                or row["cancel_requested"]
+                or row["error"] in {"cleanup_unconfirmed", "model_interrupted"}
+                or row["provider"] != "fake"
+            ):
+>               raise Conflict("Only an interrupted task can be resumed")
+E               agentforge.store.Conflict: Only an interrupted task can be resumed
+
+agentforge\store.py:226: Conflict
+_______ test_real_resume_cannot_switch_provider[False-chat_completions] _______
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_real_resume_cannot_switch1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6D29EF0E0>
+selected = 'chat_completions', partial = False
+
+    @pytest.mark.parametrize("selected", ["fake", "chat_completions"])
+    @pytest.mark.parametrize("partial", [False, True])
+    def test_real_resume_cannot_switch_provider(
+        tmp_path: Path, monkeypatch: Any, selected: str, partial: bool
+    ) -> None:
+        from agentforge.store import Store
+    
+        store = Store(tmp_path / "business.sqlite3")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        store.claim("old-worker", 30, 900)
+        with store.transaction() as db:
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run.id,))
+            store._event(db, run.id, "agent_started", model="old-real-model")
+        if partial:
+            store.complete_node(
+                run.id,
+                "old-worker",
+                "planner",
+                {"simulated": False, "result": {"steps": ["real plan"]}},
+            )
+        before = [a.model_dump() for a in store.artifacts(run.id)]
+        store.finish(run.id, "old-worker", "lease_lost")
+>       store.resume(run.id)
+
+tests\unit\test_stage3_faults.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <agentforge.store.Store object at 0x000001F6D29EE720>
+run_id = '8d9857b8-91a4-4e1c-9cec-5e7053404b0b'
+
+    def resume(self, run_id: str) -> Run:
+        with self.transaction() as db:
+            row = self._row(db, run_id)
+            if (
+                row["status"] != "needs_attention"
+                or row["cancel_requested"]
+                or row["error"] in {"cleanup_unconfirmed", "model_interrupted"}
+                or row["provider"] != "fake"
+            ):
+>               raise Conflict("Only an interrupted task can be resumed")
+E               agentforge.store.Conflict: Only an interrupted task can be resumed
+
+agentforge\store.py:226: Conflict
+_____________ test_real_resume_cannot_switch_provider[True-fake] ______________
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_real_resume_cannot_switch2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6D2A754C0>
+selected = 'fake', partial = True
+
+    @pytest.mark.parametrize("selected", ["fake", "chat_completions"])
+    @pytest.mark.parametrize("partial", [False, True])
+    def test_real_resume_cannot_switch_provider(
+        tmp_path: Path, monkeypatch: Any, selected: str, partial: bool
+    ) -> None:
+        from agentforge.store import Store
+    
+        store = Store(tmp_path / "business.sqlite3")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        store.claim("old-worker", 30, 900)
+        with store.transaction() as db:
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run.id,))
+            store._event(db, run.id, "agent_started", model="old-real-model")
+        if partial:
+            store.complete_node(
+                run.id,
+                "old-worker",
+                "planner",
+                {"simulated": False, "result": {"steps": ["real plan"]}},
+            )
+        before = [a.model_dump() for a in store.artifacts(run.id)]
+        store.finish(run.id, "old-worker", "lease_lost")
+>       store.resume(run.id)
+
+tests\unit\test_stage3_faults.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <agentforge.store.Store object at 0x000001F6D29EF620>
+run_id = '1453f741-38ef-44fb-bb42-fb8e0ab0bb52'
+
+    def resume(self, run_id: str) -> Run:
+        with self.transaction() as db:
+            row = self._row(db, run_id)
+            if (
+                row["status"] != "needs_attention"
+                or row["cancel_requested"]
+                or row["error"] in {"cleanup_unconfirmed", "model_interrupted"}
+                or row["provider"] != "fake"
+            ):
+>               raise Conflict("Only an interrupted task can be resumed")
+E               agentforge.store.Conflict: Only an interrupted task can be resumed
+
+agentforge\store.py:226: Conflict
+_______ test_real_resume_cannot_switch_provider[True-chat_completions] ________
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_real_resume_cannot_switch3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6D2A01580>
+selected = 'chat_completions', partial = True
+
+    @pytest.mark.parametrize("selected", ["fake", "chat_completions"])
+    @pytest.mark.parametrize("partial", [False, True])
+    def test_real_resume_cannot_switch_provider(
+        tmp_path: Path, monkeypatch: Any, selected: str, partial: bool
+    ) -> None:
+        from agentforge.store import Store
+    
+        store = Store(tmp_path / "business.sqlite3")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        store.claim("old-worker", 30, 900)
+        with store.transaction() as db:
+            db.execute("UPDATE runs SET provider='chat_completions' WHERE id=?", (run.id,))
+            store._event(db, run.id, "agent_started", model="old-real-model")
+        if partial:
+            store.complete_node(
+                run.id,
+                "old-worker",
+                "planner",
+                {"simulated": False, "result": {"steps": ["real plan"]}},
+            )
+        before = [a.model_dump() for a in store.artifacts(run.id)]
+        store.finish(run.id, "old-worker", "lease_lost")
+>       store.resume(run.id)
+
+tests\unit\test_stage3_faults.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <agentforge.store.Store object at 0x000001F6D2A768D0>
+run_id = '85c89acb-0b6d-4824-9e47-718f874eade4'
+
+    def resume(self, run_id: str) -> Run:
+        with self.transaction() as db:
+            row = self._row(db, run_id)
+            if (
+                row["status"] != "needs_attention"
+                or row["cancel_requested"]
+                or row["error"] in {"cleanup_unconfirmed", "model_interrupted"}
+                or row["provider"] != "fake"
+            ):
+>               raise Conflict("Only an interrupted task can be resumed")
+E               agentforge.store.Conflict: Only an interrupted task can be resumed
+
+agentforge\store.py:226: Conflict
+____________ test_real_binding_survives_crash_before_agent_started ____________
+
+tmp_path = WindowsPath('C:/Users/19077/AppData/Local/Temp/pytest-of-unknown/pytest-11/test_real_binding_survives_cra0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F6D2B231A0>
+
+    def test_real_binding_survives_crash_before_agent_started(tmp_path: Path, monkeypatch: Any) -> None:
+        from agentforge.store import Store
+    
+        store = Store(tmp_path / "business.sqlite3")
+        run = store.create("https://github.com/zzzy7c/test/issues/1")
+        store.claim("old-worker", 30, 900)
+        assert store.bind_provider(run.id, "old-worker", "chat_completions") is None
+        store.finish(run.id, "old-worker", "lease_lost")
+>       store.resume(run.id)
+
+tests\unit\test_stage3_faults.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <agentforge.store.Store object at 0x000001F6D2B23140>
+run_id = '9db90a25-398e-41d3-a494-53ad4b170703'
+
+    def resume(self, run_id: str) -> Run:
+        with self.transaction() as db:
+            row = self._row(db, run_id)
+            if (
+                row["status"] != "needs_attention"
+                or row["cancel_requested"]
+                or row["error"] in {"cleanup_unconfirmed", "model_interrupted"}
+                or row["provider"] != "fake"
+            ):
+>               raise Conflict("Only an interrupted task can be resumed")
+E               agentforge.store.Conflict: Only an interrupted task can be resumed
+
+agentforge\store.py:226: Conflict
+=========================== short test summary info ===========================
+FAILED tests/unit/test_stage3_faults.py::test_real_resume_cannot_switch_provider[False-fake]
+FAILED tests/unit/test_stage3_faults.py::test_real_resume_cannot_switch_provider[False-chat_completions]
+FAILED tests/unit/test_stage3_faults.py::test_real_resume_cannot_switch_provider[True-fake]
+FAILED tests/unit/test_stage3_faults.py::test_real_resume_cannot_switch_provider[True-chat_completions]
+FAILED tests/unit/test_stage3_faults.py::test_real_binding_survives_crash_before_agent_started
+ERROR tests/unit/test_stage1_process.py::test_kill_at_deterministic_boundary[before_commit]
+ERROR tests/unit/test_stage1_process.py::test_kill_at_deterministic_boundary[after_business]
+ERROR tests/unit/test_stage1_process.py::test_kill_at_deterministic_boundary[after_checkpoint]
+ERROR tests/unit/test_stage1_process.py::test_kill_at_deterministic_boundary[before_finish]
+5 failed, 77 passed, 4 errors in 195.55s (0:03:15)

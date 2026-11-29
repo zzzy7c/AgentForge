@@ -1,0 +1,36 @@
+{
+  "notes": "Recorded from actual tool outputs; retained as failure history, not raw full logs.",
+  "cases": [
+    {
+      "check": "initial three-browser matrix",
+      "passed": 5,
+      "failed": 4,
+      "cause": "shared fixture database changed by previous browser",
+      "fix": "reset fixture for each scenario; select by run id"
+    },
+    {
+      "check": "full material popup with noreferrer",
+      "passed": 11,
+      "failed": 1,
+      "cause": "WebKit navigation rejected by local origin middleware"
+    },
+    {
+      "check": "popup with noopener",
+      "passed": 11,
+      "failed": 1,
+      "cause": "WebKit navigation still rejected; final UI uses inline full material expansion"
+    },
+    {
+      "check": "first live script startup",
+      "passed": 0,
+      "failed": 1,
+      "cause": "duplicate tester declaration; no model request"
+    },
+    {
+      "check": "live async submission",
+      "passed": 0,
+      "failed": 1,
+      "cause": "read localStorage before submission completed; database audit showed queued only, no model request"
+    }
+  ]
+}

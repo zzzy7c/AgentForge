@@ -1,0 +1,606 @@
+{
+  "config": {
+    "configFile": "D:\\a\\AgentForge\\AgentForge\\frontend\\playwright.config.ts",
+    "rootDir": "D:/a/AgentForge/AgentForge/frontend/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/zzzy7c/AgentForge/commit/563e8e216b54d13ffd032dcac49b3536964d3cf7",
+        "commitHash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+        "buildHref": "https://github.com/zzzy7c/AgentForge/actions/runs/46262022836"
+      },
+      "gitCommit": {
+        "shortHash": "563e8e2",
+        "hash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+        "subject": "fix: 固定冻结验收文件的检出换行格式",
+        "body": "fix: 固定冻结验收文件的检出换行格式\n",
+        "author": {
+          "name": "张家瑜",
+          "email": "1907746256@qq.com",
+          "time": 1795955010000
+        },
+        "committer": {
+          "name": "张家瑜",
+          "email": "1907746256@qq.com",
+          "time": 1795955010000
+        },
+        "branch": "codex/stage4-validation-20261129"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "json",
+        {
+          "outputFile": "../docs/stage4/evidence/browser.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/a/AgentForge/AgentForge/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/zzzy7c/AgentForge/commit/563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "commitHash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "buildHref": "https://github.com/zzzy7c/AgentForge/actions/runs/46262022836"
+          },
+          "gitCommit": {
+            "shortHash": "563e8e2",
+            "hash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "subject": "fix: 固定冻结验收文件的检出换行格式",
+            "body": "fix: 固定冻结验收文件的检出换行格式\n",
+            "author": {
+              "name": "张家瑜",
+              "email": "1907746256@qq.com",
+              "time": 1795955010000
+            },
+            "committer": {
+              "name": "张家瑜",
+              "email": "1907746256@qq.com",
+              "time": 1795955010000
+            },
+            "branch": "codex/stage4-validation-20261129"
+          },
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/a/AgentForge/AgentForge/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/a/AgentForge/AgentForge/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/zzzy7c/AgentForge/commit/563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "commitHash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "buildHref": "https://github.com/zzzy7c/AgentForge/actions/runs/46262022836"
+          },
+          "gitCommit": {
+            "shortHash": "563e8e2",
+            "hash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "subject": "fix: 固定冻结验收文件的检出换行格式",
+            "body": "fix: 固定冻结验收文件的检出换行格式\n",
+            "author": {
+              "name": "张家瑜",
+              "email": "1907746256@qq.com",
+              "time": 1795955010000
+            },
+            "committer": {
+              "name": "张家瑜",
+              "email": "1907746256@qq.com",
+              "time": 1795955010000
+            },
+            "branch": "codex/stage4-validation-20261129"
+          },
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "D:/a/AgentForge/AgentForge/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "D:/a/AgentForge/AgentForge/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/zzzy7c/AgentForge/commit/563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "commitHash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "buildHref": "https://github.com/zzzy7c/AgentForge/actions/runs/46262022836"
+          },
+          "gitCommit": {
+            "shortHash": "563e8e2",
+            "hash": "563e8e216b54d13ffd032dcac49b3536964d3cf7",
+            "subject": "fix: 固定冻结验收文件的检出换行格式",
+            "body": "fix: 固定冻结验收文件的检出换行格式\n",
+            "author": {
+              "name": "张家瑜",
+              "email": "1907746256@qq.com",
+              "time": 1795955010000
+            },
+            "committer": {
+              "name": "张家瑜",
+              "email": "1907746256@qq.com",
+              "time": 1795955010000
+            },
+            "branch": "codex/stage4-validation-20261129"
+          },
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "D:/a/AgentForge/AgentForge/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": {
+      "command": "..\\.venv\\Scripts\\python.exe ..\\scripts\\stage4_browser_fixture.py",
+      "url": "http://127.0.0.1:8000",
+      "reuseExistingServer": false
+    }
+  },
+  "suites": [
+    {
+      "title": "workbench.spec.ts",
+      "file": "workbench.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "persistent evidence, literal HTML, approval and rejection, submit and cancel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:24:55.742Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-fc922e26a68c41190cda",
+          "file": "workbench.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "interrupted task offers recovery and preserves completed boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 784,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:24:58.400Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-cb48f3a3cc68a1f76e83",
+          "file": "workbench.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "narrow viewport stacks task list and detail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 153,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:24:59.195Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-dcf526def53071f4ed03",
+          "file": "workbench.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "recorded real artifacts expose full stress Diff and logs before approval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1133,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:24:59.356Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-48e2bc4695c3fe7a16bd",
+          "file": "workbench.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "persistent evidence, literal HTML, approval and rejection, submit and cancel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7072,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:01.228Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-92679d5ee89d129b81d0",
+          "file": "workbench.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "interrupted task offers recovery and preserves completed boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:09.148Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-0275b8b7b30221227fc7",
+          "file": "workbench.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "narrow viewport stacks task list and detail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:10.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-f2b0417f07e92f32ff32",
+          "file": "workbench.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "recorded real artifacts expose full stress Diff and logs before approval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox",
+              "projectName": "firefox",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1753,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:11.010Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-7bdfaa4adf166b912735",
+          "file": "workbench.spec.ts",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "persistent evidence, literal HTML, approval and rejection, submit and cancel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2908,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:14.024Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-a0085e14aab724b93dab",
+          "file": "workbench.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "interrupted task offers recovery and preserves completed boundary",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1137,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:17.061Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-319d04b008147954229a",
+          "file": "workbench.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "narrow viewport stacks task list and detail",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 170,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:18.210Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-d4c24a182c287a25345b",
+          "file": "workbench.spec.ts",
+          "line": 33,
+          "column": 1
+        },
+        {
+          "title": "recorded real artifacts expose full stress Diff and logs before approval",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-29T12:25:18.390Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "921e070f285a8b470d11-3b591d9ff1dad367e35e",
+          "file": "workbench.spec.ts",
+          "line": 41,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-29T12:24:53.035Z",
+    "duration": 27068.707000000002,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
