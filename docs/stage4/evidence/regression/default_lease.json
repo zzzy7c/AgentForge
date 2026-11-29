@@ -1,124 +1,124 @@
 {
   "case": "default_lease",
   "run": {
-    "id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+    "id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "awaiting_approval",
     "node": "reviewer",
     "cancel_requested": false,
-    "created_at": 1795951964.63753,
-    "updated_at": 1795952028.1339803,
+    "created_at": 1795954673.381422,
+    "updated_at": 1795954736.6706994,
     "lease_until": null,
     "error": null,
     "provider": "fake"
   },
   "pids": [
-    8892,
-    22624,
-    20284,
-    33820
+    8356,
+    18500,
+    32140,
+    28900
   ],
   "events": [
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 1,
       "kind": "queued",
       "node": null,
-      "created_at": 1795951964.638513,
+      "created_at": 1795954673.3839283,
       "data": {
         "offline": true
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 2,
       "kind": "running",
       "node": null,
-      "created_at": 1795951966.2593513,
+      "created_at": 1795954674.7197526,
       "data": {}
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 3,
       "kind": "provider_bound",
       "node": null,
-      "created_at": 1795951966.2653623,
+      "created_at": 1795954674.7252567,
       "data": {
         "provider": "fake"
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 4,
       "kind": "node_completed",
       "node": "planner",
-      "created_at": 1795951966.302615,
+      "created_at": 1795954674.7587812,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 5,
       "kind": "needs_attention",
       "node": null,
-      "created_at": 1795952026.7961953,
+      "created_at": 1795954735.5221813,
       "data": {
         "reason": "lease_lost"
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 6,
       "kind": "resumed",
       "node": null,
-      "created_at": 1795952027.032707,
+      "created_at": 1795954735.625086,
       "data": {}
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 7,
       "kind": "running",
       "node": null,
-      "created_at": 1795952028.0049517,
+      "created_at": 1795954736.6242661,
       "data": {}
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 8,
       "kind": "node_completed",
       "node": "coder",
-      "created_at": 1795952028.0820057,
+      "created_at": 1795954736.6393802,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 9,
       "kind": "node_completed",
       "node": "tester",
-      "created_at": 1795952028.1026933,
+      "created_at": 1795954736.6530092,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 10,
       "kind": "node_completed",
       "node": "reviewer",
-      "created_at": 1795952028.1222224,
+      "created_at": 1795954736.6646092,
       "data": {
         "simulated": true
       }
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "seq": 11,
       "kind": "awaiting_approval",
       "node": "reviewer",
-      "created_at": 1795952028.1349638,
+      "created_at": 1795954736.6722124,
       "data": {
         "error": null
       }
@@ -126,7 +126,7 @@
   ],
   "artifacts": [
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "node": "planner",
       "kind": "fake_result",
       "content": {
@@ -138,10 +138,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
-      "created_at": 1795951966.302615
+      "created_at": 1795954674.7577744
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "node": "coder",
       "kind": "fake_result",
       "content": {
@@ -153,10 +153,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "37e0541df0816245f19defc111faed643979a229506f21b5e4977338fece37b5",
-      "created_at": 1795952028.0820057
+      "created_at": 1795954736.6393802
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "node": "tester",
       "kind": "fake_result",
       "content": {
@@ -168,10 +168,10 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "899e17574429aefa4b49aa9d0ac00a597866211b932df66c9488c5de99e8d3b0",
-      "created_at": 1795952028.1021254
+      "created_at": 1795954736.6525033
     },
     {
-      "run_id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+      "run_id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
       "node": "reviewer",
       "kind": "fake_result",
       "content": {
@@ -183,44 +183,44 @@
         "verification": "simulated; no tests executed"
       },
       "sha256": "23fcd8658c08811363b4bfa29a36f60305fbe2df3e9428480c512d88f4e013b8",
-      "created_at": 1795952028.1222224
+      "created_at": 1795954736.6646092
     }
   ],
-  "lease_deadline": 1795952026.62763,
-  "detected_at": 1795952026.9102988,
-  "competitor_pid": 20284,
+  "lease_deadline": 1795954734.7592893,
+  "detected_at": 1795954735.5572264,
+  "competitor_pid": 32140,
   "running_before_kill": {
-    "id": "42d3605d-1eb3-4a54-8de3-e0d12a7d321c",
+    "id": "7b27b0cc-f044-4a5e-9d26-12d3b230c49e",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "running",
     "node": "coder",
     "cancel_requested": false,
-    "created_at": 1795951964.63753,
-    "updated_at": 1795951966.3112955,
-    "lease_until": 1795952026.62763,
+    "created_at": 1795954673.381422,
+    "updated_at": 1795954674.7639542,
+    "lease_until": 1795954734.7592893,
     "error": null,
     "provider": "fake"
   },
   "queued_during_live_owner": {
-    "id": "69e0ab3c-c6ef-4cab-bec0-85969e4f8719",
+    "id": "245262f7-e90e-45d9-aa6a-28f78fdf6601",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "queued",
     "node": null,
     "cancel_requested": false,
-    "created_at": 1795951964.6492612,
-    "updated_at": 1795951964.6492612,
+    "created_at": 1795954673.391354,
+    "updated_at": 1795954673.391354,
     "lease_until": null,
     "error": null,
     "provider": "fake"
   },
   "second_run": {
-    "id": "69e0ab3c-c6ef-4cab-bec0-85969e4f8719",
+    "id": "245262f7-e90e-45d9-aa6a-28f78fdf6601",
     "issue_url": "https://github.com/zzzy7c/test/issues/1",
     "status": "awaiting_approval",
     "node": "reviewer",
     "cancel_requested": false,
-    "created_at": 1795951964.6492612,
-    "updated_at": 1795952026.992033,
+    "created_at": 1795954673.391354,
+    "updated_at": 1795954735.607524,
     "lease_until": null,
     "error": null,
     "provider": "fake"

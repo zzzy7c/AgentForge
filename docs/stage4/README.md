@@ -23,6 +23,13 @@ Host限定loopback authority，Origin存在时必须精确同源，cross-site请
 
 ## 检查
 
-后端：`python scripts/verify_stage1.py --evidence docs/stage4/evidence/regression`（使用项目解释器）。前端在frontend目录：`npm run check`、`npm run build`、`npx playwright install chromium`、`npx playwright test`。浏览器测试占用本机8000端口，启动独立临时数据库与Fake fixture，不使用业务数据，不连接模型/GitHub/Docker。
+后端：`python scripts/verify_stage1.py --evidence docs/stage4/evidence/regression`（使用项目解释器）。前端在frontend目录：`npm run check`、`npm run build`、`npx playwright install chromium firefox webkit`、`npm run test:browsers`。浏览器测试占用本机8000端口，启动独立临时数据库与Fake fixture，不使用业务数据，不连接模型/GitHub/Docker。
 
-当前列表展示最近100任务、最早100事件；单份产物/事件展示区最多24000字符，超出明确截断，不使用innerHTML。完整记录仍可由分页events、artifacts API查询；页面不是完整日志下载器。过大材料需通过API检查完整内容后再决定，不以截断内容代表完整证据。用量未知保持null，不估算为零。
+当前列表展示最近100任务、最早100事件；单份产物/事件展示区最多24000字符，超出明确截断，不使用innerHTML。每个节点可点击“展开完整产物”查看完整Diff与日志；模型用量独立展示，避免被早期长事件遮挡。完整记录仍可由分页events、artifacts API查询，不以默认截断内容代表完整证据。用量未知保持null，不估算为零。
+
+
+## 补充验收（2026-11-29）
+
+- 三浏览器固定场景使用临时库与私有 `/__fixture/reset`、`/__fixture/recorded`；这些路由只在脚本创建的测试应用中注册，产品API没有这些路由。每场景重置，避免浏览器间状态串扰。历史真实材料来自阶段3live.json，50KB Diff/日志后缀仅为合成展示压力数据，明确标注，不计真实模型成功。
+- 显式付费真实页面验证：在frontend目录执行 `npm run test:live`；依照阶段3设置 AGENTFORGE_MODEL_URL/MODEL/KEY 和不可变 AGENTFORGE_TOOL_IMAGE。测试使用 `.venv/Scripts/python.exe`、独立 `.agentforge/stage4-live-*` 数据目录和127.0.0.1:8001，启动真实API/Worker，浏览器创建冻结greet任务、核对真实材料、批准、停止API进程树并确认端口关闭，再启动新API检查摘要持久化。成功后停进程，不发布PR。证据为live-browser.json、live-page.json、live-page.png；失败保留运行目录及原执行登记，不删除登记绕过确认。
+- CI在原stage1.yml新增Windows前端job，安装锁依赖、检查、构建、安装三种浏览器并运行离线场景。CI不运行付费真实模型测试，不需要模型或演示仓库写凭证；证据上传为stage4-browser-evidence。实际远程运行结果见REPORT和evidence/ci.json。

@@ -83,3 +83,9 @@
 - 新增review/decision API及业务库approvals表，摘要绑定全部产物；批准只记录决定，不发布，拒绝取消。阶段5必须再次验证当前摘要。
 - 恢复接口拒绝真实执行和cleanup_unconfirmed；不能删除执行登记绕过人工核对。页面显示截断标记，分页与限制见 docs/stage4/README.md。
 - frontend目录 npx playwright install chromium 后 npx playwright test：临时本机8000端口浏览器验收，使用scripts/stage4_browser_fixture.py，不接触业务库。证据 docs/stage4/evidence；完整后端检查沿用 verify_stage1.py --evidence docs/stage4/evidence/regression。86项测试及前端构建/两项浏览器测试已通过，报告列明未测范围。
+
+- 阶段4补验：frontend目录 npm run test:browsers 使用Chromium/Firefox/WebKit共12项场景（先 npx playwright install chromium firefox webkit），包含390×844视口与历史真实材料加合成长日志压力；私有reset/recorded路由只在测试脚本注册。
+- frontend目录 npm run test:live 显式运行真实模型页面验收，使用阶段3配置、独立8001端口和stage4-live-*数据目录；API进程树停止并确认端口关闭后再启动核对审批。默认CI不运行付费模型。
+- 页面支持展开完整节点产物，用量单独展示；stage1.yml新增Windows前端job，实际托管运行结果见docs/stage4/evidence/ci.json及REPORT，不以本机结果替代。
+
+- `.gitattributes` 强制 tests/acceptance/*.py 按LF检出：这些冻结独立断言按字节SHA256校验，Windows托管检出不能转换为CRLF。首次远程CI由此失败，复验记录见阶段4报告。

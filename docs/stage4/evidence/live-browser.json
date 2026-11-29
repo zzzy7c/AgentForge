@@ -75,12 +75,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 48793,
+                  "duration": 61070,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-29T12:13:04.121Z",
+                  "startTime": "2026-11-29T12:17:12.149Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -90,7 +90,7 @@
           ],
           "id": "c3080f948fee07135c6d-cb93731194600fd03454",
           "file": "live-workbench.spec.ts",
-          "line": 84,
+          "line": 89,
           "column": 1
         }
       ]
@@ -98,8 +98,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-29T12:13:03.247Z",
-    "duration": 50695.337,
+    "startTime": "2026-11-29T12:17:11.271Z",
+    "duration": 63260.287,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,

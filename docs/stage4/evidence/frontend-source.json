@@ -1,16 +1,17 @@
 {
+  "source_sha256": {
+    "frontend/src/main.tsx": "aaee8c92dc85d3336f5b4effd03cbd9b001f8575a3d79ee94a579c924a1f7ebc",
+    "frontend/src/style.css": "d2059a42f375feb7102ca90db7b912bc4412e2956e91251f95c412ebc178b0cc",
+    "frontend/e2e/workbench.spec.ts": "c3ee99191b8a57693506699ecfc8adcef7edca4638913cf65733169283fce509",
+    "frontend/e2e-live/live-workbench.spec.ts": "ac4f9ff090e3542bdfae625fedb7a2c361f9afcd2e8f9b9598efe829b6a6dbd3",
+    "frontend/package-lock.json": "df97a3a3a3cd86c73d91fa78529301d53aaf94344258e4cc9c4d5de175e609cb",
+    "frontend/package.json": "264122f4049666d00602783a33cbb3e25628d80ee01ee8ddef6c53a93fe65ba7",
+    "frontend/tsconfig.json": "f5214e226bdc4b45658e03f1f1e8a8e47c5059ce9f45104f5fc7ce876d8ddf92",
+    "frontend/playwright.config.ts": "b12aa74a2fde151b0785a371b386b6bea660b70c0b9ffe4473d8d6db95e51d43",
+    "frontend/playwright.live.config.ts": "e7c954f1e71439d0a40273511c4ed8c48c5639326d422331ba85ae503b2535a0"
+  },
   "node": "22.22.2",
   "npm": "10.9.7",
-  "source_sha256": {
-    "frontend/src/main.tsx": "ec60dea9da50039544b86f0d54119ca0da734c95555621dd6b1726f1dbb51fd6",
-    "frontend/src/style.css": "d2059a42f375feb7102ca90db7b912bc4412e2956e91251f95c412ebc178b0cc",
-    "frontend/package.json": "a02b5394cdfafe70e2f532d4289bfc39ea7989fed87b0402a6c0dc157bd91614",
-    "frontend/package-lock.json": "df97a3a3a3cd86c73d91fa78529301d53aaf94344258e4cc9c4d5de175e609cb",
-    "frontend/tsconfig.json": "f5214e226bdc4b45658e03f1f1e8a8e47c5059ce9f45104f5fc7ce876d8ddf92",
-    "frontend/playwright.config.ts": "d32cc921c2d283fe8eab3f6f0f5f4032bbd340d798dfca47d83b773c1b6a084d",
-    "frontend/e2e/workbench.spec.ts": "914f7baf83577ecbb5196298d24c6acd502103b8709f5256924026ccf3accc52"
-  },
-  "check": "npm run check: exit 0",
-  "build": "npm run build: exit 0",
-  "browser": "npx playwright test: 2 passed; Chromium"
+  "browser_matrix": "Chromium, Firefox, WebKit; 12 passed; 390x844 viewport",
+  "live": "final build; Chromium; 1 passed; actual API process tree restart"
 }
