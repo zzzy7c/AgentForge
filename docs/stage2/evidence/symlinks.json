@@ -1,0 +1,103 @@
+{
+  "result": "passed",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.7",
+  "cases": [
+    {
+      "link": "absolute",
+      "created": true,
+      "denied": [
+        "read",
+        "patch",
+        "files",
+        "search"
+      ],
+      "outside_unchanged": true
+    },
+    {
+      "link": "relative",
+      "created": true,
+      "denied": [
+        "read",
+        "patch",
+        "files",
+        "search"
+      ],
+      "outside_unchanged": true
+    },
+    {
+      "link": "dangling",
+      "created": true,
+      "denied": [
+        "read",
+        "patch",
+        "files",
+        "search"
+      ],
+      "outside_unchanged": true
+    }
+  ],
+  "events": [
+    {
+      "kind": "workspace_created",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "tool_denied",
+      "reason": "path_denied"
+    },
+    {
+      "kind": "workspace_cleaned",
+      "cleaned": true
+    }
+  ],
+  "workspace_cleaned": true,
+  "source_sha256": {
+    "agentforge/tools.py": "aa044b607780789736065a8e5db0062f8ae0f386161c12dbf03a27fea598cb1b",
+    "scripts/verify_stage2_symlinks.py": "3c297bf895fa19f4ce698e8f3bcf400fe6a0eaa069517218db6bf1a630b5ecf3"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "prefix": "C:\\Users\\19077\\Desktop\\AgentForge\\.agentforge\\stage1-clean",
+  "base_prefix": "D:\\Anaconda",
+  "isolated_venv": true,
+  "system_site_packages_disabled": true,
+  "lock_sha256": "20367d78c2034b38b399e912c77d1e73307596a9b7a68c9ada26e701cbbdf551",
+  "network_policy": "Python audit hooks deny non-loopback socket/DNS operations; native processes are not sandboxed",
+  "credential_policy": "Child environment allowlist; no model/GitHub credentials",
+  "source_sha256": {
+    "agentforge/__init__.py": "100d7219b6cee873f1020ca8ff804076b8bfc9a7ac89e8d6f5d4b7eba87046f1",
+    "agentforge/api.py": "5cbd421951a8cc345085268dcf7499e6005a099f0ac5d4950cf0e95528431260",
+    "agentforge/config.py": "de29801ce04e256df86c35d613041021e59824346c09423bcfc062b4f28945b8",
+    "agentforge/models.py": "3aa0a3b740e491457b620a59237a4112c4d9337baafd8cbb006c0ad835346d75",
+    "agentforge/provider.py": "fa01215ac4f8ecd72150fb1407e2d67895bdefb92d2b68d1939597d884c958f7",
+    "agentforge/store.py": "e91b0631fc636517a9755e3c19c16ee726348237dba77431a9119881ecb8f4f4",
+    "agentforge/tools.py": "aa044b607780789736065a8e5db0062f8ae0f386161c12dbf03a27fea598cb1b",
+    "agentforge/worker.py": "1cb0db0baf1238c18eb44d47effc08e50a79f0e8d44d298a5efcc38b7ecd055a",
+    "agentforge/workflow.py": "ad0967d00f3d97159fbec3d039bf176ce42fb8e9d4a60686696975431233454f",
+    "scripts/__init__.py": "421404c6b843d58c09affbbf774e45d5eba093f63513eae0d41885d05a857ad3",
+    "scripts/probe_model.py": "e1028e3b628c8b31d9204a180dacd02275c3c601079b24027395a44e63d3f3f5",
+    "scripts/publish_stage0.py": "a6194abfb7d3df7f4b1b509d68a380e6111767cd47e2b47989fe422b41475747",
+    "scripts/stage1_worker_fixture.py": "03603ed795a5968299d5aff1bb64168e1d9f89d556dd71a537ee847132f4e9ce",
+    "scripts/verify_stage0.py": "3e739a7cae8471930c28baf1147320e42d8480af5086d7fab0a2f0bbf29d9377",
+    "scripts/verify_stage1.py": "f7d577bdd8a33ca563842489c9f31bc1ee124c5c8f71199f8a77b18e9d08256e",
+    "scripts/verify_stage2.py": "81bd1c6ef9ab580eaffafc597625a36d55eace7d54850acdd22835f577a2aac1",
+    "scripts/verify_stage2_faults.py": "fd181478f07b33c05cec101012b32287ab5e17604f1d57caca0ee993b113f543",
+    "scripts/verify_stage2_symlinks.py": "3c297bf895fa19f4ce698e8f3bcf400fe6a0eaa069517218db6bf1a630b5ecf3",
+    "tests/acceptance/test_greet.py": "01321e80e590df56bc02cbbe223ff79c6dd89d796793c757ad819b05e753c6fe",
+    "tests/acceptance/test_items.py": "2cdb4c1aa83a9e1da0ec9b4547fe5fc3115879d96474419e428e11c8f7f04688",
+    "tests/acceptance/test_square.py": "6f769501eac1adf5bc881ee8493ae8b86a5ef937f96fc556517269dac936143c",
+    "tests/conftest.py": "a05ccfa1b8aecc3a8a4dd89152b5d3fd62cfe1e1f96a6b28745079535a5893a9",
+    "tests/offline/sitecustomize.py": "3178b241ee1f3605f109cda88d7a47468aa214698152e2199147a9d227390bc8",
+    "tests/unit/test_model_probe.py": "9d859f2d77f419d02e1c9930a5b72a260c67ff9d601e182ed303e96b4864dbd8",
+    "tests/unit/test_publication_guards.py": "391825f56401a9767ddba648a46362b2536839f266b0da6b542c6f7ae77fd1e3",
+    "tests/unit/test_stage1.py": "cb1f7bf3189e251967b1aa8689bcbf86a5aa4ca39ec158555318691127db8113",
+    "tests/unit/test_stage1_faults.py": "ea3eaeffed81d62c239cdaaafa12b61fced5c52fcc966aa4ed6632281a500fbc",
+    "tests/unit/test_stage1_process.py": "ebfddcf6144772c987e6581b0c5d2a29b207c1abc6daec2ac10fecfac1fa9e5a",
+    "tests/unit/test_stage2.py": "643eb0545df38f17a2059c523dbaa5f4e3944e5d4ad9119e432ef9a35ab34553"
+  },
+  "checks": [
+    {
+      "command": [
+        "-c",
+        "import socket\ntry:\n    socket.create_connection(('198.51.100.1', 443), timeout=1)\nexcept PermissionError:\n    print('non-loopback socket denied by audit policy')\nelse:\n    raise RuntimeError('egress guard was not enforced')\n"
+      ],
+      "exit_code": 0,
+      "started_at": 1795949056.9813378,
+      "seconds": 0.08891844749450684,
+      "output": "check-0.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "started_at": 1795949057.0702562,
+      "seconds": 0.7520596981048584,
+      "output": "check-1.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "pip",
+        "freeze"
+      ],
+      "exit_code": 0,
+      "started_at": 1795949057.822316,
+      "seconds": 0.6729831695556641,
+      "output": "check-2.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "started_at": 1795949058.495299,
+      "seconds": 99.7689642906189,
+      "output": "check-3.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "started_at": 1795949158.2657716,
+      "seconds": 0.10774421691894531,
+      "output": "check-4.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "started_at": 1795949158.3735158,
+      "seconds": 0.11973762512207031,
+      "output": "check-5.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "mypy",
+        "agentforge",
+        "scripts",
+        "fixtures/demo/app.py",
+        "tests/unit",
+        "tests/offline"
+      ],
+      "exit_code": 0,
+      "started_at": 1795949158.4932535,
+      "seconds": 0.916499137878418,
+      "output": "check-6.txt"
+    },
+    {
+      "command": [
+        "-m",
+        "compileall",
+        "-q",
+        "agentforge",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "started_at": 1795949159.4097526,
+      "seconds": 0.11647629737854004,
+      "output": "check-7.txt"
+    }
+  ]
+}

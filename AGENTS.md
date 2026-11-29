@@ -6,7 +6,7 @@
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
 - 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；尚未实现页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2及以后尚未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3及以后未开始。
 
 ## 开发约束
 
@@ -50,4 +50,15 @@
 - `.github/workflows/stage1.yml` 为最小 Windows/Python 3.12 离线 CI；远程运行未触发时不能声称托管 CI 通过。
 - `.agentforge` 存放本机运行数据及隔离环境，已从 Git 和 Ruff 扫描中排除；不要把环境或数据库作为正式验收证据提交。
 
-- 已验证完整验收命令：`.\.agentforge\stage1-clean\Scripts\python scripts/verify_stage1.py`（隔离环境先按 `requirements-stage1.lock` 安装）。当前 Windows/Python 3.12.7：30项测试通过、Ruff检查/35文件格式通过、mypy 21源文件通过、pip check/字节码编译通过；无阶段1阻塞项。阶段2及以后未实施。
+- 已验证完整验收命令：`.\.agentforge\stage1-clean\Scripts\python scripts/verify_stage1.py`（隔离环境先按 `requirements-stage1.lock` 安装）。当前 Windows/Python 3.12.7：30项测试通过、Ruff检查/35文件格式通过、mypy 21源文件通过、pip check/字节码编译通过；无阶段1阻塞项。阶段2实现与验收状态见 docs/stage2/REPORT.md。
+
+## 阶段2新增约定（已验收）
+
+- 工具实现 agentforge/tools.py；固定阶段0 bundle 和三个 Issue 白名单，只读两个源码/测试文件，仅允许修改 app.py。
+- 依赖镜像 docker/stage2/Dockerfile，宿主沿用 requirements-stage1.lock，镜像沿用 requirements-stage0.lock。
+- AGENTFORGE_TOOL_IMAGE 设置为本地不可变 sha256 镜像 ID 时，Worker 启用真实基线预检；默认仍为 Fake，后续节点仍为模拟。详见 docs/stage2/README.md。
+- tools/active-container.json 为持久执行登记，不能人工删除绕过回收确认；worker.lock 约定不变。
+- 显式 Docker 验收入口 scripts/verify_stage2.py（含真实120秒超时）、scripts/verify_stage2_faults.py；默认 pytest 新增3项受限工具测试，不要求Docker。
+- Windows真实符号链接越界验收已在开启开发者模式后通过：`python scripts/verify_stage2_symlinks.py`（使用项目解释器），绝对/相对/悬空链接共12次操作均拒绝并记录事件；证据 docs/stage2/evidence/symlinks.json。该显式入口缺权限直接失败，不属于默认无权限CI测试。阶段2已完成，不宣称Linux宿主Worker支持。
+
+- 阶段2审查修复：遗留容器回收独立于镜像配置；执行期Docker CLI最多2秒且受工具总deadline限制，创建期间停止请求阻止start，清理共享6秒预算，guard锁等待0.5秒；新增6项回归及无镜像实际容器回收用例。详见 docs/stage2/REPORT.md 审查修复记录。

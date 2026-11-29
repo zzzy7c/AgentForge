@@ -1,0 +1,100 @@
+{
+  "result": "passed",
+  "events": [
+    {
+      "kind": "workspace_created",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+    },
+    {
+      "kind": "tool_stopped",
+      "reason": "task_timeout",
+      "stop_seconds": 0.1870000000053551,
+      "elapsed": 2.202999999994063,
+      "cleaned": true
+    },
+    {
+      "kind": "workspace_cleaned",
+      "cleaned": true
+    },
+    {
+      "kind": "disabled_tools_orphan_recovered",
+      "cleaned": true,
+      "queued_task_completed": true
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795949054.365485,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795949054.374146,
+      "data": {}
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 3,
+      "kind": "workspace_created",
+      "node": null,
+      "created_at": 1795949054.691855,
+      "data": {
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+      }
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 4,
+      "kind": "tool_stopped",
+      "node": null,
+      "created_at": 1795949055.5780456,
+      "data": {
+        "reason": "completed",
+        "stop_seconds": 0.14100000000325963,
+        "elapsed": 0.8910000000032596,
+        "cleaned": true,
+        "exit_code": 1,
+        "log": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_failure _________________________________\n\n>   def test_failure(): assert False\n                        ^^^^^^^^^^^^\nE   assert False\n\ntest_regression.py:1: AssertionError\n=========================== short test summary info ============================\nFAILED test_regression.py::test_failure - assert False\n1 failed in 0.03s\n"
+      }
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 5,
+      "kind": "baseline_result",
+      "node": null,
+      "created_at": 1795949055.5849912,
+      "data": {
+        "exit_code": 1,
+        "log": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________________________ test_failure _________________________________\n\n>   def test_failure(): assert False\n                        ^^^^^^^^^^^^\nE   assert False\n\ntest_regression.py:1: AssertionError\n=========================== short test summary info ============================\nFAILED test_regression.py::test_failure - assert False\n1 failed in 0.03s\n",
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+      }
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 6,
+      "kind": "workspace_cleaned",
+      "node": null,
+      "created_at": 1795949055.6360717,
+      "data": {
+        "cleaned": true
+      }
+    },
+    {
+      "run_id": "f0365779-5bfe-479f-bc1e-55b770a8404c",
+      "seq": 7,
+      "kind": "failed",
+      "node": null,
+      "created_at": 1795949055.6431026,
+      "data": {
+        "error": "baseline_failed"
+      }
+    }
+  ]
+}

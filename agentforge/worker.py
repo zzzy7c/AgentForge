@@ -13,6 +13,7 @@ from langsmith import tracing_context
 from agentforge.config import Settings
 from agentforge.provider import FakeProvider, Provider
 from agentforge.store import Stopped, Store
+from agentforge.tools import ContainerRunner, Runtime, ToolError
 from agentforge.workflow import build_graph
 
 logger = logging.getLogger(__name__)
@@ -64,11 +65,18 @@ class Worker:
         self.store = Store(settings.data_dir / "business.sqlite3")
         self.provider = provider or FakeProvider()
         self.owner = str(uuid.uuid4())
+        self.runtime = (
+            Runtime(settings.data_dir / "tools", settings.tool_image)
+            if settings.tool_image
+            else None
+        )
 
     def tick(self) -> bool:
         with execution_lock(self.settings.data_dir / "worker.lock") as acquired:
             if not acquired:
                 return False
+            # Recovery is mandatory even if tool configuration was removed on restart.
+            ContainerRunner(self.settings.data_dir / "tools").recover()
             run_id = self.store.claim(
                 self.owner, self.settings.lease_seconds, self.settings.task_seconds
             )
@@ -89,7 +97,10 @@ class Worker:
 
             thread = threading.Thread(target=heartbeat, daemon=True)
             thread.start()
+            workspace = None
             try:
+                if self.runtime:
+                    workspace = self.runtime.prepare(self.store, run_id, self.owner)
                 with (
                     tracing_context(enabled=False),
                     SqliteSaver.from_conn_string(
@@ -106,17 +117,25 @@ class Worker:
                         graph.invoke(None, config, durability="sync")
                     else:
                         graph.invoke({"run_id": run_id, "last_node": ""}, config, durability="sync")
+                    if workspace:
+                        with self.store.transaction() as db:
+                            self.store.guard(db, run_id, self.owner)
+                            self.store._event(db, run_id, "workspace_diff", **workspace.diff())
+                        workspace.clean()
+                        workspace = None
                     self.store.finish(run_id, self.owner)
             except Exception as exc:  # noqa: BLE001 -- task-level failure isolation
                 # Do not persist exception messages: future providers may include secrets.
                 code = (
                     exc.code
-                    if isinstance(exc, Stopped)
+                    if isinstance(exc, (Stopped, ToolError))
                     else "storage_error"
                     if isinstance(exc, sqlite3.Error)
                     else "node_error"
                 )
                 try:
+                    if workspace and self.runtime and not self.runtime.runner.journal.exists():
+                        workspace.clean()
                     self.store.finish(run_id, self.owner, code)
                 except sqlite3.Error:
                     # Storage may be unavailable. Leave the lease to expire; never

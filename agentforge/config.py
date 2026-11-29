@@ -10,6 +10,7 @@ class Settings:
     lease_seconds: float = 30
     poll_seconds: float = 1
     task_seconds: float = 900
+    tool_image: str | None = None
 
     def __post_init__(self) -> None:
         if any(
@@ -20,7 +21,10 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
-        return cls(Path(os.environ.get("AGENTFORGE_DATA_DIR", ".agentforge")).resolve())
+        return cls(
+            Path(os.environ.get("AGENTFORGE_DATA_DIR", ".agentforge")).resolve(),
+            tool_image=os.environ.get("AGENTFORGE_TOOL_IMAGE"),
+        )
 
     def prepare(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)

@@ -23,7 +23,19 @@ class Stopped(Exception):
         super().__init__(code)
 
 
-ERROR_CODES = {"lease_lost", "cancelled", "task_timeout", "node_error", "storage_error"}
+ERROR_CODES = {
+    "lease_lost",
+    "cancelled",
+    "task_timeout",
+    "node_error",
+    "storage_error",
+    "tool_error",
+    "tool_timeout",
+    "cleanup_unconfirmed",
+    "baseline_failed",
+    "repository_denied",
+    "baseline_mismatch",
+}
 
 
 class Store:
@@ -50,8 +62,8 @@ class Store:
             """)
 
     @contextmanager
-    def transaction(self) -> Iterator[sqlite3.Connection]:
-        db = sqlite3.connect(self.path, timeout=10)
+    def transaction(self, timeout: float = 10) -> Iterator[sqlite3.Connection]:
+        db = sqlite3.connect(self.path, timeout=timeout)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
         try:
@@ -255,7 +267,9 @@ class Store:
                 return
             if row["lease_until"] <= time.time():
                 return
-            if row["cancel_requested"]:
+            if error == "cleanup_unconfirmed":
+                status = "needs_attention"
+            elif row["cancel_requested"]:
                 status, error = "cancelled", "cancelled"
             elif error in {"lease_lost", "storage_error"}:
                 status = "needs_attention"

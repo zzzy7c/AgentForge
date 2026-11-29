@@ -1,0 +1,86 @@
+{
+  "case": "http_cancel",
+  "run": {
+    "id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "cancelled",
+    "node": "coder",
+    "cancel_requested": true,
+    "created_at": 1795949155.8066967,
+    "updated_at": 1795949157.3017235,
+    "lease_until": null,
+    "error": "cancelled",
+    "provider": "fake"
+  },
+  "pids": [
+    7100,
+    15720
+  ],
+  "events": [
+    {
+      "run_id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795949155.8077028,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795949157.2282524,
+      "data": {}
+    },
+    {
+      "run_id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+      "seq": 3,
+      "kind": "node_completed",
+      "node": "planner",
+      "created_at": 1795949157.2621388,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+      "seq": 4,
+      "kind": "cancel_requested",
+      "node": null,
+      "created_at": 1795949157.2858539,
+      "data": {
+        "reason": "cancelled"
+      }
+    },
+    {
+      "run_id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+      "seq": 5,
+      "kind": "cancelled",
+      "node": "coder",
+      "created_at": 1795949157.3017235,
+      "data": {
+        "error": "cancelled"
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": "5c0e425d-282f-41ad-8814-31b8a3fa87be",
+      "node": "planner",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "planner",
+        "simulated": true,
+        "summary": "Offline planner completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
+      "created_at": 1795949157.261139
+    }
+  ]
+}
