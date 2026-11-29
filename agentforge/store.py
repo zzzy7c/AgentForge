@@ -24,6 +24,18 @@ class Stopped(Exception):
 
 
 ERROR_CODES = {
+    "model_auth",
+    "model_retry",
+    "model_context",
+    "model_rejected",
+    "model_timeout",
+    "model_invalid",
+    "model_budget",
+    "model_tool_denied",
+    "model_patch_denied",
+    "model_interrupted",
+    "model_configuration",
+    "repair_exhausted",
     "lease_lost",
     "cancelled",
     "task_timeout",
@@ -249,14 +261,16 @@ class Store:
                 (
                     run_id,
                     node,
-                    "fake_result",
+                    "node_result" if not result.get("simulated", True) else "fake_result",
                     content,
                     hashlib.sha256(content.encode()).hexdigest(),
                     time.time(),
                 ),
             ).rowcount
             if inserted:
-                self._event(db, run_id, "node_completed", node, simulated=True)
+                self._event(
+                    db, run_id, "node_completed", node, simulated=result.get("simulated", True)
+                )
 
     def finish(self, run_id: str, owner: str, error: str | None = None) -> None:
         if error is not None and error not in ERROR_CODES:

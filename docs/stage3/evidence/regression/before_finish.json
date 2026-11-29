@@ -1,0 +1,185 @@
+{
+  "case": "before_finish",
+  "run": {
+    "id": "484224a7-efef-4844-989c-0a287132deee",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "awaiting_approval",
+    "node": "reviewer",
+    "cancel_requested": false,
+    "created_at": 1795950605.2935975,
+    "updated_at": 1795950609.8771648,
+    "lease_until": null,
+    "error": null,
+    "provider": "fake"
+  },
+  "pids": [
+    29356,
+    30236,
+    24036
+  ],
+  "events": [
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795950605.2935975,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795950606.5370753,
+      "data": {}
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 3,
+      "kind": "node_completed",
+      "node": "planner",
+      "created_at": 1795950606.5746174,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 4,
+      "kind": "node_completed",
+      "node": "coder",
+      "created_at": 1795950606.5904863,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 5,
+      "kind": "node_completed",
+      "node": "tester",
+      "created_at": 1795950606.6059325,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 6,
+      "kind": "node_completed",
+      "node": "reviewer",
+      "created_at": 1795950606.6210418,
+      "data": {
+        "simulated": true
+      }
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 7,
+      "kind": "needs_attention",
+      "node": null,
+      "created_at": 1795950608.5434337,
+      "data": {
+        "reason": "lease_lost"
+      }
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 8,
+      "kind": "resumed",
+      "node": null,
+      "created_at": 1795950608.5556924,
+      "data": {}
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 9,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795950609.8543804,
+      "data": {}
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "seq": 10,
+      "kind": "awaiting_approval",
+      "node": "reviewer",
+      "created_at": 1795950609.8771648,
+      "data": {
+        "error": null
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "node": "planner",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "planner",
+        "simulated": true,
+        "summary": "Offline planner completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "be861b7a21dc189405add7eaf088ae3202b77860b978bd1cc31c303c27ab04d2",
+      "created_at": 1795950606.5736585
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "node": "coder",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "coder",
+        "simulated": true,
+        "summary": "Offline coder completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "37e0541df0816245f19defc111faed643979a229506f21b5e4977338fece37b5",
+      "created_at": 1795950606.5894861
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "node": "tester",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "tester",
+        "simulated": true,
+        "summary": "Offline tester completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "899e17574429aefa4b49aa9d0ac00a597866211b932df66c9488c5de99e8d3b0",
+      "created_at": 1795950606.6054285
+    },
+    {
+      "run_id": "484224a7-efef-4844-989c-0a287132deee",
+      "node": "reviewer",
+      "kind": "fake_result",
+      "content": {
+        "issue_url": "https://github.com/zzzy7c/test/issues/1",
+        "node": "reviewer",
+        "simulated": true,
+        "summary": "Offline reviewer completed",
+        "usage": null,
+        "verification": "simulated; no tests executed"
+      },
+      "sha256": "23fcd8658c08811363b4bfa29a36f60305fbe2df3e9428480c512d88f4e013b8",
+      "created_at": 1795950606.6210418
+    }
+  ],
+  "provider_calls": [
+    "planner",
+    "coder",
+    "tester",
+    "reviewer"
+  ],
+  "artifacts_before_resume": 4
+}

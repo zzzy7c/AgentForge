@@ -211,3 +211,88 @@ def test_http_running_cancel(rig: Rig) -> None:
     queued = rig.submit()
     assert rig.client.post(f"/runs/{queued}/cancel").json()["status"] == "cancelled"
     rig.record("http_cancel", run)
+
+
+@pytest.mark.parametrize("stop_mode", ["cancel", "deadline"])
+def test_stage3_http_cancel_queue(rig: Rig, stop_mode: str) -> None:
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    entered = threading.Event()
+    calls: list[dict[str, Any]] = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            calls.append(payload)
+            if len(calls) == 1:
+                entered.set()
+                time.sleep(4)  # Deliberate late result after cancellation/deadline.
+            schema = payload["response_format"]["json_schema"]["name"]
+            if schema == "Plan":
+                result: dict[str, Any] = {"steps": ["trim"], "acceptance": ["trim"]}
+            elif schema == "Patch":
+                result = {"path": "app.py", "before": "{name}", "after": "{name.strip()}"}
+            else:
+                result = {"approved": True, "reason": "checked"}
+            body = json.dumps({"choices": [{"message": {"content": json.dumps(result)}}]}).encode()
+            try:
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                pass
+
+        def log_message(self, *args: Any) -> None:
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        rig.env.update(
+            {
+                "AGENTFORGE_PROVIDER": "chat_completions",
+                "AGENTFORGE_MODEL_URL": f"http://127.0.0.1:{server.server_port}",
+                "AGENTFORGE_MODEL_MODEL": "offline-http",
+                "AGENTFORGE_MODEL_KEY": "dummy",
+            }
+        )
+        first, second = rig.submit(), rig.submit()
+        process = rig.start(
+            "-m",
+            "scripts.stage3_worker_fixture",
+            str(rig.directory),
+            "30",
+        )
+        assert entered.wait(10)
+        started = time.monotonic()
+        if stop_mode == "deadline":
+            from agentforge.store import Store
+
+            with Store(rig.directory / "business.sqlite3").transaction() as db:
+                db.execute("UPDATE runs SET deadline=? WHERE id=?", (time.time() + 0.3, first))
+        if stop_mode == "cancel":
+            assert rig.client.post(f"/runs/{first}/cancel").status_code == 200
+        wait(lambda: rig.get(first)["status"] in ("cancelled", "failed"), seconds=10)
+        stopped_seconds = time.monotonic() - started
+        assert stopped_seconds < 10
+        assert process.wait(timeout=15) == 0
+        assert rig.get(first)["error"] == ("cancelled" if stop_mode == "cancel" else "task_timeout")
+        assert rig.get(second)["status"] == "awaiting_approval"
+        assert not (rig.directory / "active-model.json").exists()
+        assert not rig.client.get(f"/runs/{first}/artifacts").json()
+        time.sleep(4)  # Let the deliberately late HTTP reply finish.
+        assert not rig.client.get(f"/runs/{first}/artifacts").json()
+        assert len(calls) == 4  # Stopped task never progressed to Coder or retried.
+        rig.record(
+            "stage3-" + stop_mode,
+            first,
+            next_run=rig.get(second),
+            calls=len(calls),
+            stop_seconds=stopped_seconds,
+        )
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join()

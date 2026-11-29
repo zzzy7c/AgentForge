@@ -10,7 +10,9 @@ from pathlib import Path
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langsmith import tracing_context
 
+from agentforge.agent import execute as execute_agent
 from agentforge.config import Settings
+from agentforge.model import ModelClient, ModelError
 from agentforge.provider import FakeProvider, Provider
 from agentforge.store import Stopped, Store
 from agentforge.tools import ContainerRunner, Runtime, ToolError
@@ -75,6 +77,8 @@ class Worker:
         with execution_lock(self.settings.data_dir / "worker.lock") as acquired:
             if not acquired:
                 return False
+            if (self.settings.data_dir / "active-model.json").exists():
+                raise ModelError("cleanup_unconfirmed")
             # Recovery is mandatory even if tool configuration was removed on restart.
             ContainerRunner(self.settings.data_dir / "tools").recover()
             run_id = self.store.claim(
@@ -107,6 +111,29 @@ class Worker:
                         str(self.settings.data_dir / "checkpoints.sqlite3")
                     ) as saver,
                 ):
+                    if os.environ.get("AGENTFORGE_PROVIDER") == "chat_completions":
+                        if workspace is None or self.runtime is None:
+                            raise ModelError("model_configuration")
+                        config_model = {
+                            k: os.environ.get("AGENTFORGE_MODEL_" + k.upper(), "")
+                            for k in ("url", "key", "model")
+                        }
+                        if not all(config_model.values()):
+                            raise ModelError("model_configuration")
+                        execute_agent(
+                            self.store,
+                            run_id,
+                            self.owner,
+                            self.runtime,
+                            workspace,
+                            ModelClient(
+                                config_model, journal=self.settings.data_dir / "active-model.json"
+                            ),
+                        )
+                        workspace.clean()
+                        workspace = None
+                        self.store.finish(run_id, self.owner)
+                        return True
                     graph = build_graph(self.store, self.provider, self.owner, saver)
                     config = {"configurable": {"thread_id": run_id}}
                     snapshot = graph.get_state(config)
@@ -128,7 +155,7 @@ class Worker:
                 # Do not persist exception messages: future providers may include secrets.
                 code = (
                     exc.code
-                    if isinstance(exc, (Stopped, ToolError))
+                    if isinstance(exc, (Stopped, ToolError, ModelError))
                     else "storage_error"
                     if isinstance(exc, sqlite3.Error)
                     else "node_error"
@@ -151,7 +178,12 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO)
     worker = Worker(Settings.from_env())
     stop = threading.Event()
-    logger.info("Offline Worker started; provider=fake")
+    logger.info(
+        "Worker started; provider=%s",
+        "chat_completions"
+        if os.environ.get("AGENTFORGE_PROVIDER") == "chat_completions"
+        else "fake",
+    )
     try:
         while True:
             if not worker.tick():

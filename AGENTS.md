@@ -6,7 +6,7 @@
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
 - 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；尚未实现页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3及以后未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4及以后未开始。
 
 ## 开发约束
 
@@ -37,9 +37,9 @@
 - 完整依赖锁为 `requirements-stage1.lock`；新增 LangGraph、SQLite checkpointer、Uvicorn，阶段0锁保持原样。
 - API 启动入口：`python -m uvicorn agentforge.api:create_app --factory --host 127.0.0.1 --port 8000`；Worker：`python -m agentforge.worker`。这些入口已在当前 Windows 环境完成启动及 HTTP 联调检查，记录见 `docs/stage1/REVIEW.md`；完整阶段验收已完成，记录见 `docs/stage1/REPORT.md`。
 - 两进程共用 `AGENTFORGE_DATA_DIR`（默认当前目录 `.agentforge`）；业务库与 checkpoint 库分离，Worker 文件锁不能在运行中删除。仅支持本机磁盘上的单任务执行。
-- 当前唯一运行 Provider 为离线 Fake，不读取 Issue、不调用真实模型、不执行真实测试、不发布。
+- 阶段1默认运行 Provider 为离线 Fake；阶段3新增可选真实 Provider，配置与边界见下文。
 - 阶段1测试代码为 `tests/unit/test_stage1.py`，实现轮未执行测试；后续检查已运行默认 pytest（15通过）、Ruff check/format、含 `agentforge` 的 mypy（16源文件）、pip check、字节码编译及实际双 Worker/强杀恢复检查。未跑真实模型/GitHub 或跨平台验收。
-- 遗留补齐规划与新增验收标准见 `docs/stage1/ACCEPTANCE.md` 和 `docs/PLAN.md`；阶段1补充用例已完成验收，正式结果见 `docs/stage1/REPORT.md`。阶段2负责工具硬终止，阶段3负责模型请求有界退出，这些后续要求尚未实现。
+- 遗留补齐规划与新增验收标准见 `docs/stage1/ACCEPTANCE.md` 和 `docs/PLAN.md`；阶段1补充用例已完成验收，正式结果见 `docs/stage1/REPORT.md`。阶段2负责工具硬终止，阶段3负责模型请求有界退出；当前进展见各阶段报告。
 
 ## 阶段1验收工具约定
 
@@ -56,9 +56,18 @@
 
 - 工具实现 agentforge/tools.py；固定阶段0 bundle 和三个 Issue 白名单，只读两个源码/测试文件，仅允许修改 app.py。
 - 依赖镜像 docker/stage2/Dockerfile，宿主沿用 requirements-stage1.lock，镜像沿用 requirements-stage0.lock。
-- AGENTFORGE_TOOL_IMAGE 设置为本地不可变 sha256 镜像 ID 时，Worker 启用真实基线预检；默认仍为 Fake，后续节点仍为模拟。详见 docs/stage2/README.md。
+- AGENTFORGE_TOOL_IMAGE 设置为本地不可变 sha256 镜像 ID 时，Worker 启用真实基线预检；默认仍为 Fake，阶段3可另行显式启用真实节点。详见 docs/stage2/README.md 和 docs/stage3/README.md。
 - tools/active-container.json 为持久执行登记，不能人工删除绕过回收确认；worker.lock 约定不变。
 - 显式 Docker 验收入口 scripts/verify_stage2.py（含真实120秒超时）、scripts/verify_stage2_faults.py；默认 pytest 新增3项受限工具测试，不要求Docker。
 - Windows真实符号链接越界验收已在开启开发者模式后通过：`python scripts/verify_stage2_symlinks.py`（使用项目解释器），绝对/相对/悬空链接共12次操作均拒绝并记录事件；证据 docs/stage2/evidence/symlinks.json。该显式入口缺权限直接失败，不属于默认无权限CI测试。阶段2已完成，不宣称Linux宿主Worker支持。
 
 - 阶段2审查修复：遗留容器回收独立于镜像配置；执行期Docker CLI最多2秒且受工具总deadline限制，创建期间停止请求阻止start，清理共享6秒预算，guard锁等待0.5秒；新增6项回归及无镜像实际容器回收用例。详见 docs/stage2/REPORT.md 审查修复记录。
+
+## 阶段3新增约定（已验收）
+
+- 新增 agentforge/model.py、agent.py 和 tests/unit/test_stage3.py。默认仍Fake；真实模式配置、请求上限及保守恢复策略见 docs/stage3/README.md，不新增依赖。
+- scripts/verify_stage3_live.py 验证greet真实闭环、不发布；已实际停审批前。完整离线检查沿用 scripts/verify_stage1.py --evidence docs/stage3/evidence/regression。
+- 新增正向补丁策略 agentforge/policy.py、HTTP/进程验收与 scripts/stage3_worker_fixture.py 私有测试驱动；逐项结果和未测边界见 docs/stage3/REPORT.md。
+- active-model.json 为请求执行持久门禁；无法确认退出时所有Worker拒绝领取，包括移除真实配置后。不能直接删除绕过停止核对。
+
+- 补齐后完整离线验收已实际通过：74项测试、Ruff check/format、mypy（33源文件）、pip check、compileall及Python外网阻断。真实greet经过两轮修复后停审批前；独立HTTP取消/总截止与排队继续通过，证据见 docs/stage3/evidence。未触发托管CI，不声明Linux宿主或任意Python代码支持。

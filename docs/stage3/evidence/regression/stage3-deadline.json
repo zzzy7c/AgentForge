@@ -1,0 +1,96 @@
+{
+  "case": "stage3-deadline",
+  "run": {
+    "id": "04eb2114-ea82-4f3c-80a3-97873a2afc92",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "failed",
+    "node": null,
+    "cancel_requested": false,
+    "created_at": 1795950693.2078202,
+    "updated_at": 1795950696.6773357,
+    "lease_until": null,
+    "error": "task_timeout",
+    "provider": "chat_completions"
+  },
+  "pids": [
+    3676,
+    32144
+  ],
+  "events": [
+    {
+      "run_id": "04eb2114-ea82-4f3c-80a3-97873a2afc92",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795950693.2088203,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "04eb2114-ea82-4f3c-80a3-97873a2afc92",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795950694.4902103,
+      "data": {}
+    },
+    {
+      "run_id": "04eb2114-ea82-4f3c-80a3-97873a2afc92",
+      "seq": 3,
+      "kind": "agent_started",
+      "node": null,
+      "created_at": 1795950694.7509527,
+      "data": {
+        "model": "offline-http",
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+        "request_seconds": 30,
+        "calls_limit": 30
+      }
+    },
+    {
+      "run_id": "04eb2114-ea82-4f3c-80a3-97873a2afc92",
+      "seq": 4,
+      "kind": "model_usage",
+      "node": null,
+      "created_at": 1795950696.6347017,
+      "data": {
+        "calls": 1,
+        "records": [
+          {
+            "call": 1,
+            "model": "offline-http",
+            "seconds": 1.875,
+            "usage": null,
+            "error": "request_stopped"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "04eb2114-ea82-4f3c-80a3-97873a2afc92",
+      "seq": 5,
+      "kind": "failed",
+      "node": null,
+      "created_at": 1795950696.6773357,
+      "data": {
+        "error": "task_timeout"
+      }
+    }
+  ],
+  "artifacts": [],
+  "next_run": {
+    "id": "82a41586-b832-418b-bfdd-1e0787326fa9",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "awaiting_approval",
+    "node": null,
+    "cancel_requested": false,
+    "created_at": 1795950693.2153864,
+    "updated_at": 1795950701.5304766,
+    "lease_until": null,
+    "error": null,
+    "provider": "chat_completions"
+  },
+  "calls": 4,
+  "stop_seconds": 0.4379999999946449
+}

@@ -1,0 +1,131 @@
+{
+  "run": {
+    "id": "665ef00d-f90f-407f-9803-49b3dad61501",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "failed",
+    "node": null,
+    "cancel_requested": false,
+    "created_at": 1795949582.5203216,
+    "updated_at": 1795949597.6990163,
+    "lease_until": null,
+    "error": "model_invalid",
+    "provider": "chat_completions"
+  },
+  "events": [
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1795949582.5223577,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1795949582.528655,
+      "data": {}
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 3,
+      "kind": "workspace_created",
+      "node": null,
+      "created_at": 1795949582.8384807,
+      "data": {
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 4,
+      "kind": "tool_stopped",
+      "node": null,
+      "created_at": 1795949584.5345008,
+      "data": {
+        "reason": "completed",
+        "stop_seconds": 0.125,
+        "elapsed": 1.687000000005355,
+        "cleaned": true,
+        "exit_code": 0,
+        "log": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.57s\n"
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 5,
+      "kind": "baseline_result",
+      "node": null,
+      "created_at": 1795949584.5410616,
+      "data": {
+        "exit_code": 0,
+        "log": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1\n  /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.57s\n",
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a"
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 6,
+      "kind": "agent_started",
+      "node": null,
+      "created_at": 1795949584.5471554,
+      "data": {
+        "model": "gpt-6.1-sol",
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+        "request_seconds": 30,
+        "calls_limit": 30
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 7,
+      "kind": "model_usage",
+      "node": null,
+      "created_at": 1795949597.6513,
+      "data": {
+        "calls": 1,
+        "records": [
+          {
+            "call": 1,
+            "model": "gpt-6.1-sol",
+            "seconds": 13.078000000008615,
+            "usage": {
+              "prompt_tokens": 4747,
+              "completion_tokens": 417,
+              "total_tokens": 5164,
+              "completion_tokens_details": {
+                "reasoning_tokens": 139
+              }
+            },
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 8,
+      "kind": "workspace_cleaned",
+      "node": null,
+      "created_at": 1795949597.6929436,
+      "data": {
+        "cleaned": true
+      }
+    },
+    {
+      "run_id": "665ef00d-f90f-407f-9803-49b3dad61501",
+      "seq": 9,
+      "kind": "failed",
+      "node": null,
+      "created_at": 1795949597.6990163,
+      "data": {
+        "error": "model_invalid"
+      }
+    }
+  ],
+  "artifacts": []
+}
