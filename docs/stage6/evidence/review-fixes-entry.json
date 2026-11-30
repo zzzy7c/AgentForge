@@ -1,0 +1,7 @@
+{
+  "first_exit": 1,
+  "second_exit": 1,
+  "batch_calls": 1,
+  "journal_retained": true,
+  "simulation": true
+}

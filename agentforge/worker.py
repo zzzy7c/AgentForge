@@ -67,6 +67,7 @@ class Worker:
         self.store = Store(settings.data_dir / "business.sqlite3")
         self.provider = provider or FakeProvider()
         self.owner = str(uuid.uuid4())
+        self.agent_executor = execute_agent
         self.runtime = (
             Runtime(settings.data_dir / "tools", settings.tool_image)
             if settings.tool_image
@@ -125,7 +126,7 @@ class Worker:
                         }
                         if not all(config_model.values()):
                             raise ModelError("model_configuration")
-                        execute_agent(
+                        self.agent_executor(
                             self.store,
                             run_id,
                             self.owner,

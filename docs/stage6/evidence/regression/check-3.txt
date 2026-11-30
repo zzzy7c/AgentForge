@@ -1,0 +1,24 @@
+..........................................F............................. [ 62%]
+...........................................                              [100%]
+================================== FAILURES ===================================
+_______________ test_request_faults[unavailable-model_retry-3] ________________
+
+target = <function unavailable at 0x000002138F7AEB60>, code = 'model_retry'
+calls = 3
+
+    @pytest.mark.parametrize(
+        "target,code,calls",
+        [(invalid, "model_invalid", 1), (unavailable, "model_retry", 3), (hanging, "model_timeout", 1)],
+    )
+    def test_request_faults(target: Any, code: str, calls: int) -> None:
+        client = ModelClient({"model": "fake"}, target=target, seconds=1)
+>       with pytest.raises(ModelError, match=code):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'model_retry'
+E         Actual message: 'model_timeout'
+
+tests\unit\test_stage3.py:38: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/unit/test_stage3.py::test_request_faults[unavailable-model_retry-3]
+1 failed, 114 passed in 167.03s (0:02:47)

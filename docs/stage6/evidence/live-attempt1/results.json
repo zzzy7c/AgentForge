@@ -1,0 +1,2525 @@
+[
+  {
+    "task": "greet",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 42.030999999988126,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.625,
+        "usage": {
+          "prompt_tokens": 4779,
+          "completion_tokens": 224,
+          "total_tokens": 5003
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.312000000005355,
+        "usage": {
+          "prompt_tokens": 4939,
+          "completion_tokens": 90,
+          "total_tokens": 5029
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.702999999979511,
+        "usage": {
+          "prompt_tokens": 5442,
+          "completion_tokens": 164,
+          "total_tokens": 5606
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.312000000005355,
+        "usage": {
+          "prompt_tokens": 5398,
+          "completion_tokens": 90,
+          "total_tokens": 5488
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.937000000005355,
+        "usage": {
+          "prompt_tokens": 5914,
+          "completion_tokens": 116,
+          "total_tokens": 6030
+        },
+        "error": null
+      }
+    ],
+    "run_id": "0075daa9-254f-432d-bfe8-b9f08b47fbae"
+  },
+  {
+    "task": "greet",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 18.312000000005355,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.5,
+        "usage": {
+          "prompt_tokens": 4788,
+          "completion_tokens": 90,
+          "total_tokens": 4878
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.5,
+        "usage": {
+          "prompt_tokens": 5169,
+          "completion_tokens": 78,
+          "total_tokens": 5247
+        },
+        "error": null
+      }
+    ],
+    "run_id": "a1f71a64-369d-4b9e-a99b-8b7710ff6438"
+  },
+  {
+    "task": "square",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 35.76600000000326,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.23399999999674,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 135,
+          "total_tokens": 4916
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.14100000000326,
+        "usage": {
+          "prompt_tokens": 4909,
+          "completion_tokens": 39,
+          "total_tokens": 4948
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.3289999999979045,
+        "usage": {
+          "prompt_tokens": 5414,
+          "completion_tokens": 113,
+          "total_tokens": 5527
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.717999999993481,
+        "usage": {
+          "prompt_tokens": 5376,
+          "completion_tokens": 87,
+          "total_tokens": 5463
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.577999999979511,
+        "usage": {
+          "prompt_tokens": 5901,
+          "completion_tokens": 101,
+          "total_tokens": 6002
+        },
+        "error": null
+      }
+    ],
+    "run_id": "c38af8c4-f309-4274-b603-50154e12faba"
+  },
+  {
+    "task": "square",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 18.10999999998603,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.921999999991385,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 39,
+          "total_tokens": 4829
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.7810000000172295,
+        "usage": {
+          "prompt_tokens": 5164,
+          "completion_tokens": 81,
+          "total_tokens": 5245
+        },
+        "error": null
+      }
+    ],
+    "run_id": "641344f8-103b-4860-86da-c70040ae2f6d"
+  },
+  {
+    "task": "items",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 54.344000000011874,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.469000000011874,
+        "usage": {
+          "prompt_tokens": 4791,
+          "completion_tokens": 353,
+          "total_tokens": 5144
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 18.014999999984866,
+        "usage": {
+          "prompt_tokens": 4987,
+          "completion_tokens": 424,
+          "total_tokens": 5411
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.453000000008615,
+        "usage": {
+          "prompt_tokens": 5552,
+          "completion_tokens": 178,
+          "total_tokens": 5730
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.4060000000172295,
+        "usage": {
+          "prompt_tokens": 5462,
+          "completion_tokens": 80,
+          "total_tokens": 5542
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.640999999974156,
+        "usage": {
+          "prompt_tokens": 6004,
+          "completion_tokens": 92,
+          "total_tokens": 6096
+        },
+        "error": null
+      }
+    ],
+    "run_id": "97c24fa0-b252-489a-893d-b8c912f22088"
+  },
+  {
+    "task": "items",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 16.125,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.5,
+        "usage": {
+          "prompt_tokens": 4800,
+          "completion_tokens": 514,
+          "total_tokens": 5314
+        },
+        "error": null
+      }
+    ],
+    "run_id": "203ededd-9dbb-4d05-805b-c085585c464e"
+  },
+  {
+    "task": "greet-square",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 50.25,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.171999999991385,
+        "usage": {
+          "prompt_tokens": 4787,
+          "completion_tokens": 184,
+          "total_tokens": 4971
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.28100000001723,
+        "usage": {
+          "prompt_tokens": 4966,
+          "completion_tokens": 348,
+          "total_tokens": 5314
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.875,
+        "usage": {
+          "prompt_tokens": 5534,
+          "completion_tokens": 169,
+          "total_tokens": 5703
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.2810000000172295,
+        "usage": {
+          "prompt_tokens": 5445,
+          "completion_tokens": 79,
+          "total_tokens": 5524
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.609000000025844,
+        "usage": {
+          "prompt_tokens": 6018,
+          "completion_tokens": 134,
+          "total_tokens": 6152
+        },
+        "error": null
+      }
+    ],
+    "run_id": "6ec05208-e027-4cda-b174-cf803ad8bede"
+  },
+  {
+    "task": "greet-square",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 25.51600000000326,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.73399999999674,
+        "usage": {
+          "prompt_tokens": 4796,
+          "completion_tokens": 343,
+          "total_tokens": 5139
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.0460000000020955,
+        "usage": {
+          "prompt_tokens": 5172,
+          "completion_tokens": 77,
+          "total_tokens": 5249
+        },
+        "error": null
+      }
+    ],
+    "run_id": "4d6d65de-0d5e-466c-98f1-021ab11184ff"
+  },
+  {
+    "task": "greet-items",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 26.48499999998603,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 11.952999999979511,
+        "usage": {
+          "prompt_tokens": 4797,
+          "completion_tokens": 384,
+          "total_tokens": 5181
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.703000000008615,
+        "usage": {
+          "prompt_tokens": 4993,
+          "completion_tokens": 435,
+          "total_tokens": 5428
+        },
+        "error": null
+      }
+    ],
+    "run_id": "e24fa8c3-9da9-4406-9159-30ea046cf757"
+  },
+  {
+    "task": "greet-items",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 16.312999999994645,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.780999999988126,
+        "usage": {
+          "prompt_tokens": 4806,
+          "completion_tokens": 456,
+          "total_tokens": 5262
+        },
+        "error": null
+      }
+    ],
+    "run_id": "7553e3fb-a88d-4b36-94fd-5d5be4da00f7"
+  },
+  {
+    "task": "square-items",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 25.14100000000326,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.125,
+        "usage": {
+          "prompt_tokens": 4799,
+          "completion_tokens": 307,
+          "total_tokens": 5106
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.73499999998603,
+        "usage": {
+          "prompt_tokens": 5011,
+          "completion_tokens": 476,
+          "total_tokens": 5487
+        },
+        "error": null
+      }
+    ],
+    "run_id": "4d32afbd-8399-4d26-aa8b-cfa1379ae859"
+  },
+  {
+    "task": "square-items",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 15.48399999999674,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.812999999994645,
+        "usage": {
+          "prompt_tokens": 4808,
+          "completion_tokens": 495,
+          "total_tokens": 5303
+        },
+        "error": null
+      }
+    ],
+    "run_id": "3a0f2da7-f3ff-4bd1-8434-981a4fd9156f"
+  },
+  {
+    "task": "greet-square-items",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 25.187000000005355,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.296999999991385,
+        "usage": {
+          "prompt_tokens": 4805,
+          "completion_tokens": 307,
+          "total_tokens": 5112
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.23399999999674,
+        "usage": {
+          "prompt_tokens": 5028,
+          "completion_tokens": 405,
+          "total_tokens": 5433
+        },
+        "error": null
+      }
+    ],
+    "run_id": "aa182c40-8f11-4a32-bfc9-1a7564dca381"
+  },
+  {
+    "task": "greet-square-items",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 26.28200000000652,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.15700000000652,
+        "usage": {
+          "prompt_tokens": 4814,
+          "completion_tokens": 474,
+          "total_tokens": 5288
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.187000000005355,
+        "usage": {
+          "prompt_tokens": 5206,
+          "completion_tokens": 75,
+          "total_tokens": 5281
+        },
+        "error": null
+      }
+    ],
+    "run_id": "f58c9bc3-ee45-48c1-a4f2-2f997bacb967"
+  },
+  {
+    "task": "greet-blank",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 42.89100000000326,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.21799999999348,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 244,
+          "total_tokens": 5025
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.89100000000326,
+        "usage": {
+          "prompt_tokens": 4946,
+          "completion_tokens": 90,
+          "total_tokens": 5036
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.905999999988126,
+        "usage": {
+          "prompt_tokens": 5449,
+          "completion_tokens": 191,
+          "total_tokens": 5640
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.047000000020489,
+        "usage": {
+          "prompt_tokens": 5422,
+          "completion_tokens": 101,
+          "total_tokens": 5523
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.280999999988126,
+        "usage": {
+          "prompt_tokens": 5938,
+          "completion_tokens": 132,
+          "total_tokens": 6070
+        },
+        "error": null
+      }
+    ],
+    "run_id": "7d5b2756-d2ab-41a2-8085-56ff332e016b"
+  },
+  {
+    "task": "greet-blank",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 18.203000000008615,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.547000000020489,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 90,
+          "total_tokens": 4880
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.921999999991385,
+        "usage": {
+          "prompt_tokens": 5171,
+          "completion_tokens": 74,
+          "total_tokens": 5245
+        },
+        "error": null
+      }
+    ],
+    "run_id": "ec2ca68d-205f-403b-86c0-f88a189dd323"
+  },
+  {
+    "task": "square-zero",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 37.905999999988126,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.60899999999674,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 166,
+          "total_tokens": 4947
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.0,
+        "usage": {
+          "prompt_tokens": 4940,
+          "completion_tokens": 39,
+          "total_tokens": 4979
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.125,
+        "usage": {
+          "prompt_tokens": 5445,
+          "completion_tokens": 152,
+          "total_tokens": 5597
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.046999999991385,
+        "usage": {
+          "prompt_tokens": 5403,
+          "completion_tokens": 107,
+          "total_tokens": 5510
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.75,
+        "usage": {
+          "prompt_tokens": 5928,
+          "completion_tokens": 94,
+          "total_tokens": 6022
+        },
+        "error": null
+      }
+    ],
+    "run_id": "c376edd6-20e2-44e1-ba5a-d3dc403d17a4"
+  },
+  {
+    "task": "square-zero",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 16.875,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.328000000008615,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 39,
+          "total_tokens": 4829
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.296999999991385,
+        "usage": {
+          "prompt_tokens": 5164,
+          "completion_tokens": 72,
+          "total_tokens": 5236
+        },
+        "error": null
+      }
+    ],
+    "run_id": "ca3af200-8342-4abc-932f-6d885392cbd1"
+  },
+  {
+    "task": "items-negative",
+    "strategy": "multi",
+    "repeat": 0,
+    "seconds": 25.85899999999674,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 9.969000000011874,
+        "usage": {
+          "prompt_tokens": 4786,
+          "completion_tokens": 283,
+          "total_tokens": 5069
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.360000000015134,
+        "usage": {
+          "prompt_tokens": 4972,
+          "completion_tokens": 536,
+          "total_tokens": 5508
+        },
+        "error": null
+      }
+    ],
+    "run_id": "5b808f91-ac08-4a15-85a1-87c094a5f84d"
+  },
+  {
+    "task": "items-negative",
+    "strategy": "single",
+    "repeat": 0,
+    "seconds": 15.702999999979511,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.03100000001723,
+        "usage": {
+          "prompt_tokens": 4795,
+          "completion_tokens": 511,
+          "total_tokens": 5306
+        },
+        "error": null
+      }
+    ],
+    "run_id": "c2a1aede-107b-4f3e-bcf5-9fbdc5847b43"
+  },
+  {
+    "task": "greet",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 18.780999999988126,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.703000000008615,
+        "usage": {
+          "prompt_tokens": 4788,
+          "completion_tokens": 108,
+          "total_tokens": 4896
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.719000000011874,
+        "usage": {
+          "prompt_tokens": 5169,
+          "completion_tokens": 77,
+          "total_tokens": 5246
+        },
+        "error": null
+      }
+    ],
+    "run_id": "8a29a7de-7416-4632-9de3-f0c5f3706f4b"
+  },
+  {
+    "task": "greet",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 38.84299999999348,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.73499999998603,
+        "usage": {
+          "prompt_tokens": 4779,
+          "completion_tokens": 150,
+          "total_tokens": 4929
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.35999999998603,
+        "usage": {
+          "prompt_tokens": 4923,
+          "completion_tokens": 90,
+          "total_tokens": 5013
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.98499999998603,
+        "usage": {
+          "prompt_tokens": 5426,
+          "completion_tokens": 160,
+          "total_tokens": 5586
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.76500000001397,
+        "usage": {
+          "prompt_tokens": 5395,
+          "completion_tokens": 95,
+          "total_tokens": 5490
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.6560000000172295,
+        "usage": {
+          "prompt_tokens": 5911,
+          "completion_tokens": 144,
+          "total_tokens": 6055
+        },
+        "error": null
+      }
+    ],
+    "run_id": "2f4775a0-442a-451b-bdf9-e5ce533d22eb"
+  },
+  {
+    "task": "square",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 18.125,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.421999999991385,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 39,
+          "total_tokens": 4829
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.094000000011874,
+        "usage": {
+          "prompt_tokens": 5164,
+          "completion_tokens": 72,
+          "total_tokens": 5236
+        },
+        "error": null
+      }
+    ],
+    "run_id": "d08cb9ed-d145-4b19-a56e-edd4675b9a92"
+  },
+  {
+    "task": "square",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 38.76600000000326,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.219000000011874,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 116,
+          "total_tokens": 4897
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.469000000011874,
+        "usage": {
+          "prompt_tokens": 4889,
+          "completion_tokens": 39,
+          "total_tokens": 4928
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.297000000020489,
+        "usage": {
+          "prompt_tokens": 5394,
+          "completion_tokens": 184,
+          "total_tokens": 5578
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.35899999999674,
+        "usage": {
+          "prompt_tokens": 5357,
+          "completion_tokens": 98,
+          "total_tokens": 5455
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.875,
+        "usage": {
+          "prompt_tokens": 5882,
+          "completion_tokens": 100,
+          "total_tokens": 5982
+        },
+        "error": null
+      }
+    ],
+    "run_id": "813a58fa-8c06-483d-bb6a-a19bea904493"
+  },
+  {
+    "task": "items",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 16.39100000000326,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.719000000011874,
+        "usage": {
+          "prompt_tokens": 4800,
+          "completion_tokens": 520,
+          "total_tokens": 5320
+        },
+        "error": null
+      }
+    ],
+    "run_id": "5556140a-430e-4e5e-a19e-cb50d86f3bba"
+  },
+  {
+    "task": "items",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 23.969000000011874,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 9.812999999994645,
+        "usage": {
+          "prompt_tokens": 4791,
+          "completion_tokens": 317,
+          "total_tokens": 5108
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.48499999998603,
+        "usage": {
+          "prompt_tokens": 4985,
+          "completion_tokens": 462,
+          "total_tokens": 5447
+        },
+        "error": null
+      }
+    ],
+    "run_id": "1828bbf5-b10d-415c-9df0-7686cb179217"
+  },
+  {
+    "task": "greet-square",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 23.625,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.375,
+        "usage": {
+          "prompt_tokens": 4796,
+          "completion_tokens": 343,
+          "total_tokens": 5139
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.844000000011874,
+        "usage": {
+          "prompt_tokens": 5172,
+          "completion_tokens": 71,
+          "total_tokens": 5243
+        },
+        "error": null
+      }
+    ],
+    "run_id": "f16eac58-d4e3-443f-a952-47f9148ced30"
+  },
+  {
+    "task": "greet-square",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 48.546999999991385,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.562999999994645,
+        "usage": {
+          "prompt_tokens": 4787,
+          "completion_tokens": 185,
+          "total_tokens": 4972
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.577999999979511,
+        "usage": {
+          "prompt_tokens": 4967,
+          "completion_tokens": 348,
+          "total_tokens": 5315
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.657000000006519,
+        "usage": {
+          "prompt_tokens": 5535,
+          "completion_tokens": 208,
+          "total_tokens": 5743
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.296999999991385,
+        "usage": {
+          "prompt_tokens": 5457,
+          "completion_tokens": 86,
+          "total_tokens": 5543
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.202999999979511,
+        "usage": {
+          "prompt_tokens": 6030,
+          "completion_tokens": 141,
+          "total_tokens": 6171
+        },
+        "error": null
+      }
+    ],
+    "run_id": "577c9eed-a4b7-442d-ad12-11cffc54038d"
+  },
+  {
+    "task": "greet-items",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 22.64000000001397,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 21.0,
+        "usage": {
+          "prompt_tokens": 4806,
+          "completion_tokens": 446,
+          "total_tokens": 5252
+        },
+        "error": null
+      }
+    ],
+    "run_id": "b0c134a9-6ccb-41c2-9be7-8be8dc706bc4"
+  },
+  {
+    "task": "greet-items",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 58.625,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 9.578000000008615,
+        "usage": {
+          "prompt_tokens": 4797,
+          "completion_tokens": 317,
+          "total_tokens": 5114
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.312000000005355,
+        "usage": {
+          "prompt_tokens": 5014,
+          "completion_tokens": 455,
+          "total_tokens": 5469
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.437000000005355,
+        "usage": {
+          "prompt_tokens": 5664,
+          "completion_tokens": 149,
+          "total_tokens": 5813
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.969000000011874,
+        "usage": {
+          "prompt_tokens": 5485,
+          "completion_tokens": 92,
+          "total_tokens": 5577
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.85999999998603,
+        "usage": {
+          "prompt_tokens": 6104,
+          "completion_tokens": 98,
+          "total_tokens": 6202
+        },
+        "error": null
+      }
+    ],
+    "run_id": "0e1f4484-651a-4997-a7a3-da1c7accc8e6"
+  },
+  {
+    "task": "square-items",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 14.344000000011874,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.703000000008615,
+        "usage": {
+          "prompt_tokens": 4808,
+          "completion_tokens": 440,
+          "total_tokens": 5248
+        },
+        "error": null
+      }
+    ],
+    "run_id": "85fc182a-ae5a-43e5-9a4e-bfc33702aee8"
+  },
+  {
+    "task": "square-items",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 27.59299999999348,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.51600000000326,
+        "usage": {
+          "prompt_tokens": 4799,
+          "completion_tokens": 333,
+          "total_tokens": 5132
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.437000000005355,
+        "usage": {
+          "prompt_tokens": 5018,
+          "completion_tokens": 479,
+          "total_tokens": 5497
+        },
+        "error": null
+      }
+    ],
+    "run_id": "3f04e7c7-9c73-43a7-96c5-99597a744d15"
+  },
+  {
+    "task": "greet-square-items",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 14.75,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.062999999994645,
+        "usage": {
+          "prompt_tokens": 4814,
+          "completion_tokens": 494,
+          "total_tokens": 5308
+        },
+        "error": null
+      }
+    ],
+    "run_id": "afde2da6-9f73-4576-9205-8795876bd8ec"
+  },
+  {
+    "task": "greet-square-items",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 25.48499999998603,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.28200000000652,
+        "usage": {
+          "prompt_tokens": 4805,
+          "completion_tokens": 393,
+          "total_tokens": 5198
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 11.562000000005355,
+        "usage": {
+          "prompt_tokens": 5057,
+          "completion_tokens": 389,
+          "total_tokens": 5446
+        },
+        "error": null
+      }
+    ],
+    "run_id": "dfd7706a-2eaa-4c60-bc10-086916853455"
+  },
+  {
+    "task": "greet-blank",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 4.328000000008615,
+    "success": false,
+    "reason": "model_invalid",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 2.7179999999934807,
+        "usage": null,
+        "error": "model_invalid"
+      }
+    ],
+    "run_id": "be369562-f24f-411f-91d4-3f0dbd924a47"
+  },
+  {
+    "task": "greet-blank",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 49.60999999998603,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.578000000008615,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 202,
+          "total_tokens": 4983
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.437999999994645,
+        "usage": {
+          "prompt_tokens": 4941,
+          "completion_tokens": 90,
+          "total_tokens": 5031
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.35999999998603,
+        "usage": {
+          "prompt_tokens": 5444,
+          "completion_tokens": 161,
+          "total_tokens": 5605
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.09299999999348,
+        "usage": {
+          "prompt_tokens": 5409,
+          "completion_tokens": 126,
+          "total_tokens": 5535
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.592999999993481,
+        "usage": {
+          "prompt_tokens": 5925,
+          "completion_tokens": 110,
+          "total_tokens": 6035
+        },
+        "error": null
+      }
+    ],
+    "run_id": "2c5bbfad-a5cf-48d6-8ef8-459ba4cff30b"
+  },
+  {
+    "task": "square-zero",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 22.546999999991385,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.702999999979511,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 39,
+          "total_tokens": 4829
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.655999999988126,
+        "usage": {
+          "prompt_tokens": 5164,
+          "completion_tokens": 83,
+          "total_tokens": 5247
+        },
+        "error": null
+      }
+    ],
+    "run_id": "f738c30e-de96-4999-9ca2-35ccd00c950a"
+  },
+  {
+    "task": "square-zero",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 23.187000000005355,
+    "success": false,
+    "reason": "model_timeout",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 21.562000000005355,
+        "usage": null,
+        "error": "model_timeout"
+      }
+    ],
+    "run_id": "895a5deb-1d32-40dc-9516-be0d8969161c"
+  },
+  {
+    "task": "items-negative",
+    "strategy": "single",
+    "repeat": 1,
+    "seconds": 16.453000000008615,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.344000000011874,
+        "usage": {
+          "prompt_tokens": 4795,
+          "completion_tokens": 477,
+          "total_tokens": 5272
+        },
+        "error": null
+      }
+    ],
+    "run_id": "438c9801-bb3c-44eb-96b5-fa99836f2c38"
+  },
+  {
+    "task": "items-negative",
+    "strategy": "multi",
+    "repeat": 1,
+    "seconds": 48.187000000005355,
+    "success": false,
+    "reason": "model_timeout",
+    "attempts": 1,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.03200000000652,
+        "usage": {
+          "prompt_tokens": 4786,
+          "completion_tokens": 306,
+          "total_tokens": 5092
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.0,
+        "usage": {
+          "prompt_tokens": 4961,
+          "completion_tokens": 412,
+          "total_tokens": 5373
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 21.53200000000652,
+        "usage": null,
+        "error": "model_timeout"
+      }
+    ],
+    "run_id": "735df6ce-a0bb-4f40-ad6d-4097232fc4e5"
+  },
+  {
+    "task": "greet",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 43.219000000011874,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.344000000011874,
+        "usage": {
+          "prompt_tokens": 4779,
+          "completion_tokens": 144,
+          "total_tokens": 4923
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.14000000001397,
+        "usage": {
+          "prompt_tokens": 4916,
+          "completion_tokens": 90,
+          "total_tokens": 5006
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.905999999988126,
+        "usage": {
+          "prompt_tokens": 5419,
+          "completion_tokens": 158,
+          "total_tokens": 5577
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.703000000008615,
+        "usage": {
+          "prompt_tokens": 5378,
+          "completion_tokens": 115,
+          "total_tokens": 5493
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.530999999988126,
+        "usage": {
+          "prompt_tokens": 5894,
+          "completion_tokens": 122,
+          "total_tokens": 6016
+        },
+        "error": null
+      }
+    ],
+    "run_id": "63df158c-5448-4cb6-9d29-84a5a6175b49"
+  },
+  {
+    "task": "greet",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 20.078000000008615,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.2189999999827705,
+        "usage": {
+          "prompt_tokens": 4788,
+          "completion_tokens": 90,
+          "total_tokens": 4878
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.437999999994645,
+        "usage": {
+          "prompt_tokens": 5169,
+          "completion_tokens": 73,
+          "total_tokens": 5242
+        },
+        "error": null
+      }
+    ],
+    "run_id": "7ea5919f-7e34-4c06-a473-aa50cdb83f7e"
+  },
+  {
+    "task": "square",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 42.60899999999674,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.328000000008615,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 163,
+          "total_tokens": 4944
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.780999999988126,
+        "usage": {
+          "prompt_tokens": 4937,
+          "completion_tokens": 39,
+          "total_tokens": 4976
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.297000000020489,
+        "usage": {
+          "prompt_tokens": 5442,
+          "completion_tokens": 145,
+          "total_tokens": 5587
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.219000000011874,
+        "usage": {
+          "prompt_tokens": 5398,
+          "completion_tokens": 86,
+          "total_tokens": 5484
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.76600000000326,
+        "usage": {
+          "prompt_tokens": 5923,
+          "completion_tokens": 88,
+          "total_tokens": 6011
+        },
+        "error": null
+      }
+    ],
+    "run_id": "df302c00-5b37-46e0-80e8-f2c4a94964bf"
+  },
+  {
+    "task": "square",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 18.26600000000326,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.187999999994645,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 39,
+          "total_tokens": 4829
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.64100000000326,
+        "usage": {
+          "prompt_tokens": 5164,
+          "completion_tokens": 76,
+          "total_tokens": 5240
+        },
+        "error": null
+      }
+    ],
+    "run_id": "fe44ec47-0988-47f2-ac40-7d1a794f304f"
+  },
+  {
+    "task": "items",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 56.109000000025844,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.546999999991385,
+        "usage": {
+          "prompt_tokens": 4791,
+          "completion_tokens": 284,
+          "total_tokens": 5075
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.030999999988126,
+        "usage": {
+          "prompt_tokens": 4970,
+          "completion_tokens": 486,
+          "total_tokens": 5456
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.985000000015134,
+        "usage": {
+          "prompt_tokens": 5535,
+          "completion_tokens": 171,
+          "total_tokens": 5706
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.625,
+        "usage": {
+          "prompt_tokens": 5450,
+          "completion_tokens": 80,
+          "total_tokens": 5530
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.812000000005355,
+        "usage": {
+          "prompt_tokens": 5992,
+          "completion_tokens": 103,
+          "total_tokens": 6095
+        },
+        "error": null
+      }
+    ],
+    "run_id": "2789c3a3-05df-47d2-94e3-ec7ca1ee7ad5"
+  },
+  {
+    "task": "items",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 16.187999999994645,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.547000000020489,
+        "usage": {
+          "prompt_tokens": 4800,
+          "completion_tokens": 482,
+          "total_tokens": 5282
+        },
+        "error": null
+      }
+    ],
+    "run_id": "dc49f572-0ec9-417c-9281-3ceed952c528"
+  },
+  {
+    "task": "greet-square",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 46.094000000011874,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.296999999991385,
+        "usage": {
+          "prompt_tokens": 4787,
+          "completion_tokens": 178,
+          "total_tokens": 4965
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.437999999994645,
+        "usage": {
+          "prompt_tokens": 4960,
+          "completion_tokens": 194,
+          "total_tokens": 5154
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.562000000005355,
+        "usage": {
+          "prompt_tokens": 5528,
+          "completion_tokens": 190,
+          "total_tokens": 5718
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.60899999999674,
+        "usage": {
+          "prompt_tokens": 5427,
+          "completion_tokens": 76,
+          "total_tokens": 5503
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.35899999999674,
+        "usage": {
+          "prompt_tokens": 6000,
+          "completion_tokens": 96,
+          "total_tokens": 6096
+        },
+        "error": null
+      }
+    ],
+    "run_id": "9429fd5a-1b7b-4922-a5e4-c0cdb290639e"
+  },
+  {
+    "task": "greet-square",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 24.625,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.60899999999674,
+        "usage": {
+          "prompt_tokens": 4796,
+          "completion_tokens": 343,
+          "total_tokens": 5139
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.203000000008615,
+        "usage": {
+          "prompt_tokens": 5172,
+          "completion_tokens": 73,
+          "total_tokens": 5245
+        },
+        "error": null
+      }
+    ],
+    "run_id": "52a50d86-5bd9-4090-b5cb-20a09aefe10c"
+  },
+  {
+    "task": "greet-items",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 54.21799999999348,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 10.578000000008615,
+        "usage": {
+          "prompt_tokens": 4797,
+          "completion_tokens": 303,
+          "total_tokens": 5100
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.51600000000326,
+        "usage": {
+          "prompt_tokens": 5000,
+          "completion_tokens": 416,
+          "total_tokens": 5416
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 9.421999999991385,
+        "usage": {
+          "prompt_tokens": 5650,
+          "completion_tokens": 165,
+          "total_tokens": 5815
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.8289999999979045,
+        "usage": {
+          "prompt_tokens": 5491,
+          "completion_tokens": 84,
+          "total_tokens": 5575
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.171999999991385,
+        "usage": {
+          "prompt_tokens": 6110,
+          "completion_tokens": 121,
+          "total_tokens": 6231
+        },
+        "error": null
+      }
+    ],
+    "run_id": "f89595c7-8ef5-497c-bf88-2b4d0c0ecab9"
+  },
+  {
+    "task": "greet-items",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 14.562999999994645,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.875,
+        "usage": {
+          "prompt_tokens": 4806,
+          "completion_tokens": 408,
+          "total_tokens": 5214
+        },
+        "error": null
+      }
+    ],
+    "run_id": "8a99294e-73d5-4bc2-953e-52f97dd83ae3"
+  },
+  {
+    "task": "square-items",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 26.01600000000326,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 11.655999999988126,
+        "usage": {
+          "prompt_tokens": 4799,
+          "completion_tokens": 332,
+          "total_tokens": 5131
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 12.65700000000652,
+        "usage": {
+          "prompt_tokens": 4994,
+          "completion_tokens": 403,
+          "total_tokens": 5397
+        },
+        "error": null
+      }
+    ],
+    "run_id": "ef59de40-de9b-4ee7-b268-d16d9dbbd2b4"
+  },
+  {
+    "task": "square-items",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 15.187999999994645,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.344000000011874,
+        "usage": {
+          "prompt_tokens": 4808,
+          "completion_tokens": 462,
+          "total_tokens": 5270
+        },
+        "error": null
+      }
+    ],
+    "run_id": "8ecb318f-0b0b-49d3-a047-c792fed9d9c2"
+  },
+  {
+    "task": "greet-square-items",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 53.296999999991385,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 11.952999999979511,
+        "usage": {
+          "prompt_tokens": 4805,
+          "completion_tokens": 370,
+          "total_tokens": 5175
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 13.28100000001723,
+        "usage": {
+          "prompt_tokens": 5056,
+          "completion_tokens": 437,
+          "total_tokens": 5493
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.26600000000326,
+        "usage": {
+          "prompt_tokens": 5733,
+          "completion_tokens": 197,
+          "total_tokens": 5930
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.437000000005355,
+        "usage": {
+          "prompt_tokens": 5549,
+          "completion_tokens": 110,
+          "total_tokens": 5659
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.625,
+        "usage": {
+          "prompt_tokens": 6196,
+          "completion_tokens": 109,
+          "total_tokens": 6305
+        },
+        "error": null
+      }
+    ],
+    "run_id": "251d3b9d-b1c4-4d6c-92a6-685ca395761c"
+  },
+  {
+    "task": "greet-square-items",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 16.53100000001723,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 15.03100000001723,
+        "usage": {
+          "prompt_tokens": 4814,
+          "completion_tokens": 515,
+          "total_tokens": 5329
+        },
+        "error": null
+      }
+    ],
+    "run_id": "4fce4ee6-6442-416e-8aec-609fa9400582"
+  },
+  {
+    "task": "greet-blank",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 45.5,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 8.625,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 190,
+          "total_tokens": 4971
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.2960000000020955,
+        "usage": {
+          "prompt_tokens": 4919,
+          "completion_tokens": 90,
+          "total_tokens": 5009
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 9.655999999988126,
+        "usage": {
+          "prompt_tokens": 5422,
+          "completion_tokens": 172,
+          "total_tokens": 5594
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.407000000006519,
+        "usage": {
+          "prompt_tokens": 5388,
+          "completion_tokens": 99,
+          "total_tokens": 5487
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.0939999999827705,
+        "usage": {
+          "prompt_tokens": 5904,
+          "completion_tokens": 130,
+          "total_tokens": 6034
+        },
+        "error": null
+      }
+    ],
+    "run_id": "8a95690b-e475-4feb-b792-ee3a8884d988"
+  },
+  {
+    "task": "greet-blank",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 19.29700000002049,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.812000000005355,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 90,
+          "total_tokens": 4880
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.922000000020489,
+        "usage": {
+          "prompt_tokens": 5171,
+          "completion_tokens": 71,
+          "total_tokens": 5242
+        },
+        "error": null
+      }
+    ],
+    "run_id": "11e8d0c0-5d78-4d01-ba80-42a34552f551"
+  },
+  {
+    "task": "square-zero",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 39.0,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.4210000000020955,
+        "usage": {
+          "prompt_tokens": 4781,
+          "completion_tokens": 132,
+          "total_tokens": 4913
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.14100000000326,
+        "usage": {
+          "prompt_tokens": 4905,
+          "completion_tokens": 39,
+          "total_tokens": 4944
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.75,
+        "usage": {
+          "prompt_tokens": 5410,
+          "completion_tokens": 147,
+          "total_tokens": 5557
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 6.078000000008615,
+        "usage": {
+          "prompt_tokens": 5361,
+          "completion_tokens": 93,
+          "total_tokens": 5454
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.39100000000326,
+        "usage": {
+          "prompt_tokens": 5886,
+          "completion_tokens": 91,
+          "total_tokens": 5977
+        },
+        "error": null
+      }
+    ],
+    "run_id": "e9f8d666-2b08-4a4f-bd6a-a71ccb2f2ec5"
+  },
+  {
+    "task": "square-zero",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 17.453000000008615,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.453000000008615,
+        "usage": {
+          "prompt_tokens": 4790,
+          "completion_tokens": 39,
+          "total_tokens": 4829
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.530999999988126,
+        "usage": {
+          "prompt_tokens": 5164,
+          "completion_tokens": 71,
+          "total_tokens": 5235
+        },
+        "error": null
+      }
+    ],
+    "run_id": "52394d01-4acf-4934-ba45-661ae86d3150"
+  },
+  {
+    "task": "items-negative",
+    "strategy": "multi",
+    "repeat": 2,
+    "seconds": 45.812000000005355,
+    "success": true,
+    "reason": null,
+    "attempts": 2,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 9.46899999998277,
+        "usage": {
+          "prompt_tokens": 4786,
+          "completion_tokens": 285,
+          "total_tokens": 5071
+        },
+        "error": null
+      },
+      {
+        "call": 2,
+        "model": "gpt-6.1-sol",
+        "seconds": 11.062000000005355,
+        "usage": {
+          "prompt_tokens": 4973,
+          "completion_tokens": 382,
+          "total_tokens": 5355
+        },
+        "error": null
+      },
+      {
+        "call": 3,
+        "model": "gpt-6.1-sol",
+        "seconds": 7.452999999979511,
+        "usage": {
+          "prompt_tokens": 5538,
+          "completion_tokens": 201,
+          "total_tokens": 5739
+        },
+        "error": null
+      },
+      {
+        "call": 4,
+        "model": "gpt-6.1-sol",
+        "seconds": 4.657000000006519,
+        "usage": {
+          "prompt_tokens": 5454,
+          "completion_tokens": 70,
+          "total_tokens": 5524
+        },
+        "error": null
+      },
+      {
+        "call": 5,
+        "model": "gpt-6.1-sol",
+        "seconds": 5.5,
+        "usage": {
+          "prompt_tokens": 5996,
+          "completion_tokens": 90,
+          "total_tokens": 6086
+        },
+        "error": null
+      }
+    ],
+    "run_id": "a2204963-293f-40c7-9eb6-fea3104b3387"
+  },
+  {
+    "task": "items-negative",
+    "strategy": "single",
+    "repeat": 2,
+    "seconds": 16.046999999991385,
+    "success": false,
+    "reason": "model_patch_denied",
+    "attempts": 0,
+    "usage": [
+      {
+        "call": 1,
+        "model": "gpt-6.1-sol",
+        "seconds": 14.35999999998603,
+        "usage": {
+          "prompt_tokens": 4795,
+          "completion_tokens": 533,
+          "total_tokens": 5328
+        },
+        "error": null
+      }
+    ],
+    "run_id": "4f4539aa-a650-457f-9749-aba03db5e03a"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "multi": {
+    "successes": 27,
+    "total": 30,
+    "first_pass_rate": 0.0,
+    "mean_repairs": 0.9,
+    "median_seconds": 46.69550000000163,
+    "p95_seconds": 53.125,
+    "known_total_tokens": 776723,
+    "missing_usage_ratio": 0.020833333333333332,
+    "estimated_cost": null,
+    "failure_reasons": {
+      "model_invalid": 2,
+      "model_timeout": 1
+    }
+  },
+  "single": {
+    "successes": 30,
+    "total": 30,
+    "first_pass_rate": 0.0,
+    "mean_repairs": 1,
+    "median_seconds": 24.79649999999674,
+    "p95_seconds": 33.421000000002095,
+    "known_total_tokens": 310901,
+    "missing_usage_ratio": 0.0,
+    "estimated_cost": null,
+    "failure_reasons": {}
+  }
+}

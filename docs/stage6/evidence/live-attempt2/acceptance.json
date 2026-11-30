@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "multi_tasks_passing_all_repeats": [
+    "greet",
+    "square",
+    "items",
+    "greet-square",
+    "greet-blank",
+    "square-zero",
+    "items-negative"
+  ],
+  "six_task_gate": true
+}

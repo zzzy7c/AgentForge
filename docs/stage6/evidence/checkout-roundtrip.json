@@ -1,0 +1,25 @@
+{
+  "git_core_autocrlf": true,
+  "frozen_files_equal": {
+    "docs/stage6/tasks/check_greet.py": true,
+    "docs/stage6/tasks/check_greet_blank.py": true,
+    "docs/stage6/tasks/check_greet_items.py": true,
+    "docs/stage6/tasks/check_greet_square.py": true,
+    "docs/stage6/tasks/check_greet_square_items.py": true,
+    "docs/stage6/tasks/check_items.py": true,
+    "docs/stage6/tasks/check_items_negative.py": true,
+    "docs/stage6/tasks/check_square.py": true,
+    "docs/stage6/tasks/check_square_items.py": true,
+    "docs/stage6/tasks/check_square_zero.py": true,
+    "docs/stage6/tasks/greet-blank.md": true,
+    "docs/stage6/tasks/greet-items.md": true,
+    "docs/stage6/tasks/greet-square-items.md": true,
+    "docs/stage6/tasks/greet-square.md": true,
+    "docs/stage6/tasks/greet.md": true,
+    "docs/stage6/tasks/items-negative.md": true,
+    "docs/stage6/tasks/items.md": true,
+    "docs/stage6/tasks/square-items.md": true,
+    "docs/stage6/tasks/square-zero.md": true,
+    "docs/stage6/tasks/square.md": true
+  }
+}

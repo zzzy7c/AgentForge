@@ -6,7 +6,7 @@
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
 - 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；阶段4新增本地React页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5已于2026-11-29完成验收，阶段6未开始。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5已于2026-11-29完成验收，阶段6实现已交付、待最终交付验收。
 
 ## 开发约束
 
@@ -105,6 +105,19 @@
 
 - 阶段5真实准备：scripts/prepare_stage5_live.py只运行真实任务并导出材料、不审批不发布。首次square暴露参数化测试调用缺陷，agent.py改为容器pytest收集冻结测试；新增正反回归后完整98项离线检查通过。新真实square任务三项验证通过、5次模型请求，停awaiting_approval，证据docs/stage5/evidence/live-preapproval.json与REVIEW.md；此为审批前快照，后续已批准并发布，见下文。
 
-- 阶段5真实验收完成：页面人工批准+聊天确认后通过产品publish API创建 https://github.com/zzzy7c/test/pull/4 ，commit 0800d48c0fd765fbd146a506155168211904ea61；远程app.py逐字节与批准补丁一致，main未变，重复POST复用同一PR。审批/发布/核对证据见docs/stage5/evidence，正式逐项结论见REPORT.md。故障丢响应、默认分支前移及认证/限流为模拟，不宣称真实断网/强杀/托管CI复验。阶段6未开始，不自动合并PR。
+- 阶段5真实验收完成：页面人工批准+聊天确认后通过产品publish API创建 https://github.com/zzzy7c/test/pull/4 ，commit 0800d48c0fd765fbd146a506155168211904ea61；远程app.py逐字节与批准补丁一致，main未变，重复POST复用同一PR。审批/发布/核对证据见docs/stage5/evidence，正式逐项结论见REPORT.md。故障丢响应、默认分支前移及认证/限流为模拟，不宣称真实断网/强杀/托管CI复验。阶段6实现已交付、待最终交付验收，不自动合并PR。
 
 - 阶段5审查修复：发布取得worker.lock后先检查active-model.json并复用容器回收门禁；未确认停止时拒绝全部远程写入。publishing任务可从页面发起核对；真实准备脚本写入前验证完整真实配置，结束核对非模拟产物。私有浏览器夹具支持AGENTFORGE_BROWSER_TEST_PORT（默认8000，本轮8002），三浏览器15项通过；完整109项测试、Ruff、mypy39源文件、依赖/编译/外网阻断通过，证据见stage5/evidence/review-fixes-final-regression，不将旧真实PR当作修复后复跑。
+
+
+## 阶段6新增约定（待验收）
+
+- 冻结数据 docs/stage6/dataset.json：10项来自同一演示程序的相关本地任务；issue_url仅复用白名单工作区，不代表10个真实Issue。需求和独立断言均绑定SHA256，冻结断言*.py强制LF、需求*.md强制CRLF，保持冻结字节。
+- agentforge/evaluation.py聚合指标；scripts/evaluate_stage6.py默认离线红绿，显式--live才运行10任务×两策略×3次真实模型，必须完整阶段3配置。两策略同模型/工具/预算，single仅模型Patch+确定性Tester；API不开放任务覆盖/策略选择。
+- 已验证离线命令：`.\.venv\Scripts\python scripts/evaluate_stage6.py --evidence docs/stage6/evidence/offline`。输出目录必须不存在；真实批量默认不审批、不发布，缺配置退出2，不降级Fake；cleanup_unconfirmed停止批次。
+- 新Windows锁环境、前端check/build、harness及三浏览器本机证据见docs/stage6/REPORT.md；完整最终结果见evidence/final-regression。首次完整检查失败保留evidence/regression。本轮未触发托管CI。首轮60次门槛未达（4项三次均成功），修正Query提示/策略不一致后完整60次：多节点27/30、单Agent30/30成功，多节点7项三次均成功，真实6/10门槛通过。全部原始记录保留，不混合两轮；真实工具在Linux Docker运行，无发布。修正后完整115项检查通过，见evidence/prompt-fix-regression。托管CI/另一台空白机器部署尚未验证，阶段6/MVP保持待最终验收。
+
+- 阶段6审查修复：真实评测共用固定 `.agentforge/stage6-control/evaluation.lock`，启动Worker前以独占方式创建active-batch.json；正常结束且无模型/容器登记才移除批次登记。异常、强杀、cleanup_unconfirmed均保留门禁，换证据目录不能绕过；历史stage6批次执行登记同样拒绝启动。不得删除锁或未核对执行停止就删除登记。此门禁约束同一检出目录的评测脚本，不宣称跨检出目录或任意数据目录的产品Worker全局互斥。
+- 本次新增跨进程争抢/强杀后重启、未确认停止、旧版本登记、产品评测入口拒绝及正常批次释放的离线回归；实际检查与限制见docs/stage6/REPORT.md末尾。本轮不重跑付费模型、远程发布或托管CI，原120次真实证据属于门禁修复前。
+
+- 上述门禁修复最终完整离线复验122项测试、Ruff check/format、mypy42源文件、依赖/编译/Python外网阻断全部通过，证据docs/stage6/evidence/review-fixes-regression/summary.json对应当前Python；未重跑付费模型、浏览器、托管CI。

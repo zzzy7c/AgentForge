@@ -31,7 +31,12 @@ def execute(
     runtime: Runtime,
     workspace: Workspace,
     client: ModelClient,
+    task_override: dict[str, Any] | None = None,
+    strategy: str = "multi",
 ) -> None:
+    if strategy not in {"multi", "single"}:
+        raise ValueError("Unknown strategy")
+
     def guard() -> None:
         with store.transaction(timeout=0.5) as db:
             store.guard(db, run_id, owner)
@@ -59,6 +64,7 @@ def execute(
         )
     tasks = json.loads((ROOT / "docs/stage0/evidence/tasks.json").read_text())
     task = next(t for t in tasks if t["issue_url"] == store.get(run_id).issue_url)
+    task = task_override or task
     test = ROOT / task["acceptance_test"]
     if hashlib.sha256(test.read_bytes()).hexdigest() != task["acceptance_sha256"]:
         raise ToolError("baseline_mismatch")
@@ -69,7 +75,11 @@ def execute(
         "test_regression.py": workspace.read("test_regression.py"),
     }
     try:
-        plan = client.ask(Plan, context, guard)
+        plan = (
+            client.ask(Plan, context, guard)
+            if strategy == "multi"
+            else {"steps": ["Direct patch with deterministic test feedback"], "acceptance": []}
+        )
         event("agent_plan", result=plan)
         context["plan"] = plan
         for attempt in range(3):
@@ -96,10 +106,14 @@ def execute(
             )
             passed = all(result["exit_code"] == 0 for result in checks.values())
             event("agent_verification", attempt=attempt, **diff, checks=checks)
-            review = client.ask(
-                Review,
-                {**context, "app.py": workspace.read("app.py"), "diff": diff, "checks": checks},
-                guard,
+            review = (
+                client.ask(
+                    Review,
+                    {**context, "app.py": workspace.read("app.py"), "diff": diff, "checks": checks},
+                    guard,
+                )
+                if strategy == "multi"
+                else {"approved": passed, "reason": "Deterministic checks only"}
             )
             event(
                 "agent_attempt", attempt=attempt, patch=patch, **diff, checks=checks, review=review

@@ -1,0 +1,20 @@
+{
+  "batches": [
+    {
+      "batch": "live-attempt1",
+      "rows": 60,
+      "success_artifacts_and_checks_confirmed": true
+    },
+    {
+      "batch": "live-attempt2",
+      "rows": 60,
+      "success_artifacts_and_checks_confirmed": true
+    }
+  ],
+  "credential_value_scan": {
+    "files": 238,
+    "matching_files": []
+  },
+  "remaining_containers": "",
+  "docker_exit": 0
+}

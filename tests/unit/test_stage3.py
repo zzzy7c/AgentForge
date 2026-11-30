@@ -34,7 +34,7 @@ def unavailable(conn: Any, config: Any, payload: Any) -> None:
     [(invalid, "model_invalid", 1), (unavailable, "model_retry", 3), (hanging, "model_timeout", 1)],
 )
 def test_request_faults(target: Any, code: str, calls: int) -> None:
-    client = ModelClient({"model": "fake"}, target=target, seconds=1)
+    client = ModelClient({"model": "fake"}, target=target, seconds=1 if target is hanging else 5)
     with pytest.raises(ModelError, match=code):
         client.ask(Plan, {}, lambda: None)
     assert client.calls == calls
@@ -159,5 +159,44 @@ def test_model_cannot_write_tests(tmp_path: Path) -> None:
         with pytest.raises(ModelError, match="model_tool_denied"):
             execute(store, run.id, "owner", None, workspace, FakeModel(denied=True))  # type: ignore[arg-type]
         assert workspace.read("test_regression.py") == original
+    finally:
+        workspace.clean()
+
+
+@pytest.mark.parametrize("failures,expected", [(0, 1), (1, 2), (4, 3)])
+def test_single_strategy_uses_same_tester(tmp_path: Path, failures: int, expected: int) -> None:
+    store = Store(tmp_path / "db")
+    run = store.create("https://github.com/zzzy7c/test/issues/1")
+    owner = str(uuid.uuid4())
+    store.claim(owner, 30, 120)
+    workspace = Workspace(tmp_path / "tools", run.id, lambda *a, **kw: None)
+    workspace.create(run.issue_url)
+
+    class SingleModel(FakeModel):
+        def ask(self, schema: Any, context: Any, guard: Any) -> dict[str, Any]:
+            assert schema is Patch
+            return super().ask(schema, context, guard)
+
+    class RuntimeFixture:
+        runner = FakeRunner(failures)
+
+    runtime: Any = RuntimeFixture()
+    try:
+        if failures > 2:
+            with pytest.raises(ModelError, match="repair_exhausted"):
+                execute(
+                    store,
+                    run.id,
+                    owner,
+                    runtime,
+                    workspace,
+                    SingleModel(),
+                    strategy="single",
+                )
+        else:
+            execute(store, run.id, owner, runtime, workspace, SingleModel(), strategy="single")
+            store.finish(run.id, owner)
+            assert store.get(run.id).status == "awaiting_approval"
+        assert RuntimeFixture.runner.verifications == expected
     finally:
         workspace.clean()

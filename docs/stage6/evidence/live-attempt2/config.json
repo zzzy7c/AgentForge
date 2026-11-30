@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6.1-sol",
+  "endpoint_sha256": "54f5a66249f228523c7f346db8ecb22926c58e48b1735928143a1c13bef8e4a5",
+  "image": "sha256:ce1f36bfcfb96ae6b5bfa1599e42e8df2f7fdd746e24f05a7eba39c03ae8d7b7",
+  "source_sha256": {
+    "agentforge/model.py": "2549386e37c4c5f911310bfda8762d5a150a4095f0901dd7c17cd1cedaca6f57",
+    "agentforge/agent.py": "084fc88535615dcfaca4f6741869ebce823d2290f93307cf2032386929bff627",
+    "agentforge/policy.py": "2810b325d82a62e37fa74a56fbfda9b77529e321a2f392508b9b40ceb0f212a1",
+    "scripts/evaluate_stage6.py": "8110a849c8e82a663f639f47a0a3bda5ec7abbaf251f0eacdf773b87f1e2047b"
+  },
+  "calls_limit": 30,
+  "repairs_limit": 2,
+  "task_seconds": 900,
+  "request_seconds": 30,
+  "dataset": "ee543245b4879603a3a83ad04ee1bb1f8faa2d4dfd79f0cbd7ebffe645be625f"
+}

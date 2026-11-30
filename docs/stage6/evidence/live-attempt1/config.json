@@ -1,0 +1,10 @@
+{
+  "model": "gpt-6.1-sol",
+  "endpoint_sha256": "54f5a66249f228523c7f346db8ecb22926c58e48b1735928143a1c13bef8e4a5",
+  "image": "sha256:ce1f36bfcfb96ae6b5bfa1599e42e8df2f7fdd746e24f05a7eba39c03ae8d7b7",
+  "calls_limit": 30,
+  "repairs_limit": 2,
+  "task_seconds": 900,
+  "request_seconds": 30,
+  "dataset": "ee543245b4879603a3a83ad04ee1bb1f8faa2d4dfd79f0cbd7ebffe645be625f"
+}

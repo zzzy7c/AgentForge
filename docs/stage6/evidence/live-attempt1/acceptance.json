@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "multi_tasks_passing_all_repeats": [
+    "greet",
+    "square",
+    "greet-square",
+    "greet-blank"
+  ],
+  "six_task_gate": false
+}

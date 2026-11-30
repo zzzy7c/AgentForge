@@ -1,0 +1,24 @@
+[
+  {
+    "command": [
+      "docker",
+      "version",
+      "--format",
+      "{{.Server.Os}}/{{.Server.Arch}} {{.Server.Version}}"
+    ],
+    "exit_code": 0,
+    "output": "linux/amd64 29.8.1"
+  },
+  {
+    "command": [
+      "docker",
+      "image",
+      "inspect",
+      "sha256:ce1f36bfcfb96ae6b5bfa1599e42e8df2f7fdd746e24f05a7eba39c03ae8d7b7",
+      "--format",
+      "{{.Id}}"
+    ],
+    "exit_code": 0,
+    "output": "sha256:ce1f36bfcfb96ae6b5bfa1599e42e8df2f7fdd746e24f05a7eba39c03ae8d7b7"
+  }
+]

@@ -1,0 +1,17 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+________________________________ test_behavior ________________________________
+
+    def test_behavior() -> None:
+        client = TestClient(app)
+>       assert client.get("/greet", params={"name": "   "}).json() == {"message": "Hello, !"}
+E       AssertionError: assert {'message': 'Hello,    !'} == {'message': 'Hello, !'}
+E         
+E         Differing items:
+E         {'message': 'Hello,    !'} != {'message': 'Hello, !'}
+E         Use -v to get more diff
+
+test_frozen.py:7: AssertionError
+=========================== short test summary info ===========================
+FAILED test_frozen.py::test_behavior - AssertionError: assert {'message': 'He...
+1 failed, 1 passed in 0.32s

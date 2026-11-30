@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "scope": "Ten correlated local tasks on the frozen demo baseline; not ten independent repositories or GitHub issues. issue_url is workspace transport only.",
+  "tasks": [
+    {
+      "id": "greet",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/greet.md",
+      "issue_sha256": "b04e7cd0af50b4a3a23473bb684303ede803b0966a9cf85291e9915626b78cac",
+      "acceptance_test": "docs/stage6/tasks/check_greet.py",
+      "acceptance_sha256": "b80896b9fa12339de7edaf8db388cb80e25bd3a3d1c577ff689e4d6f9d66ac83",
+      "reference_fixes": [
+        0
+      ]
+    },
+    {
+      "id": "square",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/square.md",
+      "issue_sha256": "76d44d19e94b62c5cd5397b1725a63684a356ec8b3d85ae4bcd28d15c03ec391",
+      "acceptance_test": "docs/stage6/tasks/check_square.py",
+      "acceptance_sha256": "812aa57c4a774c5cac3e04bd9400c4959dba07792ab828d8951229a2c42a5433",
+      "reference_fixes": [
+        1
+      ]
+    },
+    {
+      "id": "items",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/items.md",
+      "issue_sha256": "988cdd32a7c09adbf784c3483caf62a2683a9d19a7336058b8568710e038c3f0",
+      "acceptance_test": "docs/stage6/tasks/check_items.py",
+      "acceptance_sha256": "15fde3e55a9b47f6f94ed7dfe69c9201ab1cffd5e9076fe08b34f34ffd6b29e4",
+      "reference_fixes": [
+        2
+      ]
+    },
+    {
+      "id": "greet-square",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/greet-square.md",
+      "issue_sha256": "66bd3af299e099104a51cebfe80f6579b7c074b3e7428c371c34aa62912a9df5",
+      "acceptance_test": "docs/stage6/tasks/check_greet_square.py",
+      "acceptance_sha256": "5d7d162b6bea4200aee85d9912436a6472f61200af73da138a6d92363b7baacb",
+      "reference_fixes": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "greet-items",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/greet-items.md",
+      "issue_sha256": "60fd74b5e5038fafe5a572004fb3e992cdcafe552a0524889dacb99ad577803d",
+      "acceptance_test": "docs/stage6/tasks/check_greet_items.py",
+      "acceptance_sha256": "14a0ea80f202349d56dbcc9adc65df2dcee145c0503914b66f923a6a237c2a44",
+      "reference_fixes": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "square-items",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/square-items.md",
+      "issue_sha256": "fe944d5af9cd4bba5852ab0b04c00a5f39261c438047936834c687787c034488",
+      "acceptance_test": "docs/stage6/tasks/check_square_items.py",
+      "acceptance_sha256": "d6048cb6c0b2b47683a6444e183b7ae69027e463cbfafcc9b3bb6db04983390f",
+      "reference_fixes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "greet-square-items",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/greet-square-items.md",
+      "issue_sha256": "5ae1361f13017a63febc01cd6c4703a6ef0829d2ab65a11bf33174f2aa010463",
+      "acceptance_test": "docs/stage6/tasks/check_greet_square_items.py",
+      "acceptance_sha256": "fd992f742128597edf0aeb8e27b08b034ac425a8d302d0ded3b378f855bd5480",
+      "reference_fixes": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "greet-blank",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/greet-blank.md",
+      "issue_sha256": "940d06df5953e1f14146bc0cc5c0ea39217d07bc1fb786973ece8ace77a439f5",
+      "acceptance_test": "docs/stage6/tasks/check_greet_blank.py",
+      "acceptance_sha256": "0c14f17c1326ed5cc23a4c6cee4b51ffb1c2490f62a90dc632bad75bc6184310",
+      "reference_fixes": [
+        0
+      ]
+    },
+    {
+      "id": "square-zero",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/square-zero.md",
+      "issue_sha256": "ef6c4e2cb66a9aca1f1b38dec70e599124efc29b8343b969e4bd29cfe235baef",
+      "acceptance_test": "docs/stage6/tasks/check_square_zero.py",
+      "acceptance_sha256": "e97c1fb61024c0bcc0cec285f44f1de8815c0d984471518017751ff029c153c1",
+      "reference_fixes": [
+        1
+      ]
+    },
+    {
+      "id": "items-negative",
+      "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+      "issue_url": "https://github.com/zzzy7c/test/issues/1",
+      "issue_input": "docs/stage6/tasks/items-negative.md",
+      "issue_sha256": "e32ad0e819107037bee21abc4225ee5ad5e2a7b52f228263a707c449b9c747ad",
+      "acceptance_test": "docs/stage6/tasks/check_items_negative.py",
+      "acceptance_sha256": "608402d46aac92de80a7eb2d15b48949e7863482724b8653152c8eb1834d7947",
+      "reference_fixes": [
+        2
+      ]
+    }
+  ]
+}

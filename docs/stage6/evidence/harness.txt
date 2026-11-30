@@ -1,0 +1,21 @@
+
+> agentforge-ui@0.1.0 test:harness
+> playwright test --config playwright.harness.config.ts
+
+
+Running 5 tests using 1 worker
+
+
+
+[1A[2K(node:7008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1A[2K(node:7008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/5] e2e-harness\live-harness.spec.ts:30:1 › occupied port fails without any requests or mutations to the existing service
+[1A[2K[2/5] e2e-harness\live-harness.spec.ts:41:1 › foreign response after preflight is rejected before mutations
+[1A[2K[3/5] e2e-harness\live-harness.spec.ts:56:1 › exited API child is rejected even when another server responds successfully
+[1A[2K[4/5] e2e-harness\live-harness.spec.ts:69:1 › only matching instance identity with a live child is accepted
+[1A[2K[5/5] e2e-harness\live-harness.spec.ts:80:1 › materials wait tolerates staggered rendering after the backend is already complete
+[1A[2K  5 passed (2.0s)

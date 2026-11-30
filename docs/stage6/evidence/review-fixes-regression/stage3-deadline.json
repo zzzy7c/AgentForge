@@ -1,0 +1,106 @@
+{
+  "case": "stage3-deadline",
+  "run": {
+    "id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "failed",
+    "node": null,
+    "cancel_requested": false,
+    "created_at": 1796028257.739213,
+    "updated_at": 1796028260.8587625,
+    "lease_until": null,
+    "error": "task_timeout",
+    "provider": "chat_completions"
+  },
+  "pids": [
+    9008,
+    5040
+  ],
+  "events": [
+    {
+      "run_id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+      "seq": 1,
+      "kind": "queued",
+      "node": null,
+      "created_at": 1796028257.739213,
+      "data": {
+        "offline": true
+      }
+    },
+    {
+      "run_id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+      "seq": 2,
+      "kind": "running",
+      "node": null,
+      "created_at": 1796028258.9003012,
+      "data": {}
+    },
+    {
+      "run_id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+      "seq": 3,
+      "kind": "provider_bound",
+      "node": null,
+      "created_at": 1796028258.9065726,
+      "data": {
+        "provider": "chat_completions"
+      }
+    },
+    {
+      "run_id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+      "seq": 4,
+      "kind": "agent_started",
+      "node": null,
+      "created_at": 1796028259.1641989,
+      "data": {
+        "model": "offline-http",
+        "base_sha": "470c13261a0a2474cda709645381a7779165083a",
+        "request_seconds": 30,
+        "calls_limit": 30
+      }
+    },
+    {
+      "run_id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+      "seq": 5,
+      "kind": "model_usage",
+      "node": null,
+      "created_at": 1796028260.8188818,
+      "data": {
+        "calls": 1,
+        "records": [
+          {
+            "call": 1,
+            "model": "offline-http",
+            "seconds": 1.6400000000139698,
+            "usage": null,
+            "error": "request_stopped"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "426aa91d-0b32-42c3-b77e-0c50ee8a2135",
+      "seq": 6,
+      "kind": "failed",
+      "node": null,
+      "created_at": 1796028260.8602898,
+      "data": {
+        "error": "task_timeout"
+      }
+    }
+  ],
+  "artifacts": [],
+  "next_run": {
+    "id": "119d6379-2334-4944-8f37-f0086b1b6101",
+    "issue_url": "https://github.com/zzzy7c/test/issues/1",
+    "status": "awaiting_approval",
+    "node": null,
+    "cancel_requested": false,
+    "created_at": 1796028257.7471814,
+    "updated_at": 1796028265.2144103,
+    "lease_until": null,
+    "error": null,
+    "provider": "chat_completions"
+  },
+  "calls": 4,
+  "stop_seconds": 0.40599999998812564
+}

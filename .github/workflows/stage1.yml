@@ -1,4 +1,4 @@
-name: Stage 1 offline
+name: MVP offline
 on: [push, pull_request, workflow_dispatch]
 jobs:
   offline:
@@ -11,11 +11,14 @@ jobs:
       - run: python -m venv .agentforge/ci
       - run: ./.agentforge/ci/Scripts/python -m pip install -r requirements-stage1.lock
       - run: ./.agentforge/ci/Scripts/python scripts/verify_stage1.py
+      - run: ./.agentforge/ci/Scripts/python scripts/evaluate_stage6.py --evidence docs/stage6/evidence/ci-offline
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: stage1-evidence
-          path: docs/stage1/evidence
+          path: |
+            docs/stage1/evidence
+            docs/stage6/evidence
   frontend:
     runs-on: windows-latest
     steps:
