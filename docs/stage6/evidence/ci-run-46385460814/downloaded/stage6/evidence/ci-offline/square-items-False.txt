@@ -1,0 +1,35 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+________________________________ test_behavior ________________________________
+
+    def test_behavior() -> None:
+        client = TestClient(app)
+>       assert client.get("/square", params={"value": -3}).json() == {"result": 9}
+E       AssertionError: assert {'result': -6} == {'result': 9}
+E         
+E         Differing items:
+E         {'result': -6} != {'result': 9}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           {
+E         -     'result': 9,
+E         ?               ^
+E         +     'result': -6,
+E         ?               ^^
+E           }
+
+test_frozen.py:7: AssertionError
+=========================== short test summary info ===========================
+FAILED test_frozen.py::test_behavior - AssertionError: assert {'result': -6} == {'result': 9}
+  
+  Differing items:
+  {'result': -6} != {'result': 9}
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    {
+  -     'result': 9,
+  ?               ^
+  +     'result': -6,
+  ?               ^^
+    }
+1 failed, 1 passed in 0.25s

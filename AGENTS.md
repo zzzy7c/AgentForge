@@ -6,7 +6,7 @@
 - 当前已包含 Git 元数据，origin 为 `https://github.com/zzzy7c/AgentForge.git`。
 - 阶段0包含 `fixtures/demo` 演示源码、`tests/acceptance` 独立行为测试、`tests/unit` 协议模拟测试及 `scripts` 验证工具；阶段1新增 `agentforge` 平台 API 与离线 Worker（已验收）；阶段4新增本地React页面。
 - 项目目标是构建一个 Agent 软件工程平台，将 GitHub Issue 转化为经过测试、审查并可生成 Pull Request 的代码变更。
-- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5已于2026-11-29完成验收，阶段6实现已交付、待最终交付验收。
+- 阶段0验收与遗留问题见 `docs/stage0/REPORT.md`；阶段1已于2026-11-29验收完成，见 `docs/stage1/REPORT.md`；阶段2已于2026-11-29完成验收，阶段3已完成验收，阶段4已于2026-11-29完成，报告见 docs/stage4/REPORT.md；阶段5已于2026-11-29完成验收，阶段6已于2026-11-30在报告限定范围内完成验收。
 
 ## 开发约束
 
@@ -110,7 +110,7 @@
 - 阶段5审查修复：发布取得worker.lock后先检查active-model.json并复用容器回收门禁；未确认停止时拒绝全部远程写入。publishing任务可从页面发起核对；真实准备脚本写入前验证完整真实配置，结束核对非模拟产物。私有浏览器夹具支持AGENTFORGE_BROWSER_TEST_PORT（默认8000，本轮8002），三浏览器15项通过；完整109项测试、Ruff、mypy39源文件、依赖/编译/外网阻断通过，证据见stage5/evidence/review-fixes-final-regression，不将旧真实PR当作修复后复跑。
 
 
-## 阶段6新增约定（待验收）
+## 阶段6新增约定（已验收，证据边界见报告）
 
 - 冻结数据 docs/stage6/dataset.json：10项来自同一演示程序的相关本地任务；issue_url仅复用白名单工作区，不代表10个真实Issue。需求和独立断言均绑定SHA256，冻结断言*.py强制LF、需求*.md强制CRLF，保持冻结字节。
 - agentforge/evaluation.py聚合指标；scripts/evaluate_stage6.py默认离线红绿，显式--live才运行10任务×两策略×3次真实模型，必须完整阶段3配置。两策略同模型/工具/预算，single仅模型Patch+确定性Tester；API不开放任务覆盖/策略选择。
@@ -121,3 +121,7 @@
 - 本次新增跨进程争抢/强杀后重启、未确认停止、旧版本登记、产品评测入口拒绝及正常批次释放的离线回归；实际检查与限制见docs/stage6/REPORT.md末尾。本轮不重跑付费模型、远程发布或托管CI，原120次真实证据属于门禁修复前。
 
 - 上述门禁修复最终完整离线复验122项测试、Ruff check/format、mypy42源文件、依赖/编译/Python外网阻断全部通过，证据docs/stage6/evidence/review-fixes-regression/summary.json对应当前Python；未重跑付费模型、浏览器、托管CI。
+
+- 阶段6托管CI补验（2026-11-30）：用户推送16e3979fa6cee6d633e5f168938b539dd5ec1229，Actions 46385460814首次运行offline/frontend两个job均成功。Windows Server 2025/Python3.12.10：122项测试、Ruff/mypy/依赖/编译及Python外网阻断、10项冻结红绿、前端类型/构建、三浏览器15项和harness5项通过。实际下载日志/产物及源码行尾核对见docs/stage6/evidence/ci-run-46385460814。此结果补齐此前“未触发托管CI”的历史状态；另一台空白机器README完整部署仍未验证，阶段6保持待最终验收。本次仅更新文档/证据，未重跑模型或发布PR。
+
+- 阶段6最终另机验收（2026-11-30）：用户提供提交16e3979的另机transcript及3张截图，页面Fake任务到awaiting_approval、API进程重启后同一任务及材料保留。版本由用户确认。初次npm.ps1执行策略报错及后续自动化命令输出缺失均保留，不标另机测试/构建逐项通过；用户同意跳过补录，相应自动化结果引用同提交托管CI。证据docs/stage6/evidence/new-windows-deployment，正式结论见REPORT末节。阶段6及MVP在既定演示范围内完成验收，历史待验收描述保留为当时状态；未测边界不因此变为通过。

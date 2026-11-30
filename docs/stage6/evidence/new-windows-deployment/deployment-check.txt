@@ -1,0 +1,82 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20261130184658
+用户名: WIN-B21CL8JKQN0\Administrator
+RunAs 用户: WIN-B21CL8JKQN0\Administrator
+配置名称: 
+计算机: WIN-B21CL8JKQN0 (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+进程 ID: 101956
+PSVersion: 5.1.26100.9444
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9444
+BuildVersion: 10.0.26100.9444
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 D:\AgentForge/deployment-check.txt
+PS D:\AgentForge> git rev-parse HEAD
+16e3979fa6cee6d633e5f168938b539dd5ec1229
+PS D:\AgentForge> python -m venv .venv
+
+PS D:\AgentForge> .\.venv\Scripts\python -m pip install -r requirements-stage1.lock
+6.0 ast_serialize-0.13.1 certifi-2026.11.20 charset-normalizer-3.5.3 click-8.5.1 colorama-0.4.6 distro-1.9.0 fastapi-0.1
+65.0 h11-0.16.0 httpcore-1.0.9 httpcore2-2.16.2 httpx-0.29.0 httpx2-2.16.2 idna-3.20 iniconfig-2.3.1 jsonpatch-1.48 json
+pointer-3.12 langchain-core-1.8.5 langchain-protocol-0.0.22 langgraph-1.2.24 langgraph-checkpoint-4.3.2 langgraph-checkp
+oint-sqlite-3.1.3 langgraph-prebuilt-1.1.3 langgraph-sdk-0.4.14 langsmith-0.16.2 librt-0.17.0 mypy-2.4.1 mypy_extensions
+-1.2.0 opentelemetry-api-1.45.2 orjson-3.13.0 ormsgpack-1.13.1 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 pydantic-2.14.
+4 pydantic_core-2.50.5 pytest-9.2.0 requests-2.34.2 requests-toolbelt-1.0.0 ruff-0.17.6 sniffio-1.3.1 sqlite-vec-0.1.9 s
+tarlette-1.10.0 tenacity-9.2.1 truststore-0.10.5 typing-inspection-0.4.5 typing_extensions-4.16.0 urllib3-2.8.0 uuid_uti
+ls-0.20.0 uvicorn-0.55.0 websockets-17.4 xxhash-4.1.0 zstandard-0.25.0
+
+[notice] A new release of pip is available: 24.2 -> 26.3
+[notice] To update, run: D:\AgentForge\.venv\Scripts\python.exe -m pip install --upgrade pip
+PS D:\AgentForge> .\.venv\Scripts\python -m pip check
+
+PS D:\AgentForge> .\.venv\Scripts\python -m pytest -q tests/unit/test_stage1.py
+
+PS D:\AgentForge> cd frontend
+PS D:\AgentForge\frontend> npm ci
+npm : 无法加载文件 C:\Program Files\nodejs\npm.ps1，因为在此系统上禁止运行脚本。有关详细信息，请参阅 https:/go.microsoft.com/fwlink/?LinkID=135170 中的 a
+bout_Execution_Policies。
+所在位置 行:1 字符: 1
++ npm ci
++ ~~~
+    + CategoryInfo          : SecurityError: (:) []，PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+npm : 无法加载文件 C:\Program Files\nodejs\npm.ps1，因为在此系统上禁止运行脚本。有关详细信息，请参阅 https:/go.microsof
+t.com/fwlink/?LinkID=135170 中的 about_Execution_Policies。
+所在位置 行:1 字符: 1
++ npm ci
++ ~~~
+    + CategoryInfo          : SecurityError: (:) []，PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS D:\AgentForge\frontend> npm --version
+npm : 无法加载文件 C:\Program Files\nodejs\npm.ps1，因为在此系统上禁止运行脚本。有关详细信息，请参阅 https:/go.microsoft.com/fwlink/?LinkID=135170 中的 a
+bout_Execution_Policies。
+所在位置 行:1 字符: 1
++ npm --version
++ ~~~
+    + CategoryInfo          : SecurityError: (:) []，PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+npm : 无法加载文件 C:\Program Files\nodejs\npm.ps1，因为在此系统上禁止运行脚本。有关详细信息，请参阅 https:/go.microsof
+t.com/fwlink/?LinkID=135170 中的 about_Execution_Policies。
+所在位置 行:1 字符: 1
++ npm --version
++ ~~~
+    + CategoryInfo          : SecurityError: (:) []，PSSecurityException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS D:\AgentForge\frontend> npm ci
+
+PS D:\AgentForge\frontend> npm run check
+
+PS D:\AgentForge\frontend> npm run build
+
+PS D:\AgentForge\frontend> cd ..
+PS D:\AgentForge> Stop-Transcript
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20261130185126
+**********************

@@ -1,0 +1,6 @@
+{
+  "all_checks_exit_zero": true,
+  "locked_dependencies_match": true,
+  "source_digests_match": true,
+  "system_site_packages_disabled": true
+}

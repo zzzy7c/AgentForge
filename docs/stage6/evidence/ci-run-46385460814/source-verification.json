@@ -1,0 +1,186 @@
+{
+  "head_sha": "16e3979fa6cee6d633e5f168938b539dd5ec1229",
+  "all_sources_match_commit_with_checkout_line_endings": true,
+  "files": {
+    "agentforge/__init__.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/agent.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/api.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/config.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/evaluation.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/model.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/models.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/policy.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/provider.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/publisher.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/store.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/tools.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/worker.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "agentforge/workflow.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/__init__.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/evaluate_stage6.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/prepare_stage5_live.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/probe_model.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/publish_stage0.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/stage1_worker_fixture.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/stage3_worker_fixture.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/stage4_browser_fixture.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/stage4_live_api.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/verify_stage0.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/verify_stage1.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/verify_stage2.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/verify_stage2_faults.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/verify_stage2_symlinks.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "scripts/verify_stage3_live.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/acceptance/test_greet.py": {
+      "matches_git_blob": true,
+      "matches_windows_crlf_checkout": false
+    },
+    "tests/acceptance/test_items.py": {
+      "matches_git_blob": true,
+      "matches_windows_crlf_checkout": false
+    },
+    "tests/acceptance/test_square.py": {
+      "matches_git_blob": true,
+      "matches_windows_crlf_checkout": false
+    },
+    "tests/conftest.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/offline/sitecustomize.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_model_probe.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_publication_guards.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage1.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage1_faults.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage1_process.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage2.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage3.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage3_faults.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage4.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage5.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    },
+    "tests/unit/test_stage6.py": {
+      "matches_git_blob": false,
+      "matches_windows_crlf_checkout": true
+    }
+  }
+}

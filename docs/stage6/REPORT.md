@@ -1,6 +1,6 @@
 # 阶段6：实现与逐项验收
 
-日期：2026-11-30。状态：待验收。实现、本机离线及真实评测已完成；本轮托管CI和另一台空白机器部署未验证，不记通过。阶段0—5已经验收，不代表阶段6或MVP已完成。
+日期：2026-11-30。状态：已完成（按下述证据边界验收）。实现、本机离线、真实评测及提交16e3979的Windows托管CI已通过；用户另机离线部署、任务推进和API重启持久化证据已核对。用户同意不补录另机自动化命令输出，相关检查引用同一提交托管CI，未将另机缺失输出记为通过。阶段0—6完成，MVP在既定演示范围内完成验收。
 
 ## 前置依赖核对
 
@@ -27,13 +27,13 @@
 
 | 标准 | 状态与实际结果 | 证据与限制 |
 | --- | --- | --- |
-| 无模型凭证CI含核心状态、恢复、工具边界、发布去重、Lint/类型/前端构建 | 本机检查见下；CI配置已扩展，托管本轮未验证 | `.github/workflows/stage1.yml`的offline执行全量默认测试及新增冻结红绿；frontend已有类型、构建、浏览器和harness。没有推送/触发Actions，不能写远程通过。 |
+| 无模型凭证CI含核心状态、恢复、工具边界、发布去重、Lint/类型/前端构建 | 本机及Windows托管CI通过 | `.github/workflows/stage1.yml`的offline执行全量默认测试及新增冻结红绿；frontend已有类型、构建、浏览器和harness。用户推送16e3979后Actions 46385460814首次运行两个job均成功；已下载日志及产物核对，见末节。 |
 | 同模型/冻结配置，两策略10×3，共60次 | 两轮各60次真实完成 | 首次预检退出2后已恢复仓库确认的配置。第一轮60次已完成，完整结果见live-attempt1；修正提示后第二轮60次已完成。离线参考修复不计真实成功。 |
 | 成功、首次通过、修复、median/P95、Token/费用/缺失用量比例 | 真实指标已采集并复核，费用未知 | 第二轮完整指标见下表及live-attempt2/metrics.json，费用未知。第一轮单列保留。 |
 | 10项中至少6项真实成功 | **真实通过：7项各3次均成功** | 第一轮多节点仅4项三次均成功，未达到预先采用的6项门槛；原结果保留。已修正模型提示与策略不一致后新目录完整重测，多节点7项各3次均成功，见live-attempt2/acceptance.json。 |
 | 至少1条真实Issue→Draft PR；2个失败案例；批量不发布 | 历史真实链接及失败案例齐备；120次真实批量未审批、不发布 | [Issue #2](https://github.com/zzzy7c/test/issues/2) → [PR #4](https://github.com/zzzy7c/test/pull/4)，不是本轮复跑；失败案例见下。 |
-| 新环境README启动/离线示例、依赖/凭证/资源/命令 | Windows新Python venv锁安装与离线示例通过；前端npm ci后类型/构建通过 | clean-install.txt、clean-pip-check.txt、clean-offline-example.txt（5项）、clean-uvicorn.txt；本轮没有在另一台空白Windows机器操作页面，不能扩大为全新机器端到端通过。README给出API/Worker两进程与页面步骤，实际进程覆盖见完整回归。 |
-| CI扩展、安装与断网测试分开、平台声明 | 配置完成、本机隔离验证；托管CI未测 | 锁安装后再运行allowlist无凭证/Python socket外网阻断验证；Windows必验，Linux容器沿用阶段2—5历史真实证据；本轮120次真实流程使用Linux Docker工具，未另重跑阶段2故障专用演练；Linux宿主不声明支持。 |
+| 新环境README启动/离线示例、依赖/凭证/资源/命令 | 用户另机部署/离线示例/重启持久化证据通过；另机自动化命令结果未完整留存 | new-windows-deployment中的用户日志与3张截图：提交16e3979、Fake任务等待审批、API重启后同一任务可查询。版本为用户确认。首次npm.ps1策略错误保留；另机测试/依赖检查/前端构建不单列通过，相关自动化结果引用同提交托管CI。 |
+| CI扩展、安装与断网测试分开、平台声明 | 配置完成、本机隔离及Windows托管CI通过 | 锁安装后再运行allowlist无凭证/Python socket外网阻断验证；Windows必验，Linux容器沿用阶段2—5历史真实证据；本轮120次真实流程使用Linux Docker工具，未另重跑阶段2故障专用演练；Linux宿主不声明支持。 |
 
 ## 本轮检查与失败历史
 
@@ -50,11 +50,13 @@
 1. 阶段5首次真实square：执行器直接调用参数化pytest函数缺value参数，任务repair_exhausted；这是执行器错误，不将其算作模型不会修square。改为pytest收集冻结断言，后续真实任务通过。原始记录 `docs/stage5/evidence/live-failed-square.json`，修复后真实审批/发布链路见阶段5报告。
 2. 阶段4首轮Windows托管CI：Git自动转CRLF使冻结测试字节SHA不符，6失败；强制LF后远程Actions 46262022836两个job成功。见阶段4REPORT与evidence/ci-final-run。本阶段冻结断言固定LF；需求Markdown按首次冻结字节固定CRLF，检出时保持摘要，不改动评测输入。
 
-展示时先运行Fake页面演示任务/证据/拒绝与取消，再展示历史真实Issue #2、批准摘要和PR #4逐字节核对，最后打开本报告说明已完成的真实对照、剩余未验收项与已知边界。不可把Fake演示或历史单次PR讲成10任务评测结果。
+展示时先运行Fake页面演示任务/证据/拒绝与取消，再展示历史真实Issue #2、批准摘要和PR #4逐字节核对，最后打开本报告说明已完成的真实对照、最终验收结论与保留的证据边界。不可把Fake演示或历史单次PR讲成10任务评测结果。
 
-## 尚需完成
+## 历史待验收状态（另机材料提交前）
 
-真实评测及6/10门槛已经完成。仍需本轮Windows托管CI的Actions链接及产物，另一台空白机器README端到端启动尚未验证；当前仅有全新本机Python锁环境、npm ci及API/Worker进程测试。本阶段保持待验收，MVP未宣告完整完成。没有新建PR，Linux宿主、手机真机、真实Docker故障专用演练本轮未测。
+以下为当时状态，保留用于追溯；现已由末节“用户另机部署验收与最终结论”更新，不代表当前仍待验收。
+
+真实评测及6/10门槛已经完成。本轮Windows托管CI链接、日志及产物已补齐，另一台空白机器README端到端启动尚未验证；当前仅有全新本机Python锁环境、npm ci及API/Worker进程测试。本阶段保持待验收，MVP未宣告完整完成。没有新建PR，Linux宿主、手机真机、真实Docker故障专用演练本轮未测。
 
 ## 第一轮真实评测及修正（保留失败）
 
@@ -98,3 +100,38 @@
 补充入口故障模拟：批次主体显式抛出cleanup_unconfirmed且未写任务级登记，首次/再次入口均退出1，主体仅执行1次，批次登记保留；见evidence/review-fixes-entry.json。该结果为离线模拟，不代表真实挂起模型或容器故障实测。
 
 门禁修复后最终完整检查：122项测试通过（156.33秒），Ruff check/format、mypy（42源文件）、pip check、compileall及无凭证/Python外网阻断均退出0；summary.json的Python源码摘要与当前文件一致。历史115项与两轮真实评测不替代本轮结果。
+
+
+## 用户推送后的Windows托管CI验收（2026-11-30）
+
+用户已提交并推送 `16e3979fa6cee6d633e5f168938b539dd5ec1229`（feat: 添加阶段6评测体系并完善交付文档）。GitHub REST只读核对远程main与本机HEAD一致；对应[MVP offline / Actions 46385460814](https://github.com/zzzy7c/AgentForge/actions/runs/46385460814)由push触发，run_attempt=1，最终completed/success。不是重用阶段4旧CI结果。
+
+| 检查 | 托管实际结果 | 证据 |
+| --- | --- | --- |
+| offline job | 全部步骤成功 | jobs.json、offline.log |
+| 锁依赖安装、凭证移除与Python外网阻断 | 通过；下载依赖后使用允许列表环境执行检查 | downloaded/stage1/evidence/summary.json、check-0.txt、check-1.txt |
+| 默认测试 | 122 passed，163.36秒 | downloaded/stage1/evidence/check-3.txt |
+| Ruff check/format、mypy、pip check、compileall | 全部退出0 | downloaded/stage1/evidence/summary.json及check-*.txt |
+| 阶段6冻结红绿 | 10/10，各项原始代码退出1、参考修复退出0 | downloaded/stage6/evidence/ci-offline/offline.json及20份日志 |
+| frontend job | 安装、类型、构建、浏览器安装及测试、harness、产物上传全部成功 | jobs.json、frontend.log |
+| 三浏览器 | 15通过、0跳过、0失败、0flaky | browser.json及frontend.log |
+| harness | 5通过、0跳过、0失败、0flaky | harness-review-fixes.json及frontend.log |
+
+全部新证据位于 `docs/stage6/evidence/ci-run-46385460814`：run.json、jobs.json、artifacts.json为GitHub元数据；日志和报告从本次Actions实际下载。offline产物只提取本次stage1完整验证及ci-offline报告，未把artifact中随仓库上传的旧stage6证据当作新执行。前端原始artifact归档另存frontend-artifact.zip。
+
+托管环境为Windows Server 2025/Python 3.12.10。远程summary里的45个Python文件摘要均与16e3979提交内容吻合：其中42个需按Windows CRLF检出字节核对，3个直接与Git blob一致；不是代码内容不一致，逐文件证据source-verification.json。冻结需求/断言的显式行尾规则也经托管10项红绿验证实际通过。
+
+CI核对时仅只读检查GitHub并下载证据、更新本机文档，没有修改代码、重跑付费模型、发布或合并PR；CI结论严格绑定16e3979。**当时状态（历史记录）：** 另机部署材料尚未提交，阶段6仍待最终交付验收。此状态现已由末节“用户另机部署验收与最终结论”更新；托管CI与另机人工启动证据分别记录，不相互替代。
+
+
+## 用户另机部署验收与最终结论（2026-11-30）
+
+用户按README在另一台Windows机器部署并提供原始PowerShell transcript与3张截图；助手核对材料，没有远程操作该机器。日志记录机器WIN-B21CL8JKQN0、Windows 10.0.26200.0、目录D:\AgentForge、提交16e3979fa6cee6d633e5f168938b539dd5ec1229，以及创建venv、按锁安装依赖、执行检查/构建的命令。Python3.12.7、Node22.22.2、npm10.9.7、Git2.54由用户另行确认，日志没有版本命令输出，不伪称自动采集。
+
+页面截图显示127.0.0.1:8000可访问，Issue #1对应任务721bc567-21e0-44d1-b546-30aa0928329d已到awaiting_approval、Provider=fake、原因无，模拟节点材料可见。API终端截图显示旧进程88024正常退出、新进程79188启动，随后同一任务的详情、review、events请求均返回200；前后页面截图显示同一任务仍等待审批。由此验收另机页面启动、离线工作流和API重启持久化，不把Fake材料算作真实代码测试或模型成功。favicon.ico 404不影响上述功能。
+
+**保留的失败与缺失：** transcript记录首次npm.ps1因PowerShell执行策略被拒绝，后续npm命令缺少输出，具体解决方法未记录。pip check、pytest、npm ci、前端类型检查及构建也未保存可核对的成功输出/退出码，不能在该机器逐项记为通过。截图能证明页面可用，但不能单独证明构建命令具体如何完成。用户明确同意跳过补录；这些自动化检查引用同提交Actions 46385460814的实际成功结果，并与另机人工启动证据分别记录。
+
+原文件复制至evidence/new-windows-deployment：deployment-check.txt、awaiting-approval.png、api-restart.png、after-restart.png；verification.json记录用户确认、可观察结果、未验证项与各文件SHA256。机器是否完全空白及基础软件安装过程依据用户按另机流程提供的说明，不声称独立审计机器历史。
+
+结合已有真实评测7项三次均成功、真实Issue→Draft PR历史核对、两个失败案例、锁依赖/文档、Windows托管CI与本次另机启动证据，阶段6逐项标准已在文档限定范围内满足，状态改为已完成；MVP完成验收。另机自动化输出缺失、费用未知、Linux宿主/任意仓库支持未测等限制继续保留。此结论不代表所有未测项通过，也未重新运行模型、创建或合并PR。本次仅保存证据及更新文档，尚未提交推送。

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "greet",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "square",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "items",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "greet-square",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "greet-items",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "square-items",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "greet-square-items",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "greet-blank",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "square-zero",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  },
+  {
+    "id": "items-negative",
+    "before": 1,
+    "reference": 0,
+    "passed": true
+  }
+]

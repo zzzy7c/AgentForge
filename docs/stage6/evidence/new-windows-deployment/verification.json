@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-30",
+  "evidence_source": "User-provided second Windows machine transcript and screenshots; reviewed, not independently rerun by assistant",
+  "commit": "16e3979fa6cee6d633e5f168938b539dd5ec1229",
+  "run_id": "721bc567-21e0-44d1-b546-30aa0928329d",
+  "user_confirmed_versions": {
+    "Python": "3.12.7",
+    "Node": "22.22.2",
+    "npm": "10.9.7",
+    "Git": "2.54"
+  },
+  "observed": {
+    "page_load": true,
+    "provider": "fake",
+    "status": "awaiting_approval",
+    "simulated_artifacts_visible": true,
+    "api_restart_old_pid": 88024,
+    "api_restart_new_pid": 79188,
+    "same_run_requests_after_restart": "HTTP 200; user supplied before/after page screenshots"
+  },
+  "not_verified_on_second_machine": [
+    "pip check success exit code",
+    "pytest pass count and exit code",
+    "npm ci success exit code",
+    "frontend typecheck success exit code",
+    "frontend build success exit code"
+  ],
+  "recorded_failure": "Initial npm.ps1 execution policy failure; later npm commands have no captured output, resolution method not recorded",
+  "user_decision": "Accept offline deployment/startup evidence; skip repeat capture of automated command outputs and cite same-commit hosted CI separately",
+  "ci_reference": "https://github.com/zzzy7c/AgentForge/actions/runs/46385460814",
+  "sha256": {
+    "deployment-check.txt": "986ad54100fad497b9220677b62286c967f51b3299e9f6eba859b8c6845f65bb",
+    "awaiting-approval.png": "6065941cfb087b5a48c1647b81f36bd2a22587f17da0849869bfcdeaae392eb4",
+    "api-restart.png": "b51d4b7735358f05f8341667ca186c09fc8a16020b230bab361f915b9b4d7db0",
+    "after-restart.png": "bb5a3019410bf7bbfb4ec1ebda5a018000ccb4d1a1c8363e4c029c85b8a71e9e"
+  }
+}

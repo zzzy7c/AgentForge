@@ -1,6 +1,6 @@
 # AgentForge
 
-本机单用户 Agent 软件工程演示平台：将白名单 GitHub Issue 转为通过独立测试、经人工审批后可发布的 Draft PR。当前阶段0—5已验收；阶段6实现已交付，修正后真实60次评测完成、多节点7/10项三次均成功，当前源码托管CI及另一台空白机器部署未验证，MVP尚未宣告完成。
+本机单用户 Agent 软件工程演示平台：将白名单 GitHub Issue 转为通过独立测试、经人工审批后可发布的 Draft PR。阶段0—6已在既定演示范围内完成验收：真实评测多节点7/10项三次均成功，提交16e3979的Windows托管CI通过，用户另机离线启动及API重启持久化证据通过。另机自动化命令输出未完整留存，相关检查单独引用同提交CI；完整证据和限制见[阶段6报告](docs/stage6/REPORT.md)。
 
 真实历史交付：[Issue #2](https://github.com/zzzy7c/test/issues/2) → [Draft PR #4](https://github.com/zzzy7c/test/pull/4)。同一批准补丁与远程提交的核对见 [阶段5报告](docs/stage5/REPORT.md)。批量评测不创建PR。
 
@@ -47,4 +47,4 @@ LangGraph checkpoint与业务库分离。真实模型请求有持久登记和可
 
 两个实际失败案例：阶段5首次square因执行器直接调用参数化pytest函数失败，改用pytest收集后复验；阶段4首轮托管CI因Windows CRLF改变冻结断言SHA失败，以.gitattributes强制LF后复验。原因、原始失败记录及修复边界见 [阶段5报告](docs/stage5/REPORT.md) 与 [阶段4报告](docs/stage4/REPORT.md)。这些案例说明执行器和环境同样影响结果，不以模型审查代替独立测试。
 
-GitHub Actions的Windows任务先安装锁依赖，再运行无凭证的状态/恢复/工具边界/发布去重测试、Ruff、mypy及前端类型/构建/浏览器检查。阶段6新增冻结红绿检查；本轮未推送或触发托管CI，本机检查不等价于远程通过。
+GitHub Actions的Windows任务先安装锁依赖，再运行无凭证的状态/恢复/工具边界/发布去重测试、Ruff、mypy及前端类型/构建/浏览器检查。阶段6新增冻结红绿检查；提交16e3979的[托管运行46385460814](https://github.com/zzzy7c/AgentForge/actions/runs/46385460814)两个job均通过：122项后端测试、10项冻结红绿、前端类型/构建、15项浏览器及5项harness。下载证据与剩余未验收范围见阶段6报告。
